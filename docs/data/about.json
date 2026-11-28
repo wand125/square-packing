@@ -133,6 +133,12 @@
    "url": "https://erich-friedman.github.io/packing/squinhex/",
    "en": "Packings and table for squares in a regular hexagon.",
    "ja": "正六角形内の正方形の詰め込みと表。"
+  },
+  {
+   "name": "wand125/problem-solving",
+   "url": "https://wand125.github.io/problem-solving/",
+   "en": "Results by the same author on open problems outside square packing.",
+   "ja": "同じ著者による、正方形の詰め込み以外の未解決問題の結果。"
   }
  ],
  "moved": {
