@@ -94,6 +94,9 @@ dimension 3 and the far region of §4 are not formalized.
   Packing Center page "Cubes in Cubes" (https://erich-friedman.github.io/packing/cubincub/) gives no lower bound for
   two cubes, and we found no proof of s_n(2) = 2 for any n ≥ 3 in the literature. If you know of one, please
   open an issue.
+- **Related work (added 2026-12-11).** [Hakkush-07/square-packing](https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md)
+  proves in Lean 4 that k^d − 1 unit d-cubes need a d-cube of side k, for all d, k ≥ 2. It does not include
+  s_n(2) = 2 for n ≥ 3.
 - **Our earlier work.** Lemma F in dimension 3 and s₃(2) = 2 are in `../cubes-in-cube/lemma_f/`. The near-region
   argument (a)–(c) is the n = 3 argument from there.
 - **New here.** The lift of the near-region argument to dimension 4 (Lemma K), the far-region statement, the two

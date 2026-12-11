@@ -111,6 +111,12 @@
    "ja": "`lean/n11-optimality` が形式化している 11 個の正方形の最適性証明。"
   },
   {
+   "name": "Hakkush-07/square-packing",
+   "url": "https://github.com/Hakkush-07/square-packing",
+   "en": "Lean proofs on packing unit squares, cubes and hypercubes, including s₃(n) = 3 for 22 ≤ n ≤ 27.",
+   "ja": "単位正方形・立方体・超立方体の詰め込みについての Lean の証明。22 ≤ n ≤ 27 で s₃(n) = 3 であることを含む。"
+  },
+  {
    "name": "Erich Friedman's Packing Center: Squares in Triangles",
    "url": "https://erich-friedman.github.io/packing/squintri/",
    "en": "Packings and table for squares in an equilateral triangle.",

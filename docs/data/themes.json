@@ -330,7 +330,7 @@
    "issue": 8,
    "url": "https://github.com/wand125/square-packing/issues/8",
    "state": "closed",
-   "updated": "2026-10-09",
+   "updated": "2026-12-11",
    "title": {
     "en": "A Lean kernel proof of s(k² − 3) = k for all k ≥ 6 (Valid7 included)",
     "ja": "全 k ≥ 6 に対する s(k² − 3) = k の Lean カーネルによる証明（Valid7 を含む）"
@@ -363,6 +363,10 @@
     {
      "en": "Pull request upstream: evand/square-packing#6.",
      "ja": "上流へのプルリクエスト: evand/square-packing#6。"
+    },
+    {
+     "en": "Use in another result: Hakkush-07 proves in Lean that s(k² − 3) = k implies s₃(k³ − 4) = k for k ≥ 3, where s₃ is the side for unit cubes in a cube. With the theorem here, s₃(k³ − 4) = k for all k ≥ 6.",
+     "ja": "ほかの結果での利用：Hakkush-07 は、k ≥ 3 で s(k² − 3) = k ならば s₃(k³ − 4) = k（s₃ は立方体に単位立方体を入れるときの辺）であることを Lean で証明した。ここの定理とあわせると、すべての k ≥ 6 で s₃(k³ − 4) = k になる。"
     }
    ],
    "working_on": [],
@@ -374,6 +378,10 @@
     {
      "label": "evand/square-packing#6",
      "url": "https://github.com/evand/square-packing/pull/6"
+    },
+    {
+     "label": "Hakkush-07/square-packing",
+     "url": "https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md"
     }
    ]
   },
@@ -847,6 +855,14 @@
     {
      "en": "s₃(9) = s₃(10) = 2 + 1/√2. The packings are written exactly in Q(√2) and checked by two exact checkers; the 8-point lemma is checked by two independent interval branch-and-bound checkers, both complete with 0 unresolved boxes (6,539,999 and 784,835,241 boxes). Not peer reviewed (problems/cubes-in-cube/).",
      "ja": "s₃(9) = s₃(10) = 2 + 1/√2。配置は Q(√2) で厳密に書き、2 つの厳密な検査器で検査。8 点の補題は独立な 2 つの区間の分枝限定の検査器で検査し、どちらも未解決の箱 0 で完走（箱 6,539,999 個と 784,835,241 個）。査読は受けていない（problems/cubes-in-cube/）。"
+    },
+    {
+     "en": "s₃(25) = s₃(26) = 3, by a closed counting measure on [0, 3]³ with total less than 25, checked by two independent checkers. Not peer reviewed (problems/cubes-in-cube/closed-measure/).",
+     "ja": "s₃(25) = s₃(26) = 3。[0, 3]³ の上の総量 25 未満の閉じた数え方の測度により、独立な 2 つの検査器で検査。査読は受けていない（problems/cubes-in-cube/closed-measure/）。"
+    },
+    {
+     "en": "A stronger result by another author: Hakkush-07 proves s₃(n) = 3 for 22 ≤ n ≤ 27 in Lean, by a 21-point lemma; it includes our n = 25, 26. On 2026-12-11 we built commit 3def015a and replayed its 190 modules through the Lean kernel without errors; the listed theorems use only Lean's standard axioms.",
+     "ja": "ほかの著者によるより強い結果：Hakkush-07 は 22 ≤ n ≤ 27 で s₃(n) = 3 であることを、21 点の補題により Lean で証明した。当方の n = 25, 26 を含む。2026-12-11 に当方でコミット 3def015a をビルドし、190 個のモジュールを Lean カーネルで再検証して、誤りは出なかった。一覧にある定理が使う公理は Lean の標準のものだけ。"
     }
    ],
    "working_on": [],
@@ -854,11 +870,15 @@
     {
      "label": "problems/cubes-in-cube/",
      "url": "https://github.com/wand125/square-packing/tree/main/problems/cubes-in-cube"
+    },
+    {
+     "label": "Hakkush-07/square-packing",
+     "url": "https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md"
     }
    ],
    "releases": [],
    "url": "https://github.com/wand125/square-packing/issues/20",
-   "updated": "2026-10-15",
+   "updated": "2026-12-11",
    "paper": "paper-cubes-in-cube.html"
   },
   {
@@ -892,6 +912,10 @@
     {
      "en": "Lean: the near-region lemma in any dimension and Lemma K, with Lemma F in dimension m as a hypothesis (no sorry; standard axioms only; problems/cubes-n-dim/lean/). The reduction, Lemma F in dimension 3 and the far region are not formalized.",
      "ja": "Lean：任意の次元の近い領域の補題と補題 K を、次元 m の補題 F を仮定として形式化（sorry なし、標準の公理のみ。problems/cubes-n-dim/lean/）。帰着、3 次元の補題 F、遠い領域は形式化していない。"
+    },
+    {
+     "en": "Related result by another author: Hakkush-07 proves in Lean that kᵈ − 1 unit d-cubes need a d-cube of side k, for all d, k ≥ 2. It does not include s_n(2) = 2 for n ≥ 3 (2 cubes).",
+     "ja": "ほかの著者による関連する結果：Hakkush-07 は、すべての d, k ≥ 2 について、単位 d 次元立方体 kᵈ − 1 個には辺 k の d 次元立方体が要ることを Lean で証明した。n ≥ 3 の s_n(2) = 2（2 個の場合）は含まれない。"
     }
    ],
    "working_on": [
@@ -924,11 +948,15 @@
     {
      "label": "Release cubes-n-dim-v2",
      "url": "https://github.com/wand125/square-packing/releases/tag/cubes-n-dim-v2"
+    },
+    {
+     "label": "Hakkush-07/square-packing",
+     "url": "https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md"
     }
    ],
    "releases": [],
    "url": "https://github.com/wand125/square-packing/issues/21",
-   "updated": "2026-10-17",
+   "updated": "2026-12-11",
    "paper": "paper-cubes-n-dim.html"
   },
   {

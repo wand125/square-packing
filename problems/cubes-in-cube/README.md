@@ -3,6 +3,11 @@
 **s₃(25) = s₃(26) = 3** (added 2026-10): proved with a closed counting measure and two independent checkers; see
 [`closed-measure/`](closed-measure/). The rest of this page is about n = 9, 10.
 
+**A stronger result by another author** (added 2026-12-11): [Hakkush-07/square-packing](https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md)
+proves s₃(n) = 3 for 22 ≤ n ≤ 27 in Lean 4, by a 21-point lemma. It includes our n = 25, 26. We built commit
+`3def015a` and replayed its 190 modules through the Lean kernel (2026-12-11): no errors, and the theorems listed in its
+axiom check use only Lean's standard axioms.
+
 Let s₃(n) be the side of the smallest cube that contains n unit cubes with pairwise disjoint interiors (any
 positions, any orientations).
 
