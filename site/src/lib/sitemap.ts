@@ -19,6 +19,7 @@ export const PAGES: Page[] = [
   { file: 'rect-player.html', en: 'Player', ja: '再生', title: 'Rectangles Player', group: '' },
   { file: 'lean-proofs.html', en: 'Lean proofs', ja: 'Lean による証明', title: 'Five, Six and Nine Squares in Triangles and Two Unit Hypercubes', group: '' },
   { file: 'paper-minimum-widths.html', en: 'Minimum widths (draft)', ja: '最小幅（作業稿）', title: 'Minimum Widths for Unit Squares in Thin Rectangles', group: '' },
+  { file: 'triangle-records.html', en: '56 squares and lattice bounds', ja: '正三角形に 56 枚と格子下界', title: '56 Unit Squares and Lattice Bounds in an Equilateral Triangle', group: '' },
   { file: 'paper-triangle.html', en: 'Equilateral triangle', ja: '正三角形', title: 'Unit Squares in an Equilateral Triangle', group: '' },
   { file: 'paper-domino.html', en: '1×2 rectangle, n = 4', ja: '1×2 長方形 n = 4', title: 'Four Unit Squares in a 1×2 Rectangle', group: '' },
   { file: 'paper-right-isosceles.html', en: 'Right isosceles triangle', ja: '直角二等辺三角形', title: 'Unit Squares in a Right Isosceles Triangle', group: '' },

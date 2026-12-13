@@ -1,0 +1,27 @@
+{
+ "schema": "asset/v1",
+ "id": "triangle-lattice:n137",
+ "claim": "No 137 non-overlapping unit squares fit in an equilateral triangle of side less than v = 17 + 2/√3 ≈ 18.154701.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+ "check_cwd": "problems/triangle",
+ "check_note": "Read the reduction to six points in README.md. The command verifies the six-point premise, compares 13 regenerated inputs with the recorded summaries and checks the packing of 56 squares.",
+ "documents": [
+  "problems/triangle/certificates/series11-23/README.md",
+  "problems/triangle/certificates/series11-23/receipts.json",
+  "problems/triangle/certificates/series11-23/lean/README.md"
+ ],
+ "files_sha256": {
+  "problems/triangle/certificates/series11-23/README.md": "1c2b89b3983db7850c29433c0622fef5ab8d05404171d61508e699bf0f9371fd",
+  "problems/triangle/certificates/series11-23/receipts.json": "03b5f96a1020f1a68c08858f18bd51779082fbb8a75a7a57d32c53701ffe4223",
+  "problems/triangle/certificates/series11-23/verify_lattice.py": "76190bf95cf837295611b5a9b4ba9801c7e885ffff226a6391e583b2274dfa6b",
+  "problems/triangle/certificates/series11-23/n56.json": "998a46a404b1f3fbb42aa4883271df6948a0ecead33c169f6602651dcb9cdafa"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/triangle/certificates/series11-23"
+ },
+ "check_extended": "cd certificates/series11-23/lean && python3 -IB verify.py"
+}

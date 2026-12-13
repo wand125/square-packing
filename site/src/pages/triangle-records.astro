@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/ui/T.astro';
+import {readRepoText} from '../lib/data';
+import {fraction} from '../lib/results';
+import {GH, url} from '../lib/sitemap';
+import {tex} from '../lib/tex';
+import '../styles/paper.css';
+
+const path = 'problems/triangle/';
+const folder = path+'certificates/series11-23/';
+const docs = GH+'/blob/main/';
+type Root3 = [string,string];
+type Shape = {vertices: [Root3, Root3][]};
+const packing: {squares:Shape[],container:Shape} = JSON.parse(readRepoText(folder+'n56.json'));
+const {records}: {records:{m:number,n:number}[]} = JSON.parse(readRepoText(folder+'receipts.json'));
+const sqrt3 = Math.sqrt(3), q = sqrt3/2, d = (1+sqrt3)/3;
+const side = (m:number) => m+2/sqrt3;
+const height = (m:number) => 1+m*q;
+// Decimal coordinates are used only for the illustration and rounded comparisons.
+const value = ([a,b]:Root3) => fraction(a)+fraction(b)*sqrt3;
+const vertices = ({vertices}:Shape) => vertices.map(([x,y])=>[value(x),value(y)]);
+const polygon = (p:number[][]) => p.map(([x,y])=>x+','+y).join(' ');
+const squares = packing.squares.map(vertices);
+const points = Array.from({length:10},(_,r)=>Array.from({length:10-r},(_,u)=>({
+  x:1+1/sqrt3+r/2+u, y:d+r*q, local:r>=3 && u>=2 && 9-r-u>=2
+}))).flat();
+const isBase = (p:number[][]) => p.some(([,y])=>y===0);
+if (squares.length!==56 || squares.filter(isBase).length!==11 ||
+    points.length!==55 || points.filter(p=>p.local).length!==6 ||
+    records.length!==13 || records.some(({m,n},i)=>m!==11+i || n!==m*(m-1)/2+1))
+  throw Error('Unexpected triangle data');
+const rows = records.map(({m,n})=>({m,n,V:side(m),A:Math.sqrt(4*n/sqrt3),C:Math.sqrt(1+4*n/sqrt3)}));
+const links = [
+  ['n56','56 squares','56 枚の最小辺長'],
+  ['proof','Six points','6 点から 55 点へ'],
+  ['geometry','Geometric proof','幾何証明'],
+  ['records','13 records','13 件の比較'],
+  ['area','Area bound','面積下界'],
+  ['verify','Checks','検算する']
+];
+const formula = (s:string)=>tex('\\('+s+'\\)');
+---
+<Base file="triangle-records.html" title="56 Unit Squares and Lattice Bounds in an Equilateral Triangle" katex>
+<div class="paper pp-wide tr">
+  <nav class="tr-nav">
+    <p class="pp-kicker dim"><T en="Contents" ja="目次"/></p>
+    {links.map(([id,en,ja])=><a href={'#'+id}><T en={en} ja={ja}/></a>)}
+  </nav>
+  <article class="pp-main">
+    <header class="pp-head" id="n56">
+      <div class="pp-kicker dim"><T en="Equilateral triangle · December 2026" ja="正三角形　2026 年 12 月"/></div>
+      <h1><T en="How small a triangle can hold 56 unit squares?" ja="単位正方形 56 枚が入る最小の正三角形"/></h1>
+      <p class="pp-lead"><T en="The minimum side is about 12.154701. Each square may turn and move independently. Boundaries may touch, and interiors must be disjoint." ja="最小辺長は約 12.154701。各正方形の位置と向きは自由です。境界で接してもよく、内部は互いに交わらないものとします。"/></p>
+      <div class="pp-result" set:html={formula('s_{\\triangle}(56)=11+2/\\sqrt{3}')}/>
+    </header>
+    <figure>
+      <input type="checkbox" id="show-pack" checked/>
+      <label for="show-pack"><T en="56 squares" ja="正方形 56 枚"/></label>
+      <input type="checkbox" id="show-lattice"/>
+      <label for="show-lattice"><T en="55 points" ja="格子点 55 個"/></label>
+      <input type="checkbox" id="show-six"/>
+      <label for="show-six"><T en="6-point set" ja="6 点の例"/></label>
+      <svg viewBox={[-.14,-.14,side(11)+.28,height(11)+.28].join(' ')} role="img" aria-labelledby="construction">
+        <g transform={'translate(0 '+height(11)+') scale(1 -1)'}>
+          <polygon class="outline" points={polygon(vertices(packing.container))}/>
+          <g class="squares">{squares.map(p=><polygon class={isBase(p)?'base-row':'upper'} points={polygon(p)}/>)}</g>
+          <g class="lattice">{points.map(p=><circle cx={p.x} cy={p.y} r=".071"/>)}</g>
+          <g class="six">
+            <polygon points={polygon([[3.5,3*q],[3.5+side(4),3*q],[3.5+side(4)/2,3*q+height(4)]])}/>
+            {points.filter(p=>p.local).map(p=><circle cx={p.x} cy={p.y} r=".102"/>)}
+          </g>
+        </g>
+      </svg>
+      <figcaption id="construction"><T en="Eleven squares stand along the base and 45 fit above. Show the lattice to see why a smaller container fails. The dashed triangle illustrates one translated six-point set." ja="底辺に沿う 11 枚と、その上の 45 枚。格子点を重ねると、これ以上小さくできない理由を追えます。破線は 6 点を含む小三角形を平行移動した一例です。"/></figcaption>
+    </figure>
+    <p><T en="The base row starts at x = 1/√3. Each coordinate of the 224 vertices has the exact form a + b√3 for rational a and b. Checking containment and all 1,540 pairs proves that this side length is attainable." ja="底の列の左端は x = 1/√3 です。全 224 頂点の座標を有理数 a, b で a + b√3 と表し、三角形への包含と全 1,540 組の内部非交差を検査しました。これで図の辺長が実際に達成できます。"/>
+      <a href={docs+folder+'n56.json'}><T en="Exact coordinates" ja="厳密な座標"/></a></p>
+
+    <h2 id="proof"><T en="Why 55 points rule out a smaller triangle" ja="55 個の格子点で、より小さい三角形を除く"/></h2>
+    <p><T en="Use an integer m ≥ 4. At m = 11 the following argument gives the other half of the result for 56. For every m it gives a lower bound." ja="整数 m ≥ 4 に対し、次の下界が成り立ちます。m = 11 が 56 枚で、上の配置と同じ値になります。"/></p>
+    <div class="equations">
+      <span set:html={formula('n_m=m(m-1)/2+1')}/>
+      <span set:html={formula('s_{\\triangle}(n_m)\\ge V_m=m+2/\\sqrt{3}')}/>
+    </div>
+    <ol class="steps">
+      <li><strong><T en="Mark a triangular lattice." ja="三角格子に印を付けます。"/></strong>
+        <T en="Set q = √3/2 and d = (1 + √3)/3. Inside the triangle of side Vₘ, mark the points whose distances to its three sides are d + qi, d + qj and d + qk. The indices are nonnegative integers with sum m − 2. There are m(m − 1)/2 points. At m = 11 the rows contain 10, 9, …, 1 points." ja="q = √3/2、d = (1 + √3)/3 とします。辺長 Vₘ の正三角形で、3 辺までの距離が d + qi、d + qj、d + qk となる点を取ります。i, j, k は和が m − 2 の非負整数です。点の数は m(m − 1)/2 個。m = 11 なら各段に 10、9、…、1 個並びます。"/></li>
+      <li><strong><T en="Check six points once." ja="6 点を一度だけ検査します。"/></strong>
+        <T en="At m = 4 every closed unit square in the triangle contains one of its six points, including any on the boundary. This is the capture lemma used in the seven-square proof. An exact subdivision check covers every position and angle in 1,080 nodes, with none unresolved." ja="m = 4 の三角形内では、どの閉単位正方形も、境界を含めて 6 点のどれかを含みます。7 枚の証明で使った捕捉補題です。位置と角度の全範囲を厳密に分割して検査し、1,080 節点で未判定は 0 です。"/></li>
+      <li><strong><T en="Move the sides inward." ja="3 辺を内側に動かします。"/></strong>
+        <T en="Choose any one square and let aᵢ be the shortest distance from the square to side i. Its centre distances sum to the altitude 1 + mq. Each half-width is at most √2/2. Consequently" ja="任意の 1 枚を取り、正方形から第 i 辺までの最短距離を aᵢ とします。中心からの 3 距離の和は高さ 1 + mq で、正方形の各方向の半幅は √2/2 以下なので、次が成り立ちます。"/>
+        <div class="equations">
+          <span set:html={formula('\\sum_i a_i\\ge 1+mq-3\\sqrt{2}/2')}/>
+          <span set:html={formula('1+mq-3\\sqrt{2}/2>(m-2)q')}/>
+          <span set:html={formula('\\sum_i\\lfloor a_i/q\\rfloor>m-5')}/>
+        </div>
+        <T en="The last sum is an integer, so we can move the sides inward by a total of m − 4 steps of length q without touching the square’s interior. The remaining triangle has altitude 1 + 4q. Its six points have the same indices as before plus the three step counts. All six are among our original points." ja="最後の和は整数なので m − 4 以上です。そこで、正方形の内部に入らずに 3 辺を合計 m − 4 歩、1 歩 q ずつ内側に動かせます。残った小三角形の高さは 1 + 4q です。小三角形の 6 点の各添字に、対応する辺を動かした歩数を足すと、元の格子点の添字になります。"/></li>
+      <li><strong><T en="Count distinct points." ja="異なる点を数えます。"/></strong>
+        <T en="If nₘ squares fitted at a smaller side length, enlarge the whole arrangement to side Vₘ. Inside each enlarged square place a unit square with the same centre and orientation. The new closed squares lie strictly inside the enlarged ones, so even their boundaries are disjoint. Each needs a different marked point, but there are only nₘ − 1." ja="もし辺長 Vₘ 未満で nₘ 枚が入れば、全体を辺長 Vₘ まで拡大します。各正方形の中心と向きを保ち、一辺だけを 1 に戻すと、拡大した各正方形の内部に収まり、境界でも互いに離れます。1 枚ずつ異なる格子点が必要ですが、点は nₘ − 1 個しかありません。"/></li>
+    </ol>
+    <p><a href={docs+folder+'README.md'}><T en="Full proof and the six-point check" ja="証明の詳細と 6 点の検査"/></a></p>
+
+    <h2 id="geometry"><T en="A geometric proof for every m ≥ 2" ja="すべての m ≥ 2 を扱う別の幾何証明"/></h2>
+    <p><T en="The same lattice bound follows without the six-point computation. To show that each closed square contains a lattice point, classify its centre by its distances to the three sides." ja="同じ格子下界を、6 点の計算機検査を使わずに示す方法もあります。正方形の中心から 3 辺までの距離を調べて、格子点を 1 個以上含むことを次のように示します。"/></p>
+    <ul class="sources">
+      <li><T en="If all three distances are at least d, the centre lies in the mesh. A unit triangle containing the centre has at least one vertex in the square. For m = 2 the mesh is a single point." ja="3 辺までの距離がすべて d 以上なら、中心は格子が張る三角形の中です。中心を含む一辺 1 の小三角形の少なくとも 1 頂点が正方形に入ります。m = 2 の格子は 1 点です。"/></li>
+      <li><T en="If exactly one distance is below d, project the centre onto the first lattice row along that side. The square reaches a neighbouring point on that row. Beyond the row, the nearest endpoint lies inside the square’s incircle." ja="1 辺までの距離だけが d 未満なら、中心から、その辺に最も近い格子点の列に垂線を下ろします。列の途中なら隣り合う 2 点の一方が正方形に入ります。列の外なら近い端点が内接円に入ります。"/></li>
+      <li><T en="If two distances are below d, the two wall constraints put the corner point of the mesh within half a unit along each of the square’s axes." ja="2 辺までの距離が d 未満なら、隣り合う 2 辺を越えないことから、格子の隅の点と中心とのずれは正方形の両軸に沿って各 1/2 以下になります。"/></li>
+    </ul>
+    <p><T en="For any common side a > 0 and any finite number of squares greater than m(m − 1)/2, this proves the lower bound aVₘ. The result covers every real angle. For 56 the matching upper bound uses the coordinate check above." ja="正方形の共通の辺長が a > 0 で、枚数が m(m − 1)/2 より多ければ、向きが任意の実数角でも下界は aVₘ です。この定理が扱うのは下界で、56 枚での上界は冒頭の座標検査から得ます。"/></p>
+    <p><a href="https://erich-friedman.github.io/papers/squares/squares.html#technicallemmas">Erich Friedman, <i>Packing Unit Squares in Squares: A Survey and New Results</i>, §4 (2009)</a>.
+      <T en="Lemma 3 gives the three-vertex result. Lemma 2 applies between consecutive points with x = 1 and y = d. The linked proof derives both cases and also treats the row endpoints and the 60° corner. The Lean code checks the complete argument." ja="3 頂点の主張は補題 3、隣り合う 2 点の間の主張は補題 2 で x = 1、y = d とした場合に当たります。下の証明ではこの 2 つを導き直し、列の端点と 60° の角も扱い、格子下界全体を Lean で形式化しました。"/></p>
+    <p><a href={docs+folder+'lean/README.md'}><T en="Complete argument and Lean sources" ja="幾何証明の全文と Lean ソース"/></a> · <a href={docs+folder+'lean/GridBound.lean'}>EquiGrid.lower_bound</a></p>
+
+    <h2 id="records"><T en="Thirteen records, three lower bounds" ja="13 件の記録と 3 種類の下界"/></h2>
+    <p><T en="Only the first row includes a matching packing. For the remaining rows we give lower bounds. Bold figures mark the strongest of the three bounds on that row. The decimals are rounded for display." ja="この表で一致する配置を示すのは最初の 56 枚だけです。ほかの行は下界を示します。各行で 3 種のうち最も強い下界を太字にしました。小数は表示用の丸め値です。"/></p>
+    <div class="legend">
+      <span><T en="Lattice" ja="格子"/> <span set:html={formula('V_m=m+2/\\sqrt{3}')}/></span>
+      <span><T en="Area" ja="面積"/> <span set:html={formula('A_n=\\sqrt{4n/\\sqrt{3}}')}/></span>
+      <span><T en="Three tips" ja="3 隅を除く面積"/> <span set:html={formula('C_n=\\sqrt{1+4n/\\sqrt{3}}')}/></span>
+    </div>
+    <table class="bounds">
+      <thead><tr><th scope="col">m</th><th scope="col">n</th><th scope="col">Vₘ</th><th scope="col">Aₙ</th><th scope="col">Cₙ</th></tr></thead>
+      <tbody>{rows.map(({m,n,V,A,C})=><tr data-n={n}>
+        <td>{m}</td><th scope="row">{n}</th>
+        {[V,A,C].map(v=><td>{v===Math.max(V,A,C)?<strong>{v.toFixed(5)}</strong>:v.toFixed(5)}</td>)}
+      </tr>)}</tbody>
+    </table>
+    <p><T en="At 232 squares the lattice beats ordinary area, yet the three-corner bound is stronger still. At 254 both area estimates exceed the lattice bound." ja="232 枚では格子下界が通常の面積下界を上回り、3 隅を除くとさらに強くなります。254 枚では両方の面積下界が格子下界を上回ります。"/></p>
+
+    <h2 id="area"><T en="Three empty corners" ja="正方形が入れない 3 隅を引く"/></h2>
+    <p><T en="At each vertex take the inward bisector as the x-axis. The two inward unit normals add to the unit vector along this axis. The centre must be at least a half-width away from each side. Subtracting the square’s half-width along the bisector puts every point at x ≥ 1/2, for any orientation." ja="頂点を原点とし、内角の二等分線を x 軸とします。隣り合う 2 辺の内向き単位法線の和は、この軸に沿う単位ベクトルです。各辺から正方形の中心までの距離は法線方向の半幅以上です。2 方向の半幅の和から二等分線方向の半幅を引くと、どの向きでも正方形の各点は x ≥ 1/2 を満たします。"/></p>
+    <p><T en="This leaves three empty tips of height 1/2 and area √3/12 each. Subtracting their combined area √3/4 gives Cₙ for every n ≥ 1." ja="したがって、高さ 1/2、面積 √3/12 の部分が 3 隅で空きます。面積の合計 √3/4 を引くと、すべての n ≥ 1 で下界 Cₙ が得られます。"/>
+      <a href={docs+path+'CORNER-AREA.md'}><T en="Both angle cases and exact comparisons" ja="角度による 2 つの場合と厳密な比較"/></a></p>
+
+    <h2 id="verify"><T en="What the checks establish" ja="検算で確かめること"/></h2>
+    <p><T en="Run these commands in problems/triangle with Python 3.10 or newer. The repository includes all files needed for these two checks." ja="リポジトリの problems/triangle で Python 3.10 以上を使います。下の 2 つの検査には、追加のデータのダウンロードは不要です。"/></p>
+    <pre><code>python3 -IB certificates/series11-23/verify_lattice.py --seed
+python3 -IB tools/check_corner_area.py</code></pre>
+    <p><T en="The first command checks the exact packing, regenerates all 13 lattice inputs, compares their SHA-256 hashes with the records and verifies the six-point premise. Without --seed it skips that last check. The second command compares the bounds using exact arithmetic. The geometric arguments are in the linked proofs." ja="1 行目は 56 枚の配置を厳密に検査し、再生成した 13 入力の SHA-256 を照合して、6 点の捕捉を検査します。--seed を省くと最後の捕捉検査を飛ばします。2 行目は下界の大小を厳密に検算します。幾何の論証はリンク先の証明にあります。"/></p>
+    <p><T en="In October 2026 the original direct computations used subdivision for all 13 inputs. An independent angular sweep also succeeded for 56 and 67. The short check above uses the six-point reduction, so it does not repeat those large computations. We make no priority claim for these bounds or the packing." ja="2026 年 10 月に 13 入力すべてを領域分割で直接検査し、56・67 枚は別の角度掃引法でも確認しました。上の短い検算は 6 点への帰着を使うため、過去の大きな計算を繰り返しません。これらの下界や配置について先取性は主張しません。"/></p>
+    <p><T en="The separate geometric proof uses Lean 4.29.0-rc8 and a pinned Mathlib revision. With dependencies built, run these commands from problems/triangle." ja="別の幾何証明には Lean 4.29.0-rc8 と版を固定した Mathlib を使います。依存関係の構築後、problems/triangle から次を実行します。"/></p>
+    <pre><code>cd certificates/series11-23/lean
+python3 -IB verify.py</code></pre>
+    <p><T en="The script builds and replays all ten modules with LeanChecker. It inspects the types and axioms of 56 named theorems, allowing only propext, Classical.choice and Quot.sound." ja="全 10 モジュールを構築して LeanChecker で再検査します。記名定理・補題 56 件の型と公理を調べ、許容する公理を propext、Classical.choice、Quot.sound の 3 つに限っています。"/></p>
+    <ul class="sources">
+      <li><a href={docs+folder+'lean/README.md'}><T en="Independent Lean project and geometric proof" ja="独立した Lean プロジェクトと幾何証明"/></a></li>
+      <li><a href={docs+folder+'README.md'}><T en="Lattice proof, packing checks and reproduction commands" ja="格子の証明、配置検査と再現コマンド"/></a></li>
+      <li><a href={docs+folder+'receipts.json'}><T en="Recorded checks, counts and hashes" ja="検査の記録・件数・ハッシュ"/></a></li>
+      <li><a href={docs+path+'SERIES.md'}><T en="Earlier lattice results" ja="以前の格子系列の結果"/></a></li>
+      <li><a href={url('results.html')+'?cont=triangle&best=0'}><T en="All indexed triangle claims" ja="正三角形の公開台帳"/></a></li>
+      <li><a href={url('paper-triangle.html')}><T en="Original paper" ja="当時の論文"/></a>　<a href={url('lean-proofs.html')+'#tn5'}><T en="Lean proofs for 5, 6 and 9" ja="5・6・9 枚の Lean 証明"/></a></li>
+    </ul>
+  </article>
+</div>
+</Base>
+<style>
+  .tr-nav { display: grid; gap: 8px; position: sticky; top: 18px; font-size: 13px; }
+  .tr-nav p { margin: 0; }
+  .tr h2 { font-size: 17px; }
+  .tr figure { text-align: center; margin: 18px 0; }
+  .tr input { accent-color: var(--acc); vertical-align: middle; margin: 0 4px 0 8px; }
+  .tr label { font-size: 13px; cursor: pointer; display: inline-block; padding: 5px 0; }
+  .tr svg { display: block; width: min(100%,510px); margin: 8px auto; }
+  .tr figcaption { color: var(--fg2); font-size: 13px; text-align: left; max-width: 64ch; margin: 8px auto; }
+  .outline { fill: var(--bg2); stroke: var(--fg); stroke-width: .027; }
+  .upper, .base-row { stroke-width: .016; stroke: var(--link); fill: color-mix(in srgb,var(--link) 15%,var(--bg2)); }
+  .base-row { stroke: var(--ok); fill: color-mix(in srgb,var(--ok) 28%,var(--bg2)); }
+  .lattice circle, .six circle { fill: var(--acc); stroke: var(--bg); stroke-width: .024; }
+  .six polygon { stroke: var(--fg); fill: color-mix(in srgb,var(--bg) 28%,transparent); stroke-dasharray: .12 .08; stroke-width: .035; }
+  .six circle { fill: var(--fg); }
+  #show-pack:not(:checked) ~ svg .squares, #show-lattice:not(:checked) ~ svg .lattice, #show-six:not(:checked) ~ svg .six { display: none; }
+  .steps, .sources { padding-left: 1.5em; }
+  .steps li { margin-bottom: .8em; }
+  .equations, .legend { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 8px; margin: 10px 0 14px; font-size: .95em; }
+  .legend { font-size: .9em; }
+  .tr .bounds { display: table; width: 100%; max-width: 620px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tr .bounds th, .tr .bounds td { text-align: right; padding: 5px 6px; }
+  .bounds td strong { color: var(--ok); }
+  .bounds tr[data-n="56"] { background: var(--bg2); }
+  .tr pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--bg2); }
+  @media (max-width:900px) {
+    .tr-nav { position: static; display: flex; gap: 2px 12px; flex-wrap: wrap; font-size: 12px; }
+    .tr-nav p { display: none; }
+  }
+  @media (max-width:490px) {
+    .tr .bounds { font-size: 12px; }
+    .tr .bounds th, .tr .bounds td { padding: 5px 2px; }
+    .tr label { font-size: 12px; }
+    .tr input { margin: 0 3px 0 4px; width: 18px; }
+    .equations { font-size: .88em; }
+  }
+</style>

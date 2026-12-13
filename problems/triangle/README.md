@@ -1,7 +1,7 @@
-# Unit squares in an equilateral triangle: optimal packings for n = 2, 3, 4, 6, 7, 11, 16, 22, 29, 37 and 46
+# Unit squares in an equilateral triangle
 
 Let s△(n) be the side of the smallest equilateral triangle that contains n non-overlapping unit
-squares (any positions, any angles).
+squares (any positions, any angles). The October 2026 results follow. See [later records](#later-records) for **n = 56**, the general lattice bound and subsequent proofs for 5, 6 and 9.
 
 | n | s△(n) | ≈ | optimal packing (upper bound) | lower-bound certificate |
 |---|---|---|---|---|
@@ -28,10 +28,10 @@ Friedman's n = 28 packing (1997); for n = 46 the packing is Joshua Wolk's (Septe
 they are optimal. For n = 7, …, 29 the packing is rows of axis-parallel squares standing on the base, and the
 certificate is a patch of the unit triangular lattice (all weights 1, with Lemma P); the series and why the rows
 stop being enough at n = 37 and 46 are described in `SERIES.md`.
-The results are computer-assisted and checked by two independent checkers. The lower bounds for every n except 6
+The results are computer-assisted and checked by two independent checkers. The lower bounds in this table except for 6
 and 46 and the upper bounds for n = 2, 3, 4, 7, …, 29 are also checked in Lean 4. They have not been peer reviewed.
 
-## Novelty
+## Literature checks for the October results
 
 - Friedman's table lists n = 1 and n = 2 as "Trivial". The proof for n = 2 is included because it
   is the simplest instance of the method.
@@ -149,11 +149,35 @@ checker, proved sound in Lean once: each leaf of a box tree carries a Farkas-typ
 directly and uses neither the D3 symmetry nor Lemma P. The trusted base and the build are
 described in `lean/triangle/README.md`.
 
-## Not done yet
+## Later records
 
-- n = 5. Its best known side is 2 + 4/√3, the same as s△(6), so s△(5) ≤ s△(6) = 2 + 4/√3; the lower
-  bound is work in progress.
+**December 2026.** [The 56-square construction and proof](certificates/series11-23/README.md)
+give **s△(56) = 11 + 2/√3**. Eleven squares lie along the base and 45 above them.
+The exact coordinates establish attainment. We make no priority or uniqueness claim.
+
+For every integer m ≥ 2 the [lattice argument](SERIES.md) gives
+s△(m(m − 1)/2 + 1) ≥ m + 2/√3. See the separate [geometric proof in Lean](certificates/series11-23/lean/README.md).
+For m ≥ 4 a reduction to a six-point lemma also gives a short independent check.
+We publish records for m = 11 through 23. Only m = 11 has a matching construction in
+this batch. At n = 232 and 254 the [three-corner area bound](CORNER-AREA.md)
+is stronger. See the [diagram and comparison table](https://wand125.github.io/square-packing/triangle-records.html).
+
+From this directory, with Python 3.10+ and its standard library, run
+
+```sh
+python3 -IB certificates/series11-23/verify_lattice.py --seed
+python3 -IB tools/check_corner_area.py
+```
+
+The first command checks the six-point premise, the construction and the identities
+of the 13 inputs. The second checks the area comparisons. Read the accompanying
+proofs for the geometric arguments. No release download is required.
+
+Separate Lean proofs give
+[s△(5)](https://wand125.github.io/square-packing/lean-proofs.html#tn5) =
+[s△(6)](https://wand125.github.io/square-packing/lean-proofs.html#tn6) = 2 + 4/√3
+and [s△(9)](https://wand125.github.io/square-packing/lean-proofs.html#tn9) = 3 + 4/√3.
 
 ## Licence
 
-MIT (see `LICENSE`). The packings shown in the table are from Erich Friedman's Packing Center.
+MIT (see `LICENSE`). The packings shown in the October table are from Erich Friedman's Packing Center.

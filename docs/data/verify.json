@@ -1,34 +1,40 @@
 {
  "steps": [
   {
-   "en": "Download the asset(s) from the release named in `release_tag`.",
-   "ja": "`release_tag` に示された Release から asset をダウンロードする。",
-   "source": "README.md#L43-L44"
+   "en": "If `assets` is empty, use the files in git and go to step 4. Otherwise download the assets from the release named in `release_tag`.",
+   "ja": "`assets` が空なら git 内のファイルを使って手順 4 へ進む。それ以外は `release_tag` の Release から資産を取得する。",
+   "source": "README.md#L37-L39"
   },
   {
-   "en": "Compare the SHA-256 with the value in `INDEX.json`; each release also has `SHA256SUMS`.",
-   "ja": "SHA-256 を照合する。各 Release には `SHA256SUMS` もある。",
-   "source": "README.md#L44-L45"
+   "en": "Compare each SHA-256 with the manifest in the certificate folder or the release’s `SHA256SUMS`.",
+   "ja": "資産ごとの SHA-256 を証明書フォルダのマニフェストまたは Release の `SHA256SUMS` と照合する。",
+   "source": "README.md#L52-L55"
   },
   {
    "en": "Run `unpack` from the repository root. It puts the data files back next to the documents, restoring the original layout.",
    "ja": "リポジトリのルートで `unpack` を実行する。データファイルが文書の隣に戻り、元の配置が復元される。",
    "cmd": "tar xzf certificates__n4.tar.gz -C problems/domino",
-   "source": "README.md#L45-L46"
+   "source": "README.md#L52-L55"
   },
   {
    "en": "Run `check` in `check_cwd`.",
    "ja": "`check_cwd` で `check` を実行する。",
    "cmd": "cd problems/domino && python checker/check.py certificates/n4/n4_cert.json --n 4 --max-depth 30 --jobs 4",
-   "source": "README.md#L46-L47"
+   "source": "README.md#L52-L55"
   },
   {
    "en": "Assets larger than 1.9 GiB are split into `.partNNN` files; `unpack` joins them.",
    "ja": "1.9 GiB を超える asset は `.partNNN` に分割されている。`unpack` が結合する。",
-   "source": "README.md#L46-L47"
+   "source": "README.md#L52-L55"
   }
  ],
  "requirements": [
+  {
+   "tool": "problems/triangle/certificates/series11-23/lean",
+   "en": "Lean 4.29.0-rc8 with the pinned Mathlib version and Python 3.10+. With the dependencies built, run `python3 -IB verify.py` for the geometric lattice bound.",
+   "ja": "Lean 4.29.0-rc8、版を固定した Mathlib と Python 3.10 以上。依存関係の構築後に `python3 -IB verify.py` で格子下界の幾何証明を検算する。",
+   "source": "problems/triangle/certificates/series11-23/lean/README.md"
+  },
   {
    "tool": "tools/ (solver, ladder, transfer, performance, tests)",
    "en": "Python 3.10+ and a C++ compiler (g++) for the verifier. requirements.txt: numpy>=1.24, scipy>=1.10, highspy>=1.7, pytest>=7.",

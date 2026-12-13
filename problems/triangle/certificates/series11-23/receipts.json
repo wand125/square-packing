@@ -1,0 +1,233 @@
+{
+  "checker_commit": "7400660ddf40dda7b349b4910534015654e581ee",
+  "checker_files_sha256": {
+    "tools/make_lattice_cert.py": "c594db2a62f953fa6e47a33d5283881ce4ba5bc241d447df41c3f0fc8e538bb9",
+    "checker/check.py": "24a5c99b4b5d20bd1bc441d23cd60ecae6fcab18495f97dc01d2b4068226c4dd",
+    "checker/q3.py": "0a87e069f764295ffcd09cbab0dcc1bec088b90371b74fa4036d8a859542707b",
+    "checker/poly.py": "91240fa1f94e1e3e1de88a67598f66116f476ad88e5a85f5a63d901bab5176e0",
+    "checker2/q3.py": "479bfb00300f264dc95f36620bef3599328b5c0ee0cb9f395e7247d2521a993e",
+    "checker2/sweep.py": "3cf54034dd8c01e9f147c2c7fba78b076ba60dacacc431cdc60676616c369e75"
+  },
+  "records": [
+    {
+      "m": 11,
+      "n": 56,
+      "L": "11+2/3*sqrt3",
+      "certificate_sha256": "388107f5074925e85591d4ae041995935534320ecffd1f6dedc3ace7714adfa2",
+      "points": 55,
+      "total_weight": "55",
+      "pairs": 135,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 8922,
+        "max_depth": 24,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      },
+      "sweep": {
+        "status": "verified",
+        "critical_roots_in_0_1": 21373,
+        "samples": 21372,
+        "min_capture_weight": "1"
+      }
+    },
+    {
+      "m": 12,
+      "n": 67,
+      "L": "12+2/3*sqrt3",
+      "certificate_sha256": "94d206b63d64f40276e8aaa27ec968843aefe5fb05eb7daa2a97d110527f16d5",
+      "points": 66,
+      "total_weight": "66",
+      "pairs": 165,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 12174,
+        "max_depth": 26,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      },
+      "sweep": {
+        "status": "verified",
+        "critical_roots_in_0_1": 27397,
+        "samples": 27396,
+        "min_capture_weight": "1"
+      }
+    },
+    {
+      "m": 13,
+      "n": 79,
+      "L": "13+2/3*sqrt3",
+      "certificate_sha256": "2b0fd361a2fb02c4f1eb887f02cba6d43cd9ae2226f3cf80ef7ce919a552b7e9",
+      "points": 78,
+      "total_weight": "78",
+      "pairs": 198,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 15814,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 14,
+      "n": 92,
+      "L": "14+2/3*sqrt3",
+      "certificate_sha256": "88814eef58c9aa6be644868aef6b073951b437ea78a63fe61f7813ea578b89af",
+      "points": 91,
+      "total_weight": "91",
+      "pairs": 234,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 17926,
+        "max_depth": 26,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 15,
+      "n": 106,
+      "L": "15+2/3*sqrt3",
+      "certificate_sha256": "1805d35504257e119aaba7848be8d630868f5b0f816b05d527f2e54318024ca2",
+      "points": 105,
+      "total_weight": "105",
+      "pairs": 273,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 20610,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 16,
+      "n": 121,
+      "L": "16+2/3*sqrt3",
+      "certificate_sha256": "2bf922bccabe0e84aed2d11892cb488b825ea3ac364291b0acc251fecdf261ae",
+      "points": 120,
+      "total_weight": "120",
+      "pairs": 315,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 24534,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 17,
+      "n": 137,
+      "L": "17+2/3*sqrt3",
+      "certificate_sha256": "6cbf291f60c82d86c428cf2e17d1dcb51355134fcc2b1c74d74d52c849a936d5",
+      "points": 136,
+      "total_weight": "136",
+      "pairs": 360,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 30074,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 18,
+      "n": 154,
+      "L": "18+2/3*sqrt3",
+      "certificate_sha256": "64c38f668a49d8f771dd70ce4e7cac62f0e206293f8c1edb896140932efed3d6",
+      "points": 153,
+      "total_weight": "153",
+      "pairs": 408,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 31188,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 19,
+      "n": 172,
+      "L": "19+2/3*sqrt3",
+      "certificate_sha256": "77783776b283708468565e23edc378a4897c995fe4c3b4d54a6ad6743f26cc25",
+      "points": 171,
+      "total_weight": "171",
+      "pairs": 459,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 35942,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 20,
+      "n": 191,
+      "L": "20+2/3*sqrt3",
+      "certificate_sha256": "842cdd3d9e584947691324f31fc60b88662edad958a666161a3e8b1765748385",
+      "points": 190,
+      "total_weight": "190",
+      "pairs": 513,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 30116,
+        "max_depth": 26,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 21,
+      "n": 211,
+      "L": "21+2/3*sqrt3",
+      "certificate_sha256": "425f04e024b98cfcb6a20e8ecd9bb0af5ef017fee886effcb53642d7c9c3e277",
+      "points": 210,
+      "total_weight": "210",
+      "pairs": 570,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 34566,
+        "max_depth": 26,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 22,
+      "n": 232,
+      "L": "22+2/3*sqrt3",
+      "certificate_sha256": "136256a06ce838018c43fc557390e63d474273a19d3a1ab5302e688b2b36dcf1",
+      "points": 231,
+      "total_weight": "231",
+      "pairs": 630,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 37268,
+        "max_depth": 26,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    },
+    {
+      "m": 23,
+      "n": 254,
+      "L": "23+2/3*sqrt3",
+      "certificate_sha256": "c4d5f57ead389aaf9be944c1a1fb4595aace04ac7edd9128609836fe3fe39ef0",
+      "points": 253,
+      "total_weight": "253",
+      "pairs": 693,
+      "subdivision": {
+        "status": "verified",
+        "nodes": 42772,
+        "max_depth": 27,
+        "max_depth_limit": 60,
+        "uncertified": 0
+      }
+    }
+  ]
+}

@@ -329,6 +329,61 @@
    ]
   },
   {
+   "id": "triangle-lattice",
+   "name": {
+    "en": "Six points for a triangular lattice",
+    "ja": "6 点から得る三角格子の下界"
+   },
+   "what": {
+    "en": "Slide the three sides inward by multiples of √3/2. A triangle with six lattice points still contains the chosen square. One exact capture check suffices for every m ≥ 4. A separate geometric proof in Lean covers every m ≥ 2. The 56-square packing is checked in Q(√3).",
+    "ja": "正三角形の 3 辺を √3/2 の整数倍だけ内側へ動かし、選んだ正方形を含む格子点 6 個の正三角形を作る。6 点の捕捉を一度厳密に確かめれば、すべての m ≥ 4 に使える。別の幾何証明を Lean で形式化し、すべての m ≥ 2 を扱う。56 枚の配置は Q(√3) で検査する。"
+   },
+   "used": {
+    "en": "For n = m(m − 1)/2 + 1 the minimum side is at least m + 2/√3. The 13 records for m = 11 to 23 include equality at m = 11 (n = 56).",
+    "ja": "n = m(m − 1)/2 + 1 で最小辺長は m + 2/√3 以上。m = 11〜23 の 13 件のうち m = 11（56 枚）は等号を達成。"
+   },
+   "origin": {
+    "en": "The six points come from the seven-square proof. The geometric argument uses Friedman’s §4, Lemmas 2 and 3. The original direct checks used subdivision for all 13 records and an independent sweep for 56 and 67.",
+    "ja": "7 枚の証明に使った 6 点を利用。幾何証明の一部は Friedman の第 4 節の補題 2・3。当時は全 13 件を領域分割で直接検査し、56・67 枚は独立の掃引法でも検査した。"
+   },
+   "tools": [
+    "problems/triangle/certificates/series11-23/verify_lattice.py",
+    "problems/triangle/checker/check.py",
+    "problems/triangle/certificates/series11-23/lean/GridBound.lean"
+   ],
+   "sources": [
+    "problems/triangle/SERIES.md",
+    "problems/triangle/certificates/series11-23/README.md",
+    "problems/triangle/certificates/series11-23/receipts.json",
+    "problems/triangle/certificates/series11-23/lean/README.md"
+   ]
+  },
+  {
+   "id": "triangle-corners",
+   "name": {
+    "en": "Three empty corners",
+    "ja": "正三角形の 3 隅を除く面積下界"
+   },
+   "what": {
+    "en": "A unit square leaves an empty tip of height 1/2 at each vertex. Subtracting a total area of √3/4 gives a lower bound of √(1 + 4n/√3).",
+    "ja": "単位正方形は各頂点から高さ 1/2 未満の部分に入れない。3 隅の面積の合計 √3/4 を引くと √(1 + 4n/√3) が下界になる。"
+   },
+   "used": {
+    "en": "Every n ≥ 1. For 232 and 254 squares this exceeds the lattice bound.",
+    "ja": "すべての n ≥ 1 に適用。232 枚と 254 枚では格子下界より強い。"
+   },
+   "origin": {
+    "en": "The proof uses widths in the two inward normal directions. A short program checks the comparison with the lattice.",
+    "ja": "隣り合う 2 辺の内向き法線に沿う幅を使った証明。格子下界との大小は短いプログラムでも検算できる。"
+   },
+   "tools": [
+    "problems/triangle/tools/check_corner_area.py"
+   ],
+   "sources": [
+    "problems/triangle/CORNER-AREA.md"
+   ]
+  },
+  {
    "id": "local-lemmas",
    "name": {
     "en": "Local lemmas (Lemma P, wedge lemma, pinwheel local lemma)",

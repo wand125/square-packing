@@ -1,0 +1,23 @@
+{
+ "schema": "asset/v1",
+ "id": "triangle-corners:n254",
+ "claim": "No 254 non-overlapping unit squares fit in an equilateral triangle of side less than v = √(1 + 1016/√3) ≈ 24.240212.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB tools/check_corner_area.py",
+ "check_cwd": "problems/triangle",
+ "check_note": "The proof of the bound is in CORNER-AREA.md. The command checks the exact comparisons and rounded values in that note.",
+ "documents": [
+  "problems/triangle/CORNER-AREA.md",
+  "problems/triangle/tools/check_corner_area.py"
+ ],
+ "files_sha256": {
+  "problems/triangle/CORNER-AREA.md": "1ee237b2dc95ed67a83993e1bba84e0318714ffb5bebff890f23fc816770df38",
+  "problems/triangle/tools/check_corner_area.py": "0fee1dd7909f1985fa2d900f87e2bc4c4e9b88282f57c1eba030f7399f095736"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/triangle/CORNER-AREA.md"
+ }
+}

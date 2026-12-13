@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import T from '../components/ui/T.astro';
 import Lede from '../components/ui/Lede.astro';
-import {PREVIEW} from '../lib/sitemap';
+import {PREVIEW, url} from '../lib/sitemap';
 import '../styles/interactive.css';
 ---
 <Base file="containers.html" title="Non-Square Containers">
@@ -10,6 +10,7 @@ import '../styles/interactive.css';
 
 <div class="cv" id="ct" data-blob="https://github.com/wand125/square-packing/blob/main/" data-names="{&quot;triangle&quot;: &quot;<span data-l=\&quot;en\&quot;>Equilateral triangle (side)</span><span data-l=\&quot;ja\&quot;>正三角形（辺）</span>&quot;, &quot;right-isosceles&quot;: &quot;<span data-l=\&quot;en\&quot;>Right isosceles triangle (leg)</span><span data-l=\&quot;ja\&quot;>直角二等辺三角形（脚）</span>&quot;, &quot;hexagon&quot;: &quot;<span data-l=\&quot;en\&quot;>Regular hexagon (side)</span><span data-l=\&quot;ja\&quot;>正六角形（辺）</span>&quot;, &quot;domino&quot;: &quot;<span data-l=\&quot;en\&quot;>1×2 rectangle (short side)</span><span data-l=\&quot;ja\&quot;>1×2 の長方形（短い辺）</span>&quot;}">
 <div class="ct-pick"></div>
+<p data-cont="triangle"><a href={url('triangle-records.html')}><T en="56 squares · exact packing, 55 lattice points and the proof of optimality" ja="56 枚の厳密な配置と 55 個の格子点による最適性の証明"/></a></p>
 <div class="cv-grid">
 <div class="cv-fig"><canvas aria-label="container"></canvas>
 <div class="bar">

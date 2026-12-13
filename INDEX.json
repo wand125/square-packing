@@ -1,7 +1,7 @@
 {
  "schema": "index/v1",
  "repository": "wand125/square-packing",
- "generated": "2026-10-18",
+ "generated": "2026-12-14",
  "problems": {
   "closed-form": [
    {
@@ -6450,6 +6450,214 @@
     "documents": [
      "problems/triangle/certificates/n7/PROOF.md"
     ]
+   },
+   {
+    "id": "triangle-lattice:n56",
+    "claim": "The smallest equilateral triangle containing 56 non-overlapping unit squares has side v = 11 + 2/√3 ≈ 12.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n56.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/n56.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n67",
+    "claim": "No 67 non-overlapping unit squares fit in an equilateral triangle of side less than v = 12 + 2/√3 ≈ 13.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n67.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n79",
+    "claim": "No 79 non-overlapping unit squares fit in an equilateral triangle of side less than v = 13 + 2/√3 ≈ 14.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n79.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n92",
+    "claim": "No 92 non-overlapping unit squares fit in an equilateral triangle of side less than v = 14 + 2/√3 ≈ 15.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n92.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n106",
+    "claim": "No 106 non-overlapping unit squares fit in an equilateral triangle of side less than v = 15 + 2/√3 ≈ 16.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n106.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n121",
+    "claim": "No 121 non-overlapping unit squares fit in an equilateral triangle of side less than v = 16 + 2/√3 ≈ 17.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n121.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n137",
+    "claim": "No 137 non-overlapping unit squares fit in an equilateral triangle of side less than v = 17 + 2/√3 ≈ 18.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n137.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n154",
+    "claim": "No 154 non-overlapping unit squares fit in an equilateral triangle of side less than v = 18 + 2/√3 ≈ 19.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n154.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n172",
+    "claim": "No 172 non-overlapping unit squares fit in an equilateral triangle of side less than v = 19 + 2/√3 ≈ 20.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n172.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n191",
+    "claim": "No 191 non-overlapping unit squares fit in an equilateral triangle of side less than v = 20 + 2/√3 ≈ 21.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n191.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n211",
+    "claim": "No 211 non-overlapping unit squares fit in an equilateral triangle of side less than v = 21 + 2/√3 ≈ 22.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n211.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n232",
+    "claim": "No 232 non-overlapping unit squares fit in an equilateral triangle of side less than v = 22 + 2/√3 ≈ 23.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n232.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-corners:n232",
+    "claim": "No 232 non-overlapping unit squares fit in an equilateral triangle of side less than v = √(1 + 928/√3) ≈ 23.168536.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n232-area.ASSET.json",
+    "check": "python3 -IB tools/check_corner_area.py",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/CORNER-AREA.md",
+     "problems/triangle/tools/check_corner_area.py"
+    ]
+   },
+   {
+    "id": "triangle-lattice:n254",
+    "claim": "No 254 non-overlapping unit squares fit in an equilateral triangle of side less than v = 23 + 2/√3 ≈ 24.154701.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n254.ASSET.json",
+    "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/series11-23/README.md",
+     "problems/triangle/certificates/series11-23/receipts.json",
+     "problems/triangle/certificates/series11-23/lean/README.md"
+    ]
+   },
+   {
+    "id": "triangle-corners:n254",
+    "claim": "No 254 non-overlapping unit squares fit in an equilateral triangle of side less than v = √(1 + 1016/√3) ≈ 24.240212.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/series11-23/n254-area.ASSET.json",
+    "check": "python3 -IB tools/check_corner_area.py",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/CORNER-AREA.md",
+     "problems/triangle/tools/check_corner_area.py"
+    ]
    }
   ],
   "n17": [
@@ -6533,6 +6741,10 @@
   },
   {
    "path": "lean/valid7",
+   "readme": true
+  },
+  {
+   "path": "problems/triangle/certificates/series11-23/lean",
    "readme": true
   }
  ]

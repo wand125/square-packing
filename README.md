@@ -1,12 +1,12 @@
 # square-packing
 
-Computer-assisted results on packing unit squares: exact certificates, independent checkers, Lean
-formalizations and the tools that produced them. Everything here was previously spread over ten repositories;
-they are archived, except n11-optimality-lean, which stays active until its current work is merged; each points
-here (see "Moved from" below).
+This repository collects exact packing certificates, independent checkers, geometric proofs, Lean
+formalizations and tools for packing unit squares. The original material came from ten repositories.
+Each links here (see "Moved from" below). All are archived except n11-optimality-lean, which stays active
+until its current work is merged.
 
-`INDEX.json` is the machine-readable index: every certificate with its claim, release asset, SHA-256 and check
-command, and every checker, tool and Lean project.
+`INDEX.json` lists certificate claims, check commands and any release assets, as well as checkers,
+tools and Lean projects. For files kept in git, follow the listed documents and `check_cwd`.
 
 ## Layout
 
@@ -14,7 +14,7 @@ command, and every checker, tool and Lean project.
 |---|---|
 | `problems/square-lower-bounds/` | Lower bounds for s(n), n unit squares in the smallest square: point, rectangle-density and mixed certificates (n = 18 to 101) |
 | `problems/n17/` | Sub-pattern branch-and-bound certificates for n = 17 (for jlevy/squares): receipts, SHA-256, node counts and provenance; the data are available on request |
-| `problems/triangle/` | Unit squares in an equilateral triangle |
+| [`problems/triangle/`](problems/triangle/) | Unit squares in an equilateral triangle, including [the minimum for 56 and lower bounds for 67 and beyond](problems/triangle/certificates/series11-23/) |
 | `problems/right-isosceles/` | Unit squares in a right isosceles triangle: optimality for n = 2, 3, 4, 6, 10, 15 |
 | `problems/domino/` | Unit squares in a 1:2 rectangle |
 | `problems/hexagon/` | Unit squares in a regular hexagon |
@@ -32,11 +32,11 @@ command, and every checker, tool and Lean project.
 | `lean/closed-form-layer-a/` | Lean 4, layer A of `problems/closed-form/`: the bound follows from the local covers of the 34 intervals (conditional; the leaf check of the records, layer B, is not done) |
 | `lean/valid7/` | Lean 4 kernel check of Valid7, version 2: s(k² − 3) = k for every k ≥ 6 (release `valid7-lean-v2`; version 1 is evand/square-packing PR #6) |
 
-## Certificates: documents in git, data in releases
+## Certificates in git and releases
 
-Every certificate folder is readable without downloading anything: its README, PROOF, SPEC and FORMAT
-documents, its checker code, its small metadata and check records, and an `ASSET.json` are in git. Only the
-certificate data (weights, covers, trees, bundles) is in a release.
+The repository contains proof notes, checker code, metadata and check records. Some certificates also
+need data from a release (weights, covers, trees or bundles). If `assets` is empty, use the files in git
+and run `check` in `check_cwd` directly. A certificate with a release looks like this.
 
 ```json
 {"id": "domino-v1:certificates/n4",
@@ -49,11 +49,10 @@ certificate data (weights, covers, trees, bundles) is in a release.
  "documents": ["problems/domino/certificates/n4/PROOF.md"]}
 ```
 
-To check a certificate: download its asset(s) from the release named in `release_tag`, compare the SHA-256 (each
-release also has `SHA256SUMS`), run `unpack` from the repository root (it puts the data files back next to the
-documents, restoring the original layout), then run `check` in `check_cwd`. Assets larger than 1.9 GiB are
-split into `.partNNN` files; `unpack` joins them. `INDEX.json` lists every certificate with its claim and
-check command.
+For release data, download the assets from `release_tag` and compare each SHA-256 with `ASSET.json`
+or the release’s `SHA256SUMS`. Run `unpack` from the repository root to put the files back next to the
+documents, then run `check` in `check_cwd`. Assets larger than 1.9 GiB are split into `.partNNN`
+files. The `unpack` command joins them. `INDEX.json` lists each certificate’s claim and check command.
 
 ## Moved from
 
