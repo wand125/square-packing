@@ -5,7 +5,7 @@ import Lede from '../components/ui/Lede.astro';
 import DataTable from '../components/ui/DataTable.astro';
 import Section from '../components/ui/Section.astro';
 import {readEditorial} from '../lib/data';
-import {bi, bc, a, esc, cell, term} from '../lib/reading';
+import {bi, bc, a, esc, cell, term, nineProofs} from '../lib/reading';
 import {GH, PAGES, PREVIEW, url} from '../lib/sitemap';
 import Card from '../components/ui/Card.astro';
 import {paperIcon} from '../lib/figures';
@@ -18,10 +18,13 @@ import T from '../components/ui/T.astro';
 const papers = PAGES.filter(p => p.file.startsWith('paper-') && (PREVIEW || !p.preview));
 const themes = readEditorial('themes.json').themes;
 const headers = ['Issue',bi('State','状態'),bi('Theme','テーマ'),bi('Goal','目指すもの'),bi('Updated','更新')];
-const rows = (state: string) => themes.filter(t => t.state === state).map(t => {
+const rows = (state: string, later = false) => themes.filter(t =>
+  t.state === state && (state !== 'open' || Boolean(nineProofs[t.issue ?? 0]) === later)
+).map(t => {
+ const proof = later && nineProofs[t.issue ?? 0];
  const done = (t.done || []).map(x => `<li>${bc(x)}</li>`).join(''), wo = (t.working_on || []).map(x => `<li>${bc(x)}</li>`).join('');
  const links = (t.links || []).map(l => a(l.url,esc(l.label))).join(''), rels = (t.releases || []).map(r => a(`${GH}/releases/tag/${r}`,`<code>${esc(r)}</code>`)).join('');
- return `<tr class="r" data-state="${state}" data-n="0">${cell(t.issue ? a(t.url,'#'+t.issue) : '–','num')}${cell(`<span class="st${state === 'closed' ? ' ex' : state === 'stopped' ? ' stp' : ''}">${state === 'open' ? bi('open','進行中') : state === 'stopped' ? bi('stopped','停止') : bi('closed','完了')}</span>`,'nw')}${cell(`<b>${bc(t.title)}</b>`)}${cell(bc(t.goal))}${cell(esc(t.updated || ''),'num dim')}</tr><tr class="x" hidden><td colspan="5"><dl class="kv">${term(bi('Method','方法'),bc(t.method))}${done ? term(bi('Done','済んだ段階'),`<ul class="tight">${done}</ul>`) : ''}${wo ? term(bi('Working on','取り組み中'),`<ul class="tight">${wo}</ul>`) : ''}${links ? term(bi('Links','リンク'),`<span class="links">${links}</span>`) : ''}${rels ? term('Release',`<span class="links">${rels}</span>`) : ''}</dl></td></tr>`;
+ return `<tr class="r" data-state="${state}" data-n="0">${cell(t.issue ? a(t.url,'#'+t.issue) : '–','num')}${cell(`<span class="st${state === 'closed' ? ' ex' : state === 'stopped' ? ' stp' : ''}">${proof ? bi('open issue','Issue 未完了') : state === 'open' ? bi('open','進行中') : state === 'stopped' ? bi('stopped','停止') : bi('closed','完了')}</span>`,'nw')}${cell(`<b>${bc(t.title)}</b>`)}${cell(proof ? `<strong>${proof}</strong><br/>${bc(t.goal)}` : bc(t.goal))}${cell(esc(t.updated || ''),'num dim')}</tr><tr class="x" hidden><td colspan="5"><dl class="kv">${term(bi('Method','方法'),bc(t.method))}${done ? term(bi('Done','済んだ段階'),`<ul class="tight">${done}</ul>`) : ''}${wo ? term(proof ? bi('Earlier plan','当時の計画') : bi('Working on','取り組み中'),`<ul class="tight">${wo}</ul>`) : ''}${links ? term(bi('Links','リンク'),`<span class="links">${links}</span>`) : ''}${rels ? term('Release',`<span class="links">${rels}</span>`) : ''}</dl></td></tr>`;
 }).join('');
 ---
 <Base file="themes.html" title="Square Packing Themes" katex>
@@ -29,6 +32,10 @@ const rows = (state: string) => themes.filter(t => t.state === state).map(t => {
 <div class="phone-hide"><Lede en="The tracking issues of wand125/square-packing. Click a row for details." ja="wand125/square-packing の追跡用 Issue。行を押すと詳細が出る。"><p class="note" set:html={bi('The tracking issues of wand125/square-packing (label theme). Click a row for the method, completed stages and links.','wand125/square-packing の追跡用 Issue（ラベル theme）。行を押すと方法・済んだ段階・リンクが出る。')}/></Lede></div>
 {papers.length > 0 && <Section en="Papers" ja="論文"><div class="ref-items">{papers.map(p => <a class="ref-item" href={url(p.file)}><span class="ref-ico" set:html={paperIcon(p.file)}/><span>{paperTitle(p.file) ? <b><span data-l="en" set:html={paperTitle(p.file)![0]}/><span data-l="ja" set:html={paperTitle(p.file)![1]}/></b> : <b><T en={p.en} ja={p.ja}/></b>}</span></a>)}</div></Section>}
 <Section en="Completed" ja="完了"><DataTable headers={headers} rows={rows('closed')} class="wide themes-table"/></Section>
+<Section en="Nine squares · later proofs" ja="9 枚の問題とその後の証明">
+  <p class="note"><T en="The two nine-square results below now have Lean proofs. The issue state, dates and plans describe the earlier certificate work. The searches for those certificates are on hold." ja="次の 2 件は、別の方法で 9 枚の最適性を Lean で証明した。Issue の状態、日付、計画は当時の証明書作成の記録である。その探索は保留中。"/></p>
+  <DataTable headers={headers} rows={rows('open', true)} class="wide themes-table"/>
+</Section>
 <Section en="Working on" ja="取り組み中"><DataTable headers={headers} rows={rows('open')} class="wide themes-table"/></Section>
 {themes.some(t => t.state === 'stopped') && <Section en="Stopped" ja="停止"><DataTable headers={headers} rows={rows('stopped')} class="wide themes-table"/></Section>}
 <script>import '../scripts/reading';</script>

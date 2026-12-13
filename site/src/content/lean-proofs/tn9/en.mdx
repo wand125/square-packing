@@ -1,0 +1,84 @@
+For nine squares of side $a>0$, the **minimum side** is $a(3+4/\sqrt3)$. We prove optimality for [Erich Friedman’s windmill packing](https://erich-friedman.github.io/packing/squintri/) (1997). Only the construction uses its threefold symmetry.
+
+### The windmill
+
+Scale to $a=1$. Write $q=\sqrt3/2$. An equilateral triangle of side $L$ and height $H=qL$ has vertices $(0,0)$, $(L,0)$ and $(L/2,H)$. At $L=3+4/\sqrt3$ its height is $2+3q$. Split the rectangle
+
+$$
+[1/\sqrt3,\,3+1/\sqrt3]\times[0,1]
+$$
+
+into three squares, and rotate two copies as in the figure. The row is inside the triangle. Its top left corner meets the left side, and its top right corner is exactly 1 from the right side. Every point of the row is at least 1 from that side. Every interior point of the row along the right side lies less than 1 from that side. Rotating this argument gives disjoint interiors for all three rows.
+
+### Why the nine squares must split into groups
+
+Suppose $H<2+3q$. Write $x,y,z$ for the minimum distances of a square from the three sides. For each side, count a square if its distance is strictly less than $q$.
+
+* **Each side counts at least five.** Otherwise five squares remain when that side moves inward by $q$. The remaining height is less than $2+2q$, contradicting the [five-square theorem](#tn5).
+* **Each pair of sides counts at most two in common.** For two squares with disjoint interiors, projection on a separating axis gives the following bound on the differences of their clearances.
+
+$$
+\max(|\Delta x|,|\Delta y|,|\Delta x+\Delta y|)\ge q.
+$$
+
+When both squares have $x,y<q$, the first two terms are too small. Their sums $x+y$ must therefore differ by at least $q$. Three numbers in $[0,2q)$ cannot be that far apart.
+
+The three counts total at least 15. Inclusion–exclusion gives at most $9+3\cdot2=15$, with a further subtraction for any square counted three times. Hence all nine are counted, none three times. There are two squares at each corner and **one square counted by each side alone**, say $P_x,P_y,P_z$.
+
+### Three positive terms with sum zero
+
+At the corner shared by sides $x,y$, the key local inequality is
+
+$$
+\begin{aligned}
+ &y(P_x)-z(P_x)\\
+ &\quad+x(P_y)-z(P_y)>0 .
+\end{aligned}
+$$
+
+Cyclically permute the letters to obtain the inequalities at the other corners. Every clearance occurs once with each sign. Their sum says $0>0$, so the triangle cannot be smaller.
+
+<details class="lean-replay">
+<summary>How the local estimates combine</summary>
+
+Here is the argument using the projection bounds as lemmas. This outline omits the case analysis proving those bounds. For a square with unit edge direction $(c,s)$, its half-width in direction $(u,v)$ is
+
+$$
+\frac{|cu+sv|+|cv-su|}{2}.
+$$
+
+Projecting the two squares onto a separating direction compares these half-widths with the gap between the projected centres. The absolute values split the calculation into ranges of directions. The estimates apply throughout those ranges.
+
+At corner $xy$, let $r,s$ be the two clearances of the square with larger sum. Both exceed those of the other square, since the sums differ by at least $q$. Put $\kappa=2-\sqrt3$ and $m(u)=\min(u,q-u,1/5)$. The strengthened separation bound is
+
+$$
+ r+s\ge q+\kappa\min(r,s,1/5).
+$$
+
+For $P_x$, put $X=x(P_x)$, $Y=y(P_x)$ and $Z=z(P_x)$. The projection estimates give
+
+$$
+ Y-Z>2s+2\kappa m(r)-1.
+$$
+
+Indeed, for $X<r$ use $Y-s\ge q+\kappa m(r-X)$ and $m(r-X)\ge m(r)-X$. The three half-widths sum to at least $1+q$, so $X+Y+Z<1+2q$. Since $2\kappa<1$, the claim follows. For $X\ge r$ the stronger estimate $Y-Z>2s+r-1$ uses separation from another corner as well.
+
+If $r,s\ge1/5$, adding the bound for $P_x$ to its reflection for $P_y$ suffices, because
+
+$$
+ r+s+\kappa(m(r)+m(s))\ge1.
+$$
+
+When both minima equal $1/5$, the left side is at least $q+3\kappa/5$. If just one switches to $q-r$ or $q-s$, the bound becomes $q+\kappa(3-\kappa)/5$. Both exceed 1. If both switch, $r+s>1$ already.
+
+Otherwise interchange the sides so $r<1/5$. Then $m(r)=r$. For $P_y$ write $(u,v,w)$ for its clearances. If $v\ge s$, use the stronger reflected estimate $u-w>2r+s-1$. Adding gives a lower bound of $3q-r-2>0$ for the sum. If $v<s$, write the sum of its three half-widths as $1+q+e$. The remaining projection estimate is
+
+$$
+ u+(v+e)/2\ge1+q-s-\kappa r.
+$$
+
+Since $u+v+w+1+q+e=H$, this gives $u-w>1-2s-2\kappa r$, exactly what is needed.
+
+</details>
+
+The nine-square argument uses real inequalities. Its five-square input includes a large **exact finite check** of which weights can be positive. Neither step depends on sampling positions or angles, or on floating-point optimisation.

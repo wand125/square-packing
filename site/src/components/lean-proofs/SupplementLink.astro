@@ -3,8 +3,8 @@ import T from '../ui/T.astro';
 import {url} from '../../lib/sitemap';
 
 const links = {
-  overview: ['', 'Lean proofs for five squares in each of two triangles and two unit hypercubes in dimensions 1–7',
-    'Lean による証明　2 種類の三角形に正方形 5 枚、1〜7 次元の箱に単位超立方体 2 個'],
+  overview: ['', 'Lean proofs for five and nine squares in triangles and two unit hypercubes in dimensions 1–7',
+    'Lean による証明　2 種類の三角形に正方形 5 枚・9 枚、1〜7 次元の箱に単位超立方体 2 個'],
   verification: ['#verification', 'Lean supplement · Theorem statements, axioms and checks',
     'Lean 補足　定理の型・公理・検証方法'],
   triangle: ['#tn5', 'Later Lean proof for five squares · minimum side 2 + 4/√3',
@@ -20,6 +20,8 @@ const [fragment, en, ja] = links[topic];
 ---
 <aside class="lean-link">
   {topic !== 'overview' && topic !== 'verification' && <span class="dim"><T en="The paper below describes the results at the time of writing." ja="以下の論文は執筆当時の結果を記録したものです。" /></span>}
+  {topic === 'triangle' && <a href={url('lean-proofs.html') + '#tn9'}><T en="Nine squares · windmill packing and proof of the minimum side 3 + 4/√3" ja="9 枚の風車配置と最小辺長 3 + 4/√3 の証明"/></a>}
+  {topic === 'right-isosceles' && <a href={url('lean-proofs.html') + '#sqt9'}><T en="Nine squares · eight points prove the minimum leg 7/√2" ja="9 枚の最小脚長 7/√2 を 8 点で証明"/></a>}
   <a href={url('lean-proofs.html') + fragment}><T en={en} ja={ja}/></a>
 </aside>
 <style>

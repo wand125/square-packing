@@ -1,0 +1,86 @@
+---
+import T from '../ui/T.astro';
+
+interface Props { kind: 'tn9' | 'sqt9' }
+const {kind} = Astro.props;
+const windmill = kind === 'tn9';
+const q = Math.sqrt(3) / 2, t = Math.SQRT1_2;
+const k = 4*t - 2, l = k + t;
+const side = windmill ? 3 + 4/Math.sqrt(3) : 7;
+const apex = windmill ? q*side : side/2;
+const scale = windmill ? 254/side : 312/side;
+const cx = 180, base = Math.round(18 + scale*apex);
+const x = (a: number) => cx + scale*(a-side/2);
+const y = (b: number) => base - scale*b;
+const xy = (a: number, b: number) => [x(a), y(b)].join(',');
+const points: [string, number, number, number, number][] = [
+  ['D', 2, k, 0, 18], ['B', 3, k, 0, 18], ['B′', 4, k, 0, 18], ['D′', 5, k, 0, 18],
+  ['E', 2+t, l, -10, -7], ['A', 3.5, l, 11, -4], ['E′', 5-t, l, 10, -7],
+  ['Z', 3.5, 3*t, 0, -10]
+];
+const mesh = [[0,1,4,0],[4,5,1,2,5,6,2,3,6],[4,7,6]];
+const caption = windmill
+  ? ['Rotate the bottom row about the centroid through 120° and 240° to get the other six squares.',
+     '底の 3 枚を重心のまわりに 120° と 240° 回すと、残る 6 枚になる。']
+  : ['The horizontal side is the hypotenuse. The rows of five, three and one have their top corners on the legs.',
+     '斜辺を水平にし、下から 5 枚、3 枚、1 枚と並べる。各段の両上隅が脚に接する。'];
+const guide = windmill
+  ? ['Show the three strips', '3 本の帯を示す']
+  : ['Show the eight points', '8 点を示す'];
+const hint = windmill
+  ? ['Each dashed line is √3/2 from the parallel side. The lower bound counts squares in these strips in a smaller triangle.',
+     '破線は平行な辺から √3/2 の距離にある。下界の証明では、これより小さい三角形で各帯に入る正方形を数える。']
+  : ['Any closed unit square inside this triangle contains at least one dot. The dashed segments join points used together in the proof.',
+     'この三角形の中の閉単位正方形は必ず 1 点以上を含む。破線は証明で組にする点を結ぶ。'];
+---
+<figure class="nine" data-geometry={kind}>
+  <svg viewBox={'0 0 360 '+(base+51)} role="img" aria-labelledby={'caption-'+kind}>
+    <polygon class="boundary" points={[xy(0,0),xy(side,0),xy(side/2,apex)].join(' ')}/>
+    {windmill ? [0,120,240].map(angle => <g transform={`rotate(${-angle} ${cx} ${y(apex/3)})`}>
+      {[0,1,2].map(i => <rect class:list={['piece',{second:angle===120,third:angle===240}]} x={x(1/Math.sqrt(3)+i)} y={y(1)} width={scale} height={scale}/>)}
+      <line class="guide" x1={x(.5)} x2={x(side-.5)} y1={y(q)} y2={y(q)}/>
+    </g>) : [0,1,2].map(row => Array.from({length:5-2*row}, (_,i) =>
+      <rect class:list={['piece',{second:row===1}]} x={x(1+row+i)} y={y(row+1)} width={scale} height={scale}/>))}
+    {windmill ? <circle class="mark" cx={cx} cy={y(apex/3)} r="4"/> :
+      <g class="guide">
+        {mesh.map(path => <polyline points={path.map(i => xy(points[i][1],points[i][2])).join(' ')}/>)}
+        {points.map(([name,a,b,dx,dy]) => <g>
+          <circle class="mark" cx={x(a)} cy={y(b)} r="4"/>
+          <text class="letter" x={x(a)+dx} y={y(b)+dy}>{name}</text>
+        </g>)}
+      </g>}
+    <path class="ruler" d={`M${x(0)} ${base+8}v12m${side*scale} 0v-12M${x(0)} ${base+14}H${x(side)}`}/>
+    <text x={cx} y={base+38}>{windmill ? '3 + 4/√3' : '7'}</text>
+  </svg>
+  <figcaption>
+    <p id={'caption-'+kind}><T en={caption[0]} ja={caption[1]}/></p>
+    <label><input type="checkbox" aria-controls={'guide-'+kind}/><T en={guide[0]} ja={guide[1]}/></label>
+    <p class="hint" id={'guide-'+kind}><T en={hint[0]} ja={hint[1]}/></p>
+  </figcaption>
+</figure>
+<style>
+  .nine { display:grid; grid-template-columns:minmax(240px,360px) minmax(0,1fr); align-items:center; gap:8px 20px; margin:12px 0 18px; padding:8px 18px 8px 0; background:var(--bg2); border:1px solid var(--line); border-radius:5px; break-inside:avoid; }
+  svg { display:block; width:100%; max-width:360px; margin:auto; }
+  text { text-anchor:middle; font:15px var(--sans); fill:var(--fg); }
+  .boundary,.ruler { fill:none; stroke:var(--fg2); stroke-linejoin:round; stroke-width:2; }
+  .ruler { stroke-width:1.2; }
+  .piece { --ink:var(--link); fill:color-mix(in srgb,var(--ink) 18%,transparent); stroke:var(--ink); stroke-width:1.6; }
+  .second { --ink:var(--ok); }
+  .third { --ink:var(--acc); }
+  line,polyline { fill:none; stroke:var(--fg); stroke-width:1.35; stroke-dasharray:4 3; }
+  .mark { fill:var(--fg); stroke:var(--bg2); stroke-width:1.4; }
+  .letter { font-size:13px; font-weight:600; stroke:var(--bg2); stroke-width:3px; paint-order:stroke; }
+  figcaption { font-size:14px; line-height:1.65; }
+  label { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--link); cursor:pointer; }
+  input { margin:0; accent-color:var(--link); width:16px; height:16px; flex:none; }
+  .hint { font-size:13px; color:var(--fg2); }
+  @media screen {
+    .nine:not(:has(input:checked)) :is(.guide,.hint) { display:none; }
+  }
+  .nine:has(input:checked) .piece { opacity:.25; }
+  @media (max-width:650px) {
+    .nine { grid-template-columns:minmax(0,1fr); padding:0 10px 8px; gap:4px; }
+    .nine p { margin-bottom:4px; }
+  }
+  @media print { label { display:none; } .nine { grid-template-columns:260px minmax(0,1fr); } }
+</style>

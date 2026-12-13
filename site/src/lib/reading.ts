@@ -7,6 +7,11 @@ export function bi(en: string, ja = en): string { return !ja || ja === en ? esc(
 export function bd(d?: Bi): string { return !d ? '' : typeof d === 'string' ? esc(d) : bi(d.en || '', d.ja || d.en || ''); }
 export function bc(d?: Bi): string { if (!d) return ''; if (typeof d === 'string') return code(d); const en = d.en || '', ja = d.ja || en; return en === ja ? code(en) : `<span data-l="en">${code(en)}</span><span data-l="ja">${code(ja)}</span>`; }
 export const a = (href: string, text: string) => `<a href="${esc(href)}">${text}</a>`;
+// Keep the original issue records. Two older certificate projects now have separate proofs.
+export const nineProofs: Record<number, string> = {
+  11: a(url('lean-proofs.html') + '#tn9', bi('Nine squares proved in Lean · side 3 + 4/√3', '9 枚は Lean で証明済み　辺長 3 + 4/√3')),
+  13: a(url('lean-proofs.html') + '#sqt9', bi('Nine squares proved in Lean · leg 7/√2', '9 枚は Lean で証明済み　脚長 7/√2'))
+};
 export function sourceLinks(s?: Source): string {
   if (!s) return '';
   return (Array.isArray(s) ? s : s.split(/;\s*/)).flatMap(item => { const parts = item.split(/,\s*(?=L\d)/); return [parts[0], ...parts.slice(1).map(p => parts[0].split('#')[0] + '#' + p)]; }).map(item => {

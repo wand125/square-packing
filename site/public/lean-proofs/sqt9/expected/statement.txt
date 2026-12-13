@@ -1,0 +1,2 @@
+RightIso.nine_iff {a : ℝ} (ha : 0 < a) (L : ℝ) : RightIso.Same 9 a L ↔ 7 / √2 * a ≤ L
+RightIso.nine_minimum {a : ℝ} (ha : 0 < a) : IsLeast {L | RightIso.Same 9 a L} (7 / √2 * a)

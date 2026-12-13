@@ -1,0 +1,24 @@
+Wheel.Nine.free_iff {a : ℝ} (ha : 0 < a) (L : ℝ) :
+  (∃ x y θ,
+      have S := fun i =>
+        {p |
+          ∃ u v,
+            u ∈ Set.Icc 0 a ∧
+              v ∈ Set.Icc 0 a ∧
+                p = (x i + u * Real.cos (θ i) - v * Real.sin (θ i), y i + u * Real.sin (θ i) + v * Real.cos (θ i))};
+      (∀ (i : Fin 9), S i ⊆ {p | 0 ≤ p.2 ∧ p.2 ≤ √3 * p.1 ∧ p.2 ≤ √3 * (L - p.1)}) ∧
+        ∀ (i j : Fin 9), i ≠ j → Disjoint (interior (S i)) (interior (S j))) ↔
+    a * (3 + 4 / √3) ≤ L
+Wheel.Nine.free_minimum {a : ℝ} (ha : 0 < a) :
+  IsLeast
+    {L |
+      ∃ x y θ,
+        have S := fun i =>
+          {p |
+            ∃ u v,
+              u ∈ Set.Icc 0 a ∧
+                v ∈ Set.Icc 0 a ∧
+                  p = (x i + u * Real.cos (θ i) - v * Real.sin (θ i), y i + u * Real.sin (θ i) + v * Real.cos (θ i))};
+        (∀ (i : Fin 9), S i ⊆ {p | 0 ≤ p.2 ∧ p.2 ≤ √3 * p.1 ∧ p.2 ≤ √3 * (L - p.1)}) ∧
+          ∀ (i j : Fin 9), i ≠ j → Disjoint (interior (S i)) (interior (S j))}
+    (a * (3 + 4 / √3))
