@@ -20,7 +20,11 @@ for $m\ge12$.
 
 An [independent geometric argument and Lean project](lean/README.md)
 establish the lower bound for all integers $m\ge 2$ without using any
-subdivision check. The short Python verification below is a separate route.
+subdivision check. At 56, [the Lean proof](lean/ExactWitness.lean) also checks
+the construction and gives the exact minimum for every common square side
+$a>0$. The [six main statements](lean/expected/statement.txt) include
+both directions of the packing criterion and the least attainable side.
+The short Python verification below is a separate route.
 
 ## Short replay
 

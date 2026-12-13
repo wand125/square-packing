@@ -1,0 +1,6 @@
+EquiGrid.lower_bound {m : ℕ} (hm : 2 ≤ m) {ι : Type} [Fintype ι] (many : m * (m - 1) / 2 < Fintype.card ι) {a L : ℝ}
+  (ha : 0 < a) (P : ι → EquiGrid.Square) (pack : EquiGrid.Packing a L P) : a * (↑m + 2 / √3) ≤ L
+EquiGrid.fifty_six {a L : ℝ} (ha : 0 < a) (P : Fin 56 → EquiGrid.Square) (pack : EquiGrid.Packing a L P) :
+  a * (11 + 2 / √3) ≤ L
+EquiGrid.sixty_seven {a L : ℝ} (ha : 0 < a) (P : Fin 67 → EquiGrid.Square) (pack : EquiGrid.Packing a L P) :
+  a * (12 + 2 / √3) ≤ L

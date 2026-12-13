@@ -13,7 +13,7 @@
   "problems/triangle/certificates/series11-23/lean/README.md"
  ],
  "files_sha256": {
-  "problems/triangle/certificates/series11-23/README.md": "1c2b89b3983db7850c29433c0622fef5ab8d05404171d61508e699bf0f9371fd",
+  "problems/triangle/certificates/series11-23/README.md": "03643bb7c144ab71254917992bcfcf204fe983a37aff09a9273bc2ee6f3cde79",
   "problems/triangle/certificates/series11-23/receipts.json": "03b5f96a1020f1a68c08858f18bd51779082fbb8a75a7a57d32c53701ffe4223",
   "problems/triangle/certificates/series11-23/verify_lattice.py": "76190bf95cf837295611b5a9b4ba9801c7e885ffff226a6391e583b2274dfa6b",
   "problems/triangle/certificates/series11-23/n56.json": "998a46a404b1f3fbb42aa4883271df6948a0ecead33c169f6602651dcb9cdafa"

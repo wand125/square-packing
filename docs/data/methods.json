@@ -335,8 +335,8 @@
     "ja": "6 点から得る三角格子の下界"
    },
    "what": {
-    "en": "Slide the three sides inward by multiples of √3/2. A triangle with six lattice points still contains the chosen square. One exact capture check suffices for every m ≥ 4. A separate geometric proof in Lean covers every m ≥ 2. The 56-square packing is checked in Q(√3).",
-    "ja": "正三角形の 3 辺を √3/2 の整数倍だけ内側へ動かし、選んだ正方形を含む格子点 6 個の正三角形を作る。6 点の捕捉を一度厳密に確かめれば、すべての m ≥ 4 に使える。別の幾何証明を Lean で形式化し、すべての m ≥ 2 を扱う。56 枚の配置は Q(√3) で検査する。"
+    "en": "Slide the three sides inward by multiples of √3/2. A triangle with six lattice points still contains the chosen square. One exact capture check suffices for every m ≥ 4. A separate geometric proof in Lean covers every m ≥ 2. At 56 squares, Lean verifies a matching upper bound in the same model. An independent check uses Q(√3).",
+    "ja": "正三角形の 3 辺を √3/2 の整数倍だけ内側へ動かし、選んだ正方形を含む格子点 6 個の正三角形を作る。6 点の捕捉を一度厳密に確かめれば、すべての m ≥ 4 に使える。別の幾何証明を Lean で形式化し、すべての m ≥ 2 を扱う。56 枚では同じモデルで上界と下界の一致を Lean で示す。配置は別途 Q(√3) でも検算する。"
    },
    "used": {
     "en": "For n = m(m − 1)/2 + 1 the minimum side is at least m + 2/√3. The 13 records for m = 11 to 23 include equality at m = 11 (n = 56).",
@@ -349,7 +349,8 @@
    "tools": [
     "problems/triangle/certificates/series11-23/verify_lattice.py",
     "problems/triangle/checker/check.py",
-    "problems/triangle/certificates/series11-23/lean/GridBound.lean"
+    "problems/triangle/certificates/series11-23/lean/GridBound.lean",
+    "problems/triangle/certificates/series11-23/lean/ExactWitness.lean"
    ],
    "sources": [
     "problems/triangle/SERIES.md",

@@ -1,4 +1,4 @@
-# A triangular lattice lower bound for freely rotating squares
+# A triangular lattice lower bound and the exact 56-square minimum
 
 **Theorem.** Let $m\ge2$ be an integer. If an equilateral triangle of side $L$
 contains more than $m(m-1)/2$ closed squares of side $a>0$ with pairwise disjoint
@@ -10,9 +10,15 @@ $$
 
 Each square may have its own center and orientation. Boundary contacts are allowed.
 This gives $11+2/\sqrt3$ for 56 unit squares, $12+2/\sqrt3$ for 67, and a
-bound for **every** $m\ge2$. An upper bound needs a separate construction.
-The [56-square witness](../n56.json) and its [exact arithmetic check](../verify_lattice.py)
-are independent of this lower bound.
+bound for **every** $m\ge2$.
+
+**Exact value at 56.** The [56-square witness](../n56.json) attains this
+lower bound. For every $a>0$ the minimum is $a(11+2/\sqrt3)$. The
+[Lean statement](ExactWitness.lean) includes both `EquiGrid.packing_iff`
+and `EquiGrid.minimum`, using the same model for the lower and upper
+bounds. For $m=12$ and above this argument only gives lower bounds.
+The separate [Python witness check](../verify_lattice.py) is independent
+of the Lean proofs.
 
 The proof here works directly at all mesh sizes. Its Lean imports contain
 no earlier finite covering certificate. The geometric argument below includes
@@ -48,10 +54,33 @@ From an empty Lake package cache, `lake exe cache get` can fetch the
 dependencies first. To use an existing build of those same dependencies,
 supply `--packages /path/to/.lake/packages`. The optional `--lean` argument
 takes the pinned Lean executable. The verifier itself runs offline.
-It builds the ten local modules in a fresh temporary directory, checks every
-explicit theorem with `#check` and `#print axioms`, and replays every module
-with LeanChecker. It allows only `propext`, `Classical.choice` and `Quot.sound`.
-`lake build` also compiles the proof without the separate replay.
+The default command builds all 17 modules in a fresh temporary directory.
+It checks the text of the main statements against
+[expected/statement.txt](expected/statement.txt) and the text of their axiom
+lists against [expected/axioms.txt](expected/axioms.txt), byte for byte.
+It runs `#check` and `#print axioms` for every explicit theorem and replays
+all local modules with LeanChecker. It allows only `propext`,
+`Classical.choice` and `Quot.sound`. A successful run ends with `VERIFIED`.
+
+For the general lower bound alone run
+
+```sh
+python3 -IB verify.py --lower-only
+```
+
+This checks the ten grid modules and [the three lower-bound statements](expected/lower/statement.txt)
+against the corresponding [axiom lists](expected/lower/axioms.txt).
+This shorter route needs neither the witness nor a generated file.
+`lake build` also compiles these ten modules without the separate replay.
+
+The full check uses the published JSON and the separate
+[integer encoder](../../../tools/encode56.py) to reconstruct
+`ExactEntries.lean` in temporary storage. The encoder is outside this
+Lean bundle. No generated Lean source or binary is tracked in the bundle.
+To substitute a separately supplied copy, pass
+`--entries /path/to/ExactEntries.lean`. Either route requires a byte-for-byte
+SHA-256 match with [generated.sha256](generated.sha256). The arithmetic
+certificates are then proved inside Lean. No release download is required.
 
 [GridBound.lean](GridBound.lean) contains `EquiGrid.lower_bound` and the
 specializations `fifty_six` and `sixty_seven`. The triangle in
@@ -61,7 +90,7 @@ direction is $(-s,c)$. The function `rotate x y θ` permits any real angle.
 `Packing` requires containment of the entire closed squares and uses
 `Disjoint` on their topological interiors.
 
-## Proof
+## Lower bound proof
 
 ### 1. Points and scaling
 
@@ -215,3 +244,50 @@ Interchange $A,B$ for $2B\le A$. This proves (1) and finishes the corner case.
 See [GridApex.lean](GridApex.lean) and [GridVertex.lean](GridVertex.lean).
 [GridBase.lean](GridBase.lean) and [GridCover.lean](GridCover.lean) handle
 the cyclic relabeling of the three walls and combine the cases.
+
+## Upper bound proof at 56
+
+For a single square, write its center as $(X,Y)/N$ and its orientation
+as $(c,s)/N$, where $N$ is a positive integer, $X,Y$ lie in
+$\mathbb Z[\sqrt3]$, and $c,s$ are integers. All 56 squares in the
+witness admit this form. [ExactRoot.lean](ExactRoot.lean) proves that
+a comparison of integers, with squaring only after splitting by signs,
+decides the ordering of $u+v\sqrt3$ and zero.
+
+For an axis $(A,B)$ define
+
+$$
+F(A,B)=2(AX+BY)+|Ac+Bs|+|Bc-As|.
+$$
+
+Then $F(A,B)/(2N)$ is an upper bound on the projection of the entire
+closed square onto $(A,B)$. This follows by writing a point in the
+square using its two local coordinates in $[-1/2,1/2]$ and taking
+absolute values in the two resulting terms. [ExactSupport.lean](ExactSupport.lean)
+proves that bound. The tests in [ExactData.lean](ExactData.lean) require
+$c^2+s^2=N^2$ and check the three walls by taking $(A,B)$ equal to
+$(0,-1)$, $(-\sqrt3,1)$ and $(\sqrt3,1)$, respectively. The first two
+upper bounds must be at most zero, the last at most $11\sqrt3+2$.
+
+For each unordered pair $P,Q$ we verify one nonzero signed direction
+$(A,B)$ satisfying
+
+$$
+N_Q F_P(A,B)+N_P F_Q(-A,-B)\le0 .
+$$
+
+This places $P$ and $Q$ on opposite sides of the same line.
+A point in the interior of $P$ can be moved a sufficiently small
+positive distance along $(A,B)$ while remaining in $P$. Thus an
+interior point of $P$ cannot also be in $Q$, even when the comparison
+is an equality. [ExactSeparation.lean](ExactSeparation.lean) proves
+this and assembles a finite packing from checked rows.
+
+In row $i$ the low to high octal digits of an integer specify signed
+axes for all later entries, in order. The eight choices are the two
+edge directions of either square, with both signs available.
+The choice only suggests which inequality to prove. All 56 membership
+and orientation tests and all 1,540 distinct pairs are checked with
+`decide +kernel`. Finally [ExactScale.lean](ExactScale.lean) and
+[ExactWitness.lean](ExactWitness.lean) scale the construction and combine
+it with the general lower bound.

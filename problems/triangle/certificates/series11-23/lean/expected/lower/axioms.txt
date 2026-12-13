@@ -1,0 +1,3 @@
+'EquiGrid.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiGrid.fifty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiGrid.sixty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

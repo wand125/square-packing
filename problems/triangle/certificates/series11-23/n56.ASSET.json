@@ -6,17 +6,23 @@
  "assets": [],
  "check": "python3 -IB certificates/series11-23/verify_lattice.py --seed",
  "check_cwd": "problems/triangle",
- "check_note": "Read the reduction to six points in README.md. The command verifies the six-point premise, compares 13 regenerated inputs with the recorded summaries and checks the packing of 56 squares.",
+ "check_note": "Read the reduction to six points in README.md. The command verifies the six-point premise, compares 13 regenerated inputs with the recorded summaries and checks the packing of 56 squares. The extended Lean command proves the lattice bound and checks the witness in the same model. See lean/README.md for the dependencies.",
  "documents": [
   "problems/triangle/certificates/series11-23/README.md",
   "problems/triangle/certificates/series11-23/n56.json",
   "problems/triangle/certificates/series11-23/lean/README.md"
  ],
  "files_sha256": {
-  "problems/triangle/certificates/series11-23/README.md": "1c2b89b3983db7850c29433c0622fef5ab8d05404171d61508e699bf0f9371fd",
+  "problems/triangle/certificates/series11-23/README.md": "03643bb7c144ab71254917992bcfcf204fe983a37aff09a9273bc2ee6f3cde79",
   "problems/triangle/certificates/series11-23/n56.json": "998a46a404b1f3fbb42aa4883271df6948a0ecead33c169f6602651dcb9cdafa",
   "problems/triangle/certificates/series11-23/verify_lattice.py": "76190bf95cf837295611b5a9b4ba9801c7e885ffff226a6391e583b2274dfa6b",
-  "problems/triangle/certificates/series11-23/receipts.json": "03b5f96a1020f1a68c08858f18bd51779082fbb8a75a7a57d32c53701ffe4223"
+  "problems/triangle/certificates/series11-23/receipts.json": "03b5f96a1020f1a68c08858f18bd51779082fbb8a75a7a57d32c53701ffe4223",
+  "problems/triangle/certificates/series11-23/lean/ExactWitness.lean": "1d9d768e95ccfebe325106f1c743bac56d463274c1d7b3f8dd7ddb08d396aa84",
+  "problems/triangle/certificates/series11-23/lean/verify.py": "dc5ffb4a42f9177dab9c58ab310abb491fafa90cf3d33740e290622af906ad7a",
+  "problems/triangle/certificates/series11-23/lean/generated.sha256": "4426d808dfffef954e2e8d334f6dde225266ddde7e33b7eec2e3904b27972480",
+  "problems/triangle/certificates/series11-23/lean/expected/statement.txt": "d70b4fa12660827e84ff3c3a4ecb7f6c1217a955bc928853bd928c84c46cbbbc",
+  "problems/triangle/certificates/series11-23/lean/expected/axioms.txt": "55aff63d489f00313041624dc65d44c4497cf12462f9187c0f35128c36c067b5",
+  "problems/triangle/tools/encode56.py": "0fe9e327247caf3fc66578786fb9bc37739ff55e621f76be8b01ee83f7070c73"
  },
  "source": {
   "repository": "wand125/square-packing",

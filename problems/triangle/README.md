@@ -153,7 +153,10 @@ described in `lean/triangle/README.md`.
 
 **December 2026.** [The 56-square construction and proof](certificates/series11-23/README.md)
 give **s△(56) = 11 + 2/√3**. Eleven squares lie along the base and 45 above them.
-The exact coordinates establish attainment. We make no priority or uniqueness claim.
+The [Lean proof of the minimum](certificates/series11-23/lean/ExactWitness.lean)
+combines the geometric lower bound with the exact coordinates in one model.
+See the [statements and verification instructions](certificates/series11-23/lean/README.md).
+We make no priority or uniqueness claim.
 
 For every integer m ≥ 2 the [lattice argument](SERIES.md) gives
 s△(m(m − 1)/2 + 1) ≥ m + 2/√3. See the separate [geometric proof in Lean](certificates/series11-23/lean/README.md).
