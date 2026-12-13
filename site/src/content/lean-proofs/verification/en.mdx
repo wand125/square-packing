@@ -1,17 +1,37 @@
-Every piece can move and rotate independently. Containers and pieces are closed. Contact at the boundary is allowed and distinct pieces must have disjoint interiors. The five-square statements use unit squares. The nine-square statements allow any common side length `a > 0`. In the right isosceles case, `RightIso.Same 9 a L` means that nine such squares fit in a triangle of leg length `L`.
+Each piece can move and rotate independently. Containers and pieces include their boundaries. Distinct pieces may touch but their interiors must be disjoint. The current equilateral triangle statements cover any common square side length `a > 0`, as do the nine-square statements for the right isosceles triangle. In the latter, `RightIso.Same 9 a L` means that nine such squares fit in a triangle of leg length `L`. The other statements, including the earlier five-square proof for the equilateral triangle, use unit pieces.
 
-### Scope of the checks
+### Current geometric proofs for the equilateral triangle
 
-The checks used Lean 4.29.0-rc8 with mathlib and the other dependencies pinned in the manifests. The ten main theorems below depend only on `propext`, `Classical.choice` and `Quot.sound`. Each compilation and LeanChecker replay covers the local modules described here.
+The checks used Lean 4.29.0-rc8 with mathlib and the other dependencies pinned in the manifests. For five, six and nine squares together, the geometric development comprises 107 local modules. LeanChecker replayed all 107. We also checked the types and axiom dependencies of 727 named lemmas and theorems. A second formulation defines the polygons by vertex distances and convex hulls. Lean verified that it gives the same minima.
 
-* **Five squares and two hypercubes.** The checks covered 395 modules for the equilateral triangle, 23 for the right isosceles triangle and 87 for the hypercubes.
-* **Nine squares in an equilateral triangle.** The check reused 391 previously checked modules whose source digests matched two earlier audits. It rebuilt and replayed 79 modules, including four from the five-square proof, and checked the types and axioms of 524 declarations. A further four modules connected the geometric definitions, with 35 type and axiom checks. We traced the dependencies of six results.
-* **Nine squares in a right isosceles triangle.** Two runs each rebuilt and replayed 21 modules, including five for the geometric definitions. The types and axioms agreed for all 108 named theorems and lemmas. We traced the dependencies of nine results.
+For each minimum, the first number below counts the local files read through imports. The second counts files with declarations reached by tracing the actual statement and proof.
 
-For both nine-square problems we also defined the shapes by vertex distances and convex hulls. Lean verified equivalence with the coordinate formulation. These checks use the same lower-bound proofs. They do not establish uniqueness of an optimal packing.
+| Squares | Imported | Used |
+|---|---:|---:|
+| 5 | 63 | 61 |
+| 6 | 63 | 61 |
+| 9 | 101 | 101 |
 
-LeanChecker uses the same kernel as Lean. The checks rely on the toolchain and the prebuilt external libraries. Lean generated two auxiliary definitions for execution that were excluded from replay, one in the five-square equilateral proof used again for nine squares, and one in the hypercube project. Dependency tracing confirmed that the proofs and finite checks do not refer to them.
+The three developments share files. These counts refer to the coordinate statements. They include neither the earlier table of 22,528 rows nor a search over positions and angles. Finite choices of sides, signs and angular ranges remain. For example, rational bounds on $\sqrt3/2$ are proved by squaring. They do not replace the exact optimum by a rounded value.
+
+With the matching source bundle and dependencies installed, run `python3 -IB verify.py --inputs` to check the inputs, then `python3 -IB verify.py` for the full check. The final `OK` line reports the module and declaration counts. The earlier bundles use different commands.
+
+### Other proofs and earlier checks
+
+* **Right isosceles triangle.** For five squares, LeanChecker replayed 23 modules. For nine, two runs each rebuilt and replayed 21 modules, including five for the distance formulation. The types and axioms agreed for 108 named theorems and lemmas. Dependencies were traced for nine results.
+* **Two hypercubes.** The replay covered 87 modules.
+
+<details class="lean-replay">
+<summary>Earlier counts for five and nine squares in the equilateral triangle</summary>
+
+The original five-square check covered 395 modules. The first nine-square check reused 391 previously checked modules whose source digests matched two earlier audits. It rebuilt and replayed 79 modules, including four from the five-square proof, and checked the types and axioms of 524 declarations. Four more modules connected the distance formulation, with 35 type and axiom checks. We traced the dependencies of six results.
+
+</details>
 
 ### Reading the outputs
 
-The first theorem for each problem gives a necessary and sufficient condition. The second uses `IsLeast` to include attainment. The files contain theorem types and `#print axioms` output. Their SHA-256 digests identify these files. A full replay also requires the Lean sources, pinned libraries and verification scripts.
+The first theorem in each pair gives a necessary and sufficient condition. The second uses `IsLeast` to include attainment. The two original five-square statements for the equilateral triangle are listed separately. The nine-square statements and axiom lists are byte-for-byte identical across the two proofs, so they share the same files. The axiom lists alone cannot distinguish the arguments.
+
+The 14 statements use only `propext`, `Classical.choice` and `Quot.sound`. LeanChecker uses the same kernel as Lean. The checks rely on the toolchain and prebuilt external libraries. Two auxiliary definitions generated for execution were excluded from earlier replays, one in the original five-square project and one in the hypercube project. Neither was referenced by the proofs or finite checks.
+
+The SHA-256 values identify the output files. The checks do not establish uniqueness of an optimal packing.

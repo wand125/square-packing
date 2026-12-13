@@ -1,0 +1,11 @@
+The [earlier paper](paper-triangle.html) gave the minimum for six squares. The [geometric lower bound for five](#tn5) gives a short proof of the six-square result too. Take any five of the six. The triangle must have side at least $a(2+4/\sqrt3)$.
+
+[Erich Friedman’s six-square windmill](https://github.com/erich-friedman/erich-friedman.github.io/blob/e100022da9a15d214af2315e771b94e59c8fd6af/packing/squintri/index.html#L21-L31) from 1997 attains equality. Scale to $a=1$ and split
+
+$$
+ [1/\sqrt3,\,2+1/\sqrt3]\times[0,1]
+$$
+
+into two squares and make two more rows by rotating about the centroid by $120^\circ$ and $240^\circ$. The top left corner of the first row touches the left side. Its top right corner is exactly 1 from the right side, so the whole row is at least 1 from that side. Every interior point of the row along the right side lies less than 1 from it. Rotation gives disjoint interiors for all three pairs of rows.
+
+Removing any one square gives another five-square packing. Thus both minima are $a(2+4/\sqrt3)$. The [nine-square windmill](#tn9) adds one square to each row and increases the triangle side by $a$.

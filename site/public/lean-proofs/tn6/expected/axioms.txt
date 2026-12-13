@@ -1,0 +1,2 @@
+'Wheel.Six.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Six.free_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

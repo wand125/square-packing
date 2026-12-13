@@ -1,3 +1,5 @@
+import CornerMark from '../../../components/lean-proofs/CornerMark.astro'
+
 Five unit squares may move and rotate independently. The minimum side length of an equilateral triangle that holds them is
 
 $$
@@ -8,7 +10,7 @@ The [earlier paper on equilateral triangles](paper-triangle.html) established th
 
 ### Why two rows fit
 
-Take a triangle of side $L$ with a horizontal base. Its width at height $y$ is $L-2y/\sqrt{3}$. Centre a row of three squares on the base and a row of two just above it, both on the symmetry axis of the triangle. The available width is smallest at the top of each row. For $L=2+4/\sqrt{3}$ the two available widths are
+Use [Erich Friedman’s two-row packing](https://github.com/erich-friedman/erich-friedman.github.io/blob/e100022da9a15d214af2315e771b94e59c8fd6af/packing/squintri/index.html#L21-L31) from 1997. Take a triangle of side $L$ with a horizontal base. Its width at height $y$ is $L-2y/\sqrt{3}$. Centre a row of three squares on the base and a row of two just above it, both on the symmetry axis of the triangle. The available width is smallest at the top of each row. For $L=2+4/\sqrt{3}$ the two available widths are
 
 $$
 \begin{aligned}
@@ -19,7 +21,152 @@ $$
 
 The bottom row has a little room at each end. The outer top corners of the upper row touch the sloping sides.
 
-### A lower bound for arbitrary orientations
+### A lower bound from three clearances
+
+The following geometric proof also supplies the five-square step for [nine squares](#tn9). It uses a finite number of geometric cases and exact inequalities over the reals. There is no search over positions or angles and no table of possible contacts. This account gives the counting argument and explains how the projection lemmas finish the proof. It omits the longer algebra for the individual angle ranges.
+
+Put $q=\sqrt3/2$ and $H=qL$. Suppose five unit squares fit with $H<2+2q$. We may assume $H\ge7/2$ by enlarging a shorter triangle to that height without moving the squares. Write $X,Y,Z$ for the minimum distances of a square from the base, left side and right side. These three minima may occur at different points.
+
+The distances from the centre to the three sides add to $H$. Subtract the sum $W$ of the half-widths along the three inward normals. Then
+
+$$
+\begin{aligned}
+ 1+q&\le W\le39/20,\\
+ X+Y+Z&=H-W,\\
+ 3/2&<X+Y+Z<1+q.
+\end{aligned}
+$$
+
+Take two squares with disjoint interiors. Projecting onto a separating axis gives the **hexagon lemma** for any two sides, for example
+
+$$
+\max(|\Delta X|,|\Delta Y|,|\Delta X+\Delta Y|)\ge q.
+$$
+
+In particular, **some single clearance differs by at least $q$**. If all three differences have absolute value below $q$, two of opposite signs or a pair including zero violate the lemma. If all have the same sign, the absolute value of their total is at least $q$. But that total is the change in $-W$, of magnitude less than $1/2$.
+
+<details class="lean-replay">
+<summary>Half-widths and the hexagon</summary>
+
+Take an edge direction $(c,t)$ in the first quadrant. In direction $(u,v)$ the half-width is $(|cu+tv|+|cv-tu|)/2$. For the three normals $(0,1)$, $(q,-1/2)$ and $(-q,-1/2)$ the sum has these forms.
+
+| Edge angle | $W$ |
+|---|---|
+| $0^\circ$–$30^\circ$ | $(1+q)c+t/2$ |
+| $30^\circ$–$60^\circ$ | $(q+1/2)(c+t)$ |
+| $60^\circ$–$90^\circ$ | $(1+q)t+c/2$ |
+
+On each arc the minimum occurs at an endpoint and equals $1+q$. The coefficient vector in each row has length $\sqrt{2+2q}<39/20$, giving the upper bound.
+
+Let $u,v$ now denote **distances to the left side and base**, respectively. Translate each square until it touches both sides. For a projection $Au+Bv$ the translation back adds $AY+BX$. For a separating direction from the first square to the second, the projection estimate gives
+
+$$
+\begin{aligned}
+ &A\Delta Y+B\Delta X\\
+ &\quad\ge q\max(|A|,|B|,|A-B|).
+\end{aligned}
+$$
+
+The right side is the maximum of this linear form on the hexagon $|\Delta X|\le q$, $|\Delta Y|\le q$, $|\Delta X+\Delta Y|\le q$. An interior point misses that maximum for every nonzero direction. This gives the hexagon lemma.
+
+</details>
+
+### Two possible counts
+
+Call a square **outer** if one clearance is at least 1. For example $O_x$ has $X\ge1$ and is near the corner opposite the base. Its other two clearances satisfy $Y+Z<q$. Two such squares would violate the hexagon lemma for $Y,Z$. Thus each corner has at most one outer square. A square with all three clearances below 1 is **inner**.
+
+Call a clearance **small** if it is below $\delta=1-q$.
+
+1. An inner square has at most one small clearance. Otherwise its sum is below $1+2\delta<3/2$.
+2. Two inner squares cannot both have a small clearance from the same side. Their other clearances would all lie in $[\delta,1)$, leaving every difference below $q$ in magnitude.
+3. With at least three inner squares, each has a small clearance. If one had none, each of two others would need a small clearance to produce a difference of at least $q$. Those clearances correspond to different sides. The first square must then have two clearances at least $q$, forcing its third below $1+q-2q=\delta$.
+
+Only **three outer and two inner**, or **two outer and three inner**, remain.
+
+### A point that obstructs separation
+
+In the lower left corner write $u$ for distance to the left side and $v$ for distance to the base. The mark $M=(1,1)$ is one unit from each. Write $S_{xy}(P)$ if every projection with $A<0$ and $B\ge0$ satisfies
+
+$$
+ \max_{(u,v)\in P}(Au+Bv)>A+B .
+$$
+
+Reaching $u<1$, $v\ge1$ suffices. The square need not contain $M$.
+
+<CornerMark lang="en"/>
+
+The **corner lemma** for an inner square $P$ has two parts. If both $O_y$ and $O_z$ are present, then $S_{xy}(P)$ holds. With just $O_y$ we still have at least one of $S_{xy}(P)$ and $S_{xz}(P)$.
+
+If $S_{xy}(P)$ and $S_{yx}(Q)$ both hold, no such direction separates $P$ from $Q$. Exchange the walls and apply the second inequality to $(-B,-A)$. The lower endpoint for $Q$ is at most $A+B$, strictly below the upper endpoint for $P$. When $B=0$ the weak bound follows from the unit square having width at least 1.
+
+<details class="lean-replay">
+<summary>What the angle estimates must show</summary>
+
+Let $(c,t)$ be the chosen unit direction and $d=qc-t/2$. Up to $60^\circ$, the endpoints of the edge in the diagram are
+
+$$
+\begin{aligned}
+ F&=(Y,X+c),\\
+ G&=(Y+d,X+c+t).
+\end{aligned}
+$$
+
+If $X+c\ge1$, use $F$. Otherwise $G$ has height at least 1 and $t>0$. The crossing of $FG$ with $v=1$ has $u$ coordinate $Y+d(1-X-c)/t$. It suffices to prove
+
+$$
+ (1-X-c)d<(1-Y)t .
+$$
+
+Separation from the outer squares bounds the clearances. Between $30^\circ$ and $60^\circ$ the bound from $O_y$ suffices. Below $30^\circ$ both outer squares are used. In that range the algebraic estimates meet at the unit vector $(35/37,12/37)$. These estimates cover entire arcs. At $60^\circ$ and above the leftmost vertex itself reaches the required height. Thus at small angles, even without $O_z$, reflection gives $S_{xz}(P)$.
+
+</details>
+
+**Three outer squares.** The corner lemma now applies for every labelling of the sides. Distances to the three walls sum to $H$, so a projection can be written as a linear combination of these distances up to a constant. Subtract the median of its three coefficients from all three. One coefficient becomes zero, the others have opposite weak signs. By reversing the direction and exchanging the squares if necessary, the mark argument applies to every possible separating direction. This excludes the two inner squares.
+
+**Two outer squares.** Label them $O_x,O_y$. Let the small clearances of the three inner squares $P,Q,R$ be $X,Y,Z$ respectively. Comparing $P$ and $Q$ separately with $R$ forces them to satisfy opposite mark inequalities at the remaining corner. They cannot separate there either.
+
+<details class="lean-replay">
+<summary>Why the third inner square forces both inequalities</summary>
+
+For the pair with $X_P<\delta$, $Y_Q<\delta$, the two mark inequalities exclude separation in every direction provided
+
+$$
+ |\Delta(X+Y)|<q-1/2.
+$$
+
+Indeed the marks handle $A<0\le B$. For $A\ge0>B$ we have $\Delta Y<\delta$ and $\Delta X>-\delta$ from $P$ to $Q$. This falls short of $q(A-B)$ in the projection bound. For coefficients of the same sign, reverse the direction and exchange the walls as needed to get $A\ge B\ge0$. For squares translated to touch both walls, the upper endpoint for the first square is at least $A+(2q-1)B$, the lower endpoint for the second at most $(q+1/2)B$. The difference of their shifts back is
+
+$$
+\begin{aligned}
+ &(A-B)\Delta Y+B\Delta(X+Y)\\
+ &\quad<(A-B)+(q-1/2)B.
+\end{aligned}
+$$
+
+This is too small for separation.
+
+The existence of $O_y$ forces $X+Z\ge q$ for every inner square by the hexagon lemma. Likewise $Y+Z\ge q$ because of $O_x$. For $P,R$, both values of $X+Z$ are in $[q,1+\delta)$ and differ by less than $q-1/2$. Since $S_{zx}(R)$ holds, $S_{xz}(P)$ is impossible. Thus the corner lemma forces $S_{xy}(P)$. The pair $Q,R$ similarly forces $S_{yx}(Q)$.
+
+Finally $2q-1\le Z_P,Z_Q<1$. Since $X+Y=H-W-Z$,
+
+$$
+\begin{aligned}
+ |\Delta(X+Y)|&<2-2q\\
+ &\quad +39/20-(1+q)\\
+ &< q-1/2 .
+\end{aligned}
+$$
+
+The pair $P,Q$ therefore cannot be separated.
+
+</details>
+
+Both counts lead to contradictions. Thus $H\ge2+2q$. After scaling, the minimum side is $a(2+4/\sqrt3)$. The same lower bound applies to [six squares](#tn6).
+
+<details class="lean-replay">
+<summary>Earlier proof using a table of 22,528 weight patterns</summary>
+
+The [original Lean statements](#check-tn5-earlier) used this separate argument for unit squares. The geometric proofs above and for nine squares are independent of this table.
 
 Suppose a smaller triangle could hold five squares. Represent each orientation by a unit vector and restrict the side length to be at most that of this smaller triangle. The set of packings is then bounded. Containment and disjointness of interiors persist under limits, so we can choose a packing of minimum side length.
 
@@ -28,3 +175,5 @@ For each pair of squares, choose a separating direction perpendicular to an edge
 Record which weights are positive, allowing relabellings of the squares and the sides of the triangle. Positions and angles remain real variables. The exact finite check combines 22 representative wall patterns with the two choices of positive or zero weight for each of the ten pairs. This gives $22\cdot 2^{10}=22{,}528$ rows. Balance and geometry reduce the possibilities to 243 representative cases. In each case the proof bounds the width required or derives a contradiction.
 
 The final 21 cases share one feature. One square touches two sides of the triangle, and three other squares touch one side each, together covering all three sides. Take the first two sides as the sloping sides. The other four squares must lie near the base. Order their centres from left to right. Lower bounds on the horizontal gaps between consecutive centres and the space required at both ends add up to more than the assumed side length. This rules out the last cases without imposing any contact condition on the fifth square.
+
+</details>

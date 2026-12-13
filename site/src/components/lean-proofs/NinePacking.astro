@@ -1,12 +1,14 @@
 ---
 import T from '../ui/T.astro';
 
-interface Props { kind: 'tn9' | 'sqt9' }
+interface Props { kind: 'tn6' | 'tn9' | 'sqt9' }
 const {kind} = Astro.props;
-const windmill = kind === 'tn9';
+const windmill = kind !== 'sqt9';
+const six = kind === 'tn6';
+const perRow = six ? 2 : 3;
 const q = Math.sqrt(3) / 2, t = Math.SQRT1_2;
 const k = 4*t - 2, l = k + t;
-const side = windmill ? 3 + 4/Math.sqrt(3) : 7;
+const side = windmill ? perRow + 4/Math.sqrt(3) : 7;
 const apex = windmill ? q*side : side/2;
 const scale = windmill ? 254/side : 312/side;
 const cx = 180, base = Math.round(18 + scale*apex);
@@ -19,15 +21,23 @@ const points: [string, number, number, number, number][] = [
   ['Z', 3.5, 3*t, 0, -10]
 ];
 const mesh = [[0,1,4,0],[4,5,1,2,5,6,2,3,6],[4,7,6]];
-const caption = windmill
+const caption = six
+  ? ['Three rows of two squares meet at the same angle as the rows in the nine-square windmill.',
+     '2 枚の列を重心のまわりに 120° ずつ回す。9 枚の風車と同じ向きの 3 列になる。']
+  : windmill
   ? ['Rotate the bottom row about the centroid through 120° and 240° to get the other six squares.',
      '底の 3 枚を重心のまわりに 120° と 240° 回すと、残る 6 枚になる。']
   : ['The horizontal side is the hypotenuse. The rows of five, three and one have their top corners on the legs.',
      '斜辺を水平にし、下から 5 枚、3 枚、1 枚と並べる。各段の両上隅が脚に接する。'];
-const guide = windmill
+const guide = six
+  ? ['Remove one square', '1 枚を取り除く']
+  : windmill
   ? ['Show the three strips', '3 本の帯を示す']
   : ['Show the eight points', '8 点を示す'];
-const hint = windmill
+const hint = six
+  ? ['Five squares remain in the same triangle. The five-square lower bound rules out a smaller one even after the removal.',
+     '同じ三角形に 5 枚が残る。1 枚除いても、5 枚の下界からこれ以上は小さくできない。']
+  : windmill
   ? ['Each dashed line is √3/2 from the parallel side. The lower bound counts squares in these strips in a smaller triangle.',
      '破線は平行な辺から √3/2 の距離にある。下界の証明では、これより小さい三角形で各帯に入る正方形を数える。']
   : ['Any closed unit square inside this triangle contains at least one dot. The dashed segments join points used together in the proof.',
@@ -37,8 +47,9 @@ const hint = windmill
   <svg viewBox={'0 0 360 '+(base+51)} role="img" aria-labelledby={'caption-'+kind}>
     <polygon class="boundary" points={[xy(0,0),xy(side,0),xy(side/2,apex)].join(' ')}/>
     {windmill ? [0,120,240].map(angle => <g transform={`rotate(${-angle} ${cx} ${y(apex/3)})`}>
-      {[0,1,2].map(i => <rect class:list={['piece',{second:angle===120,third:angle===240}]} x={x(1/Math.sqrt(3)+i)} y={y(1)} width={scale} height={scale}/>)}
-      <line class="guide" x1={x(.5)} x2={x(side-.5)} y1={y(q)} y2={y(q)}/>
+      {Array.from({length:perRow}, (_,i) => <rect class:list={['piece',{second:angle===120,third:angle===240,removable:six && angle===0 && i===1}]} x={x(1/Math.sqrt(3)+i)} y={y(1)} width={scale} height={scale}/>)}
+      {!six && <line class="guide" x1={x(.5)} x2={x(side-.5)} y1={y(q)} y2={y(q)}/>}
+      {six && angle===0 && <rect class="guide footprint" x={x(1/Math.sqrt(3)+1)} y={y(1)} width={scale} height={scale}/> }
     </g>) : [0,1,2].map(row => Array.from({length:5-2*row}, (_,i) =>
       <rect class:list={['piece',{second:row===1}]} x={x(1+row+i)} y={y(row+1)} width={scale} height={scale}/>))}
     {windmill ? <circle class="mark" cx={cx} cy={y(apex/3)} r="4"/> :
@@ -50,7 +61,7 @@ const hint = windmill
         </g>)}
       </g>}
     <path class="ruler" d={`M${x(0)} ${base+8}v12m${side*scale} 0v-12M${x(0)} ${base+14}H${x(side)}`}/>
-    <text x={cx} y={base+38}>{windmill ? '3 + 4/√3' : '7'}</text>
+    <text x={cx} y={base+38}>{windmill ? perRow + ' + 4/√3' : '7'}</text>
   </svg>
   <figcaption>
     <p id={'caption-'+kind}><T en={caption[0]} ja={caption[1]}/></p>
@@ -77,7 +88,10 @@ const hint = windmill
   @media screen {
     .nine:not(:has(input:checked)) :is(.guide,.hint) { display:none; }
   }
-  .nine:has(input:checked) .piece { opacity:.25; }
+  .nine:not([data-geometry="tn6"]):has(input:checked) .piece { opacity:.25; }
+  .nine:has(input:checked) .removable { visibility:hidden; }
+  .footprint { fill:none; stroke:var(--fg2); stroke-width:1.4; stroke-dasharray:4 4; }
+  @media print { .footprint { display:none; } .nine:has(input:checked) .removable { visibility:visible; } }
   @media (max-width:650px) {
     .nine { grid-template-columns:minmax(0,1fr); padding:0 10px 8px; gap:4px; }
     .nine p { margin-bottom:4px; }

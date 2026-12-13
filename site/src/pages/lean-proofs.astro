@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import T from '../components/ui/T.astro';
 import Packing from '../components/lean-proofs/Packing.astro';
-import NinePacking from '../components/lean-proofs/NinePacking.astro';
+import RowPacking from '../components/lean-proofs/NinePacking.astro';
 import WindmillEn from '../content/lean-proofs/tn9/en.mdx';
 import WindmillJa from '../content/lean-proofs/tn9/ja.mdx';
 import PointsEn from '../content/lean-proofs/sqt9/en.mdx';
 import PointsJa from '../content/lean-proofs/sqt9/ja.mdx';
+import SixEn from '../content/lean-proofs/tn6/en.mdx';
+import SixJa from '../content/lean-proofs/tn6/ja.mdx';
 import EquilateralEn from '../content/lean-proofs/tn5/en.mdx';
 import EquilateralJa from '../content/lean-proofs/tn5/ja.mdx';
 import RightEn from '../content/lean-proofs/sqt5/en.mdx';
@@ -36,7 +38,10 @@ const cases = [
     iff:'RightIso.nine_iff', least:'RightIso.nine_minimum'},
   {id:'tn5', en:'Five squares in an equilateral triangle', ja:'正三角形に正方形 5 枚', measure:['Minimum side','最小辺長'],
     result:String.raw`\(2 + 4/\sqrt{3}\)`, En:EquilateralEn, Ja:EquilateralJa,
-    iff:'Exact111.direct', least:'Exact111.free_least'},
+    iff:'Wheel.Five.free_iff', least:'Wheel.Five.free_minimum'},
+  {id:'tn6', en:'Six squares in an equilateral triangle', ja:'正三角形に正方形 6 枚', measure:['Minimum side','最小辺長'],
+    result:String.raw`\(2 + 4/\sqrt{3}\)`, En:SixEn, Ja:SixJa,
+    iff:'Wheel.Six.free_iff', least:'Wheel.Six.free_minimum'},
   {id:'sqt5', en:'Five squares in a right isosceles triangle', ja:'直角二等辺三角形に正方形 5 枚', measure:['Minimum leg','最小脚長'],
     result:String.raw`\(4\)`, En:RightEn, Ja:RightJa,
     iff:'Sqt5.packable_iff', least:'Sqt5.minimum_leg'},
@@ -44,10 +49,17 @@ const cases = [
     result:String.raw`\(2\)`, En:CubesEn, Ja:CubesJa,
     iff:'Independent132.two_cubes', least:'Independent132.minimum'}
 ] as const;
+// The original five-square outputs keep their published URLs.
+const outputs = [
+  ...cases.map(c => ({...c, directory:c.id === 'tn5' ? 'tn5-geometry' : c.id, topic:c.id})),
+  {id:'tn5-earlier', directory:'tn5', topic:'tn5',
+    en:'Earlier five-square proof · finite table', ja:'正三角形 5 枚の旧証明　有限判定表',
+    iff:'Exact111.direct', least:'Exact111.free_least'}
+];
 const check = {id:'verification', en:'Checking the Lean proofs', ja:'Lean 証明の検証'};
 const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected/' + name + '.txt');
 ---
-<Base file="lean-proofs.html" title="Five and Nine Squares in Triangles and Two Unit Hypercubes · Lean 4" katex>
+<Base file="lean-proofs.html" title="Five, Six and Nine Squares in Triangles and Two Unit Hypercubes · Lean 4" katex>
 <div class="paper pp-wide lean">
   <nav class="lean-nav">
     <p class="pp-kicker dim"><T en="Contents" ja="目次"/></p>
@@ -56,7 +68,7 @@ const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected
   <article class="pp-main">
     <header id="overview" class="pp-head">
       <div class="pp-kicker dim"><T en="Lean 4 · Proof supplement" ja="Lean 4　証明の補足" /></div>
-      <h1><T en="Five and nine squares in triangles, two unit hypercubes in a box" ja="三角形に正方形 5 枚・9 枚、箱に単位超立方体 2 個" /></h1>
+      <h1><T en="Five, six and nine squares in triangles, two unit hypercubes in a box" ja="三角形に正方形 5 枚・6 枚・9 枚、箱に単位超立方体 2 個" /></h1>
       <p class="pp-lead"><T en="How small can the container be when each unit square or hypercube can move and rotate freely? Boundary contact is allowed. The interiors must be disjoint." ja="一辺 1 の正方形や超立方体をそれぞれ自由に動かし、回転させると、容器はどこまで小さくできるか。境界での接触を許し、内部どうしは重ねない。" /></p>
       <div class="lean-results">
         {cases.map(c => <a href={'#'+c.id}>
@@ -65,32 +77,33 @@ const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected
           <span class="lean-value" set:html={tex(c.result)}/>
         </a>)}
       </div>
+      <p><a href="#tn5"><T en="The geometric proof for five squares" ja="正三角形 5 枚の幾何証明"/></a><T en=" also gives the six-square lower bound and supplies the five-square step in the nine-square proof. None of these arguments needs the earlier table of 22,528 cases." ja="は 6 枚の下界を与え、9 枚の証明で使う 5 枚の定理も導く。今回の三つの証明には、旧版の 22,528 行の判定表は要らない。"/></p>
       <p><T en="Each proof gives a lower bound and a packing that attains it. The hypercube proof does not determine the minimum in dimension 8 or higher." ja="下界と、その値を達成する配置の両方を証明した。超立方体の 8 次元以上の最小値は、この証明では決まらない。" /></p>
       <p class="lean-review"><T en="Checked in Lean 4. These proofs have not undergone external peer review." ja="Lean 4 で検証済み。これらの証明は外部査読を受けていない。" /> <a href="#verification"><T en="Theorems and checks" ja="定理と検証方法"/></a></p>
     </header>
     {cases.map(({id,en,ja,En,Ja}) => <section aria-labelledby={id}>
       <h2 id={id}><T en={en} ja={ja}/></h2>
-      {id === 'tn9' || id === 'sqt9' ? <NinePacking kind={id}/> : <Packing kind={id}/>}
+      {id === 'tn9' || id === 'sqt9' || id === 'tn6' ? <RowPacking kind={id}/> : <Packing kind={id}/>}
       <div lang="en" data-l="en"><En/></div>
       <div lang="ja" data-l="ja"><Ja/></div>
-      <p class="lean-jump"><a href={'#check-'+id}><T en="Lean statements and axioms" ja="定理の型と公理"/></a><a href="#overview"><T en="All five minima" ja="5 件の最小値に戻る"/></a></p>
+      <p class="lean-jump"><a href={'#check-'+id}><T en="Lean statements and axioms" ja="定理の型と公理"/></a><a href="#overview"><T en="All six minima" ja="6 件の最小値に戻る"/></a></p>
     </section>)}
     <section aria-labelledby="verification">
       <h2 id="verification"><T en={check.en} ja={check.ja}/></h2>
       <div lang="en" data-l="en"><ChecksEn/></div>
       <div lang="ja" data-l="ja"><ChecksJa/></div>
-      <h3><T en="Expected output for the ten theorems" ja="10 件の定理の照合資料"/></h3>
+      <h3><T en="Expected outputs for 12 current and 2 earlier theorems" ja="現行の 12 定理と旧版 2 定理の照合資料"/></h3>
       <div class="lean-checks">
-        {cases.map(c => <section id={'check-'+c.id}>
-          <h4><a href={'#'+c.id}><T en={c.en} ja={c.ja}/></a></h4>
+        {outputs.map(c => <section id={'check-'+c.id}>
+          <h4><a href={'#'+c.topic}><T en={c.en} ja={c.ja}/></a></h4>
           <div><code>{c.iff}</code><br/><code>{c.least}</code></div>
           <div class="lean-files">
-            <a href={files(c.id,'statement')}><T en="Theorem types" ja="定理の型"/></a>
-            <a href={files(c.id,'axioms')}><T en="Axioms" ja="公理"/></a>
+            <a href={files(c.directory,'statement')}><T en="Theorem types" ja="定理の型"/></a>
+            <a href={files(c.directory,'axioms')}><T en="Axioms" ja="公理"/></a>
           </div>
         </section>)}
       </div>
-      <p><a href={url('lean-proofs/SHA256SUMS')}><T en="SHA-256 digests of the ten text files" ja="テキスト 10 ファイルの SHA-256 一覧"/></a></p>
+      <p><a href={url('lean-proofs/SHA256SUMS')}><T en="SHA-256 digests of the 14 text files" ja="テキスト 14 ファイルの SHA-256 一覧"/></a></p>
       {cases.every(c => sources[c.id]) ? <div>
         <h3><T en="Lean sources and verification scripts" ja="Lean ソースと検証用スクリプト"/></h3>
         <p><T en="Download the ZIP for each proof. Its release page gives the matching SHA-256 digest. The repository provides the per-file checksums and instructions." ja="各問題の ZIP を取得し、Release に記載した SHA-256 と照合する。ファイルごとの照合表と手順はリポジトリにある。"/></p>
@@ -113,15 +126,15 @@ const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected
         <p><T en="This page supplies the expected outputs and their checksums. Replaying the proofs also requires a separate bundle containing the Lean sources and the verification script." ja="このページには、出力の期待値とそのチェックサムを掲載した。証明の再生には、各問題の Lean ソースと検証用スクリプトが別途必要になる。"/></p>
       }
       <details class="lean-replay">
-        <summary><T en="Rechecking the five-square and hypercube bundles" ja="5 枚と超立方体のソース一式を再検証する手順"/></summary>
-        <p><T en="Use Python 3.11 or later on Linux or macOS. If using a ZIP from a release, check its filename and SHA-256 digest against the release notes before extracting it into an empty directory." ja="Linux または macOS で Python 3.11 以上を使う。Release から入手した ZIP を使う場合は、ファイル名と SHA-256 を Release 本文と照合してから、空のディレクトリに展開する。"/></p>
+        <summary><T en="Rechecking the original five-square and hypercube bundles" ja="初版の 5 枚・超立方体のソースを再検証する手順"/></summary>
+        <p><T en="These commands apply to the three original bundles only. Use Python 3.11 or later on Linux or macOS. If using a ZIP from a release, check its filename and SHA-256 digest against the release notes before extracting it into an empty directory." ja="このコマンドは初版の 3 件専用である。Linux または macOS で Python 3.11 以上を使う。Release から入手した ZIP を使う場合は、ファイル名と SHA-256 を Release 本文と照合してから、空のディレクトリに展開する。"/></p>
         <p><T en="Change to the subdirectory containing README.md and verify.py. Keep logs and build files outside this directory. The first command checks the inputs only." ja="展開先の中で README.md と verify.py のあるディレクトリに移動する。ログやビルド用のファイルはこのディレクトリの外に置く。最初のコマンドでは入力ファイルだけを確認する。"/></p>
         <pre><code>python3 -IB verify.py <span>--inventory</span></code></pre>
         <p><T en="For a first setup, install Git and elan, then follow “Prepare dependencies” in the extracted README. This step needs network access. Keep the same shell open so that $deps still points to the temporary project. Run the next command from the directory containing verify.py." ja="初回は Git と elan を導入し、展開先 README の「Prepare dependencies」に従う。この準備には通信が必要になる。一時プロジェクトの場所を示す変数 $deps を引き継ぐため、同じシェルで verify.py のあるディレクトリから次のコマンドを実行する。"/></p>
         <pre><code>python3 -IB verify.py <span>--lean</span> <span>"$(elan which lean)"</span> <span>--packages</span> <span>"$deps/.lake/packages"</span></code></pre>
         <p><T en="Look for VERIFIED on the last line. This confirms that compilation, the checks on both theorem types and axiom lists, and the LeanChecker replay all succeeded." ja="最後に VERIFIED の行を確認する。コンパイル、2 定理の型と公理一覧の照合、LeanChecker による全モジュールの再検査がすべて成功すると表示される。"/></p>
       </details>
-      <p class="lean-jump"><a href="#overview"><T en="All five minima" ja="5 件の最小値に戻る"/></a></p>
+      <p class="lean-jump"><a href="#overview"><T en="All six minima" ja="6 件の最小値に戻る"/></a></p>
     </section>
   </article>
 </div>

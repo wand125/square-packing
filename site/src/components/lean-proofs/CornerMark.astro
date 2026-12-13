@@ -1,0 +1,53 @@
+---
+interface Props { lang: 'en' | 'ja' }
+const {lang} = Astro.props;
+// A single unit square in distance coordinates. Its sides make a
+// parallelogram in this chart because the wall normals are not perpendicular.
+const q = Math.sqrt(3)/2, c = 24/25, t = 7/25;
+const X = 1/50, Y = 877/1000, d = q*c-t/2, p = c/2+q*t;
+const scale = 126, a = (u:number) => 27+scale*u, b = (v:number) => 215-scale*v;
+const pt = (u:number, v:number) => [a(u),b(v)].join(',');
+const F = pt(Y,X+c), G = pt(Y+d,X+c+t);
+const corners = [F,pt(Y+p,X),pt(Y+p+d,X+t),G].join(' ');
+const caption = lang === 'ja'
+  ? '横軸は左辺、縦軸は底辺への距離。正方形 P はこの座標で平行四辺形に見える。辺 FG が高さ 1 を M の左で横切る。'
+  : 'The horizontal and vertical coordinates are distances to the left side and the base. Square P becomes a parallelogram. Its edge FG crosses height 1 to the left of M.';
+---
+<figure class="corner" data-mark={lang}>
+  <svg viewBox="0 0 360 252" role="img" aria-labelledby={'mark-'+lang}>
+    <rect class="zone" x={a(0)} y={b(1.48)} width={scale} height={scale*.48}/>
+    <path class="axes" d={`M${a(0)} ${b(1.5)}V${b(0)}H${a(2.45)}`}/>
+    <path class="level" d={`M${a(0)} ${b(1)}H${a(2.45)}M${a(1)} ${b(0)}V${b(1.48)}`}/>
+    <polygon points={corners}/>
+    <polyline points={F+' '+G}/>
+    <circle cx={a(Y)} cy={b(X+c)} r="3.4"/>
+    <circle cx={a(Y+d)} cy={b(X+c+t)} r="3.4"/>
+    <circle class="mark" cx={a(1)} cy={b(1)} r="4.2"/>
+    <text x={a(0)} y="16">v</text>
+    <text x="348" y={b(0)+4}>u</text>
+    <text x="14" y={b(1)+5}>1</text>
+    <text x={a(1)} y={b(0)+20}>1</text>
+    <text x={a(0)-10} y={b(0)+19}>0</text>
+    <text x={a(Y)-11} y={b(X+c)+15}>F</text>
+    <text x={a(Y+d)+9} y={b(X+c+t)-9}>G</text>
+    <text class="target" x={a(1)+15} y={b(1)+21}>M</text>
+    <text x={a(Y+(p+d)/2)} y={b(X+(c+t)/2)+6}>P</text>
+  </svg>
+  <figcaption id={'mark-'+lang}>{caption}</figcaption>
+</figure>
+<style>
+  .corner { margin:10px 0 16px; display:grid; grid-template-columns:minmax(220px,345px) minmax(0,1fr); align-items:center; gap:14px; padding:12px 18px 8px 12px; border:1px solid var(--line); border-radius:5px; background:var(--bg2); break-inside:avoid; }
+  svg { width:100%; max-width:360px; margin:auto; display:block; }
+  .axes,.level { stroke:var(--fg2); stroke-width:1.3; fill:none; }
+  .level { stroke-dasharray:4 4; }
+  .zone { fill:color-mix(in srgb,var(--acc) 14%, transparent); }
+  polygon { stroke:var(--link); fill:color-mix(in srgb,var(--link) 16%,transparent); stroke-width:1.7; }
+  polyline { fill:none; stroke:var(--ok); stroke-width:3.5; }
+  circle { fill:var(--ok); }
+  text { fill:var(--fg); font:16px var(--sans); text-anchor:middle; }
+  .mark, .target { fill:var(--acc); }
+  .target { font-weight:bold; }
+  .mark { stroke:var(--bg2); stroke-width:1.3; }
+  figcaption { font-size:14px; line-height:1.65; }
+  @media (max-width:650px) { .corner { grid-template-columns:minmax(0,1fr); gap:6px; padding:8px 12px 12px; } }
+</style>

@@ -3,12 +3,12 @@ import T from '../ui/T.astro';
 import {url} from '../../lib/sitemap';
 
 const links = {
-  overview: ['', 'Lean proofs for five and nine squares in triangles and two unit hypercubes in dimensions 1–7',
-    'Lean による証明　2 種類の三角形に正方形 5 枚・9 枚、1〜7 次元の箱に単位超立方体 2 個'],
+  overview: ['', 'Lean proofs for five, six and nine squares in triangles and two unit hypercubes in dimensions 1–7',
+    'Lean による証明　正三角形に 5・6・9 枚、直角二等辺三角形に 5・9 枚、1〜7 次元の箱に単位超立方体 2 個'],
   verification: ['#verification', 'Lean supplement · Theorem statements, axioms and checks',
     'Lean 補足　定理の型・公理・検証方法'],
-  triangle: ['#tn5', 'Later Lean proof for five squares · minimum side 2 + 4/√3',
-    'その後の Lean 証明　5 枚の最小辺長は 2 + 4/√3'],
+  triangle: ['#tn5', 'Five squares · geometric proof of the minimum side 2 + 4/√3',
+    '5 枚の最小辺長 2 + 4/√3 を幾何で証明'],
   'right-isosceles': ['#sqt5', 'Later Lean proof for five squares · minimum leg 4',
     'その後の Lean 証明　5 枚の最小脚長は 4'],
   'cubes-n-dim': ['#sn2', 'Later Lean proof for two unit hypercubes · minimum side 2 in dimensions 1–7',
@@ -23,6 +23,7 @@ const [fragment, en, ja] = links[topic];
   {topic === 'triangle' && <a href={url('lean-proofs.html') + '#tn9'}><T en="Nine squares · windmill packing and proof of the minimum side 3 + 4/√3" ja="9 枚の風車配置と最小辺長 3 + 4/√3 の証明"/></a>}
   {topic === 'right-isosceles' && <a href={url('lean-proofs.html') + '#sqt9'}><T en="Nine squares · eight points prove the minimum leg 7/√2" ja="9 枚の最小脚長 7/√2 を 8 点で証明"/></a>}
   <a href={url('lean-proofs.html') + fragment}><T en={en} ja={ja}/></a>
+  {topic === 'triangle' && <a href={url('lean-proofs.html') + '#tn6'}><T en="Six squares · why the same side length suffices" ja="6 枚も同じ辺長で入る理由"/></a>}
 </aside>
 <style>
   .lean-link { border-left: 2px solid var(--acc); padding-left: 10px; margin: 10px 0 14px; line-height: 1.6; }
