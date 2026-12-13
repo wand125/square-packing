@@ -1,0 +1,34 @@
+The legs are the two equal sides that meet at the right angle. The **minimum leg length is 4** for five unit squares. Place the right angle at the origin and the legs along the coordinate axes. The triangle of leg length $L$ is
+
+$$
+T_L=\{(x,y)\mid x\ge 0,\ y\ge 0,\ x+y\le L\}.
+$$
+
+Put the lower left corners of the three bottom squares at $(0,0),(1,0),(2,0)$ and those of the two upper squares at $(0,1),(1,1)$. Every upper right corner satisfies $x+y\le 4$, so all five squares fit in $T_4$. The same arrangement with the axes exchanged appears in [Friedman’s packing collection](https://erich-friedman.github.io/packing/squintan/).
+
+### How seven points divide the weight
+
+The [earlier paper on right isosceles triangles](paper-right-isosceles.html) showed that leg length 4 is also optimal for six squares. We use the [seven points from the certificate for six](https://github.com/wand125/square-packing/blob/main/problems/right-isosceles/certificates/n6/n6_cert.json).
+
+| Points | Coordinates | Weight per point |
+|---|---|---|
+| $p_0,p_1$ | $(1/2,3/2),\ (3/2,1/2)$ | $1/2$ |
+| $p_2,p_3$ | $(3/4,1),\ (1,3/4)$ | $1/2$ |
+| $p_4,p_5$ | $(3/4,2),\ (2,3/4)$ | $1$ |
+| $p_6$ | $(3/2,3/2)$ | $1$ |
+
+Every unit square in $T_4$ contains weight at least 1, counting points on its boundary. For each orientation the possible centres form a triangle. The Lean proof shows that a square with too little weight could move its centre to the boundary of that triangle without picking up a new point, then checks the boundary cases. The seven weights add up to exactly 5. To rule out five squares in a smaller triangle we need to know how they divide the points.
+
+Suppose the squares fit for $L<4$. We can spread their centres apart without enlarging the squares, then perturb them slightly. Inside $T_4$ we now have five squares disjoint even at their boundaries, with no marked point on an edge. Each point belongs to at most one square, so every square must contain weight exactly 1.
+
+### Two squares forced through the same point
+
+The four lighter points must form two pairs. The distance from $p_0$ to $p_1$ equals the diagonal $\sqrt{2}$ of a unit square, so both cannot lie in its interior. The segments $p_0p_3$ and $p_1p_2$ cross, ruling out that pairing as well. Thus one square $A$ contains $p_0,p_2$ and another $B$ contains $p_1,p_3$.
+
+Let $C$ contain $p_4$. Since $p_2$ and $p_4$ have the same horizontal coordinate, a line strictly separating $A$ and $C$ cannot be vertical. Writing $f_k(x,y)=y+k(1-x)$, we must therefore have
+
+$$
+\max_A f_k < \min_C f_k
+$$
+
+for some slope $k$. But if $A$ misses $(1,1)$, comparing the values at the vertices of the two squares over the possible slopes gives $\max_A f_k\ge\min_C f_k$ for every $k$. Thus $A$ contains $(1,1)$. Exchanging the coordinates and applying the same argument to $B$ and the square containing $p_5$ puts $(1,1)$ in $B$ as well. This contradicts disjointness of the two closed squares after the perturbation.

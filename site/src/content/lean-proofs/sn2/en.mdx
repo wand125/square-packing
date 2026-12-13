@@ -1,0 +1,39 @@
+In dimension $d$, place two unit cubes in a cube of the same dimension. The two orientations can be chosen independently. If $s_d(2)$ is the minimum side length of the container, then
+
+$$
+s_d(2)=2 \qquad (1\le d\le 7).
+$$
+
+Place $[-1,0]^d$ and $[0,1]^d$ in opposite corners of $[-1,1]^d$. The two cubes meet only at the origin. This construction works in every dimension. **The proof of optimality covers dimensions 1 through 7. It leaves the minimum in dimension 8 and higher undetermined.**
+
+In one dimension we need only add the lengths of two intervals. The two-dimensional result is classical. The [earlier paper on cubes](paper-cubes-n-dim.html) gave computer-assisted proofs in dimensions 3 through 6. Here a single Lean theorem covers both the lower bound and its attainment through dimension 7.
+
+### Where is the centre of the box?
+
+In dimensions 1 through 7, every unit cube inside a box of side $a<2$ contains the centre of the box in its interior. Two such cubes would have overlapping interiors at that point. This reduces the problem to the orientation and position of a single cube.
+
+Centre the box at the origin and write the unit cube as $z+U[-1/2,1/2]^d$. Here $z$ is its centre and $U$ is an orthogonal matrix describing its orientation. Its width along coordinate axis $i$ is $w_i=\sum_k |U_{ik}|$, with extremes $z_i\pm w_i/2$. Thus the cube fits precisely when $2|z_i|+w_i\le a$ for every $i$.
+
+### An inequality for each column
+
+For the rest of the proof assume $1\le d\le 7$. The key estimate holds for an orthogonal matrix whose row widths all satisfy $w_i\le 2$. Every column $j$ then satisfies
+
+$$
+F_j=\sum_i |U_{ij}|(2-w_i)\le 1 .
+$$
+
+In dimension 7 the proof splits into five cases using the two largest absolute entries of the column and the sum of the cubes of the absolute entries. Together these cases cover the full range, using the six-dimensional estimate in some cases and orthogonality or polynomial bounds in others. Equality $F_j=1$ holds precisely when that column lies along a coordinate axis.
+
+Since each column has a nonzero entry, $a<2$ gives
+
+$$
+\begin{aligned}
+2|(U^\top z)_j|
+&\le \sum_i |U_{ij}|(a-w_i)\\
+&< F_j\le 1 .
+\end{aligned}
+$$
+
+The centre of the box has coordinates $-U^\top z$ in the frame of the small cube. Every coordinate has absolute value less than $1/2$, so the centre is indeed in the interior.
+
+In dimensions 1 through 7 we can also test two cubes that fit in a box of side exactly 2. Their interiors are disjoint precisely when their centres differ by exactly 1 in at least one coordinate of the box. In that case the centre of the box lies on both boundaries.

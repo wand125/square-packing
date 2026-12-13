@@ -1,0 +1,12 @@
+Exact111.direct (L : ℝ) :
+  (∃ x y θ,
+      have S := fun i =>
+        {p |
+          ∃ u v,
+            u ∈ Set.Icc 0 1 ∧
+              v ∈ Set.Icc 0 1 ∧
+                p = (x i + u * Real.cos (θ i) - v * Real.sin (θ i), y i + u * Real.sin (θ i) + v * Real.cos (θ i))};
+      (∀ (i : Fin 5), S i ⊆ {p | 0 ≤ p.2 ∧ p.2 ≤ √3 * p.1 ∧ p.2 ≤ √3 * (L - p.1)}) ∧
+        ∀ (i j : Fin 5), i ≠ j → Disjoint (interior (S i)) (interior (S j))) ↔
+    2 + 4 / √3 ≤ L
+Exact111.free_least : IsLeast {L | Exact111.FreeSide L} (2 + 4 / √3)

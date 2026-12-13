@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SupplementLink from '../components/lean-proofs/SupplementLink.astro';
 import Lede from '../components/ui/Lede.astro';
 import Section from '../components/ui/Section.astro';
 import DataTable from '../components/ui/DataTable.astro';
@@ -13,6 +14,7 @@ const req = d.requirements.map(r => row([cell(`<code>${esc(r.tool)}</code>`),cel
 const rel = d.releases.map(r => row([cell(a(`${GH}/releases/tag/${r.tag}`,`<code>${esc(r.tag)}</code>`),'nw'),cell(esc(r.name || '')),cell(esc(r.date || ''),'num dim')])).join('');
 ---
 <Base file="verify.html" title="Checking the Certificates">
+<SupplementLink topic="verification" />
 <Section en="Checking one certificate" ja="証明書 1 件の検算">
 <Lede en="Find each certificate’s check command, folder and asset names in Results or INDEX.json." ja="各証明書の検算コマンド・実行場所・資産名は、結果のページと INDEX.json にある。"><p class="note" set:html={bi('The check command, its folder and the asset names of each certificate are in its row on the Results page and in INDEX.json.','各証明書の検算のコマンド・実行場所・資産の名前は、結果のページの行と INDEX.json にある。')}/></Lede>
 <DataTable headers={['#',bi('Step','手順'),bi('Command','コマンド'),bi('Source','記述の元')]} rows={steps} class="wide" pop="1,2"/>

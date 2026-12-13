@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SupplementLink from '../components/lean-proofs/SupplementLink.astro';
 import Lede from '../components/ui/Lede.astro';
 import DataTable from '../components/ui/DataTable.astro';
 import T from '../components/ui/T.astro';
@@ -28,6 +29,7 @@ const options = [{key: 'cont', en: 'Container', ja: '容器', values: CONT},{key
 <button type="button" data-view="bounds" aria-pressed="false"><T en="Lower bounds for N ≤ 3600" ja="N ≤ 3600 の下界の表"/></button>
 </div>
 <div data-pane="certs">
+<SupplementLink />
 <Lede en={`${all.length} certificates and proofs; ${nbest} selected by the best recorded bound for each container and n. Click a row for details.`} ja={`証明書と証明 ${all.length} 件。容器と n ごとの記録内の最良として ${nbest} 件を選択。行を押すと詳細が出る。`}><p class="note" set:html={bi(`${all.length} certificates and proofs from INDEX.json and the problem folders of wand125/square-packing; ${nbest} are selected by the best recorded bound for each container and n (including the published n = 17 sub-patterns). Click a row for the claim, the check command and the release assets.`,`wand125/square-packing の INDEX.json と問題のフォルダから、証明書と証明 ${all.length} 件。容器と n ごとの記録内の最良の下界（公開済み n = 17 の部分型を含む）として ${nbest} 件を選択。行を押すと主張・検算のコマンド・Release の資産が出る。`)}/></Lede>
 <div class="bar" data-filterbar="res">
 {options.map(o => <label><T en={o.en} ja={o.ja}/> <select data-key={o.key} id={'f-'+o.key}><option value="" data-en="all" data-ja="すべて">all</option>{Object.entries(o.values).map(([key,[en,ja]]) => <option value={key} data-en={en} data-ja={ja}>{en}</option>)}</select></label>)}

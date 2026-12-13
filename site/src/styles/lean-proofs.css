@@ -1,0 +1,68 @@
+/* The supplement uses the existing paper palette, column width and type. */
+.lean { margin: 14px auto; max-width: 1030px; }
+.lean :is(h2, [id^="check-"], #overview) { scroll-margin-top: 66px; }
+.lean-nav { position: sticky; top: 22px; display: grid; font-size: 13px; gap: 12px; padding-top: 4px; }
+.lean-nav a { color: var(--fg2); }
+.lean-nav a:hover, .lean-nav a:focus-visible { color: var(--link); }
+.lean .pp-main { font-size: 15px; line-height: 1.78; overflow-wrap: anywhere; }
+.lean .pp-head h1 { font-size: 24px; margin: 5px 0 10px; }
+.lean .pp-main h2 { font-size: 20px; margin: 32px 0 14px; line-height: 1.45; }
+.lean .pp-main h3 { font-size: 17px; margin: 22px 0 6px; line-height: 1.5; }
+.lean .pp-main p { margin: 0 0 12px; }
+.lean .pp-main table { font-size: .93em; margin-bottom: 14px; }
+.lean .pp-main table :is(td,th) { padding: 5px 14px 5px 0; }
+.lean-results { margin: 18px 0; border-top: 1px solid var(--line); }
+.lean .pp-main .lean-results > a { display: grid; width: 100%; align-items: center; grid-template-columns: minmax(0,1fr) auto minmax(112px,auto); gap: 0 12px; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.lean-results > a:hover { background: var(--bg2); text-decoration: none; }
+.lean-results .lean-measure { color: var(--fg2); font-size: 13px; }
+.lean-results .lean-value { white-space: nowrap; color: var(--fg); font-size: 17px; text-align: right; }
+.lean .lean-review { font-size: .9em; color: var(--fg2); }
+.lean-jump, .lean-files { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-size: .9em; }
+.lean-jump { justify-content: space-between; }
+.lean-checks { margin-bottom: 12px; border-top: 1px solid var(--line); }
+.lean-checks section { display: grid; grid-template-columns: minmax(0,1fr) minmax(210px,1fr) max-content; align-items: center; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.lean-checks section:target { box-shadow: -3px 0 0 var(--acc); padding-left: 10px; }
+.lean-checks h4 { margin: 0; font-size: .95em; }
+.lean-replay { margin: 20px 0; border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; }
+.lean-replay summary { color: var(--link); cursor: pointer; font-weight: 600; }
+.lean-replay[open] summary { margin-bottom: 12px; }
+.lean-replay pre { max-width: 100%; overflow-x: auto; padding: 10px; background: var(--bg2); }
+.lean .pp-main .lean-replay pre, .lean .pp-main .lean-replay pre code { white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
+.lean .lean-replay code > span { white-space: nowrap; }
+/* MDX and short titles use two KaTeX versions with different class names. */
+.lean .katex .base { position: relative; white-space: nowrap; width: min-content; }
+.lean .katex :is(.base, .strut) { display: inline-block; }
+.lean .pp-main :is(p, td) .katex { display: inline-block; white-space: nowrap; overflow-wrap: normal; }
+.lean .katex-display { overflow-wrap: normal; }
+.lean .pp-main a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+@media (max-width: 900px) {
+  html:has(.lean) { scroll-padding-block: calc(66px + env(safe-area-inset-top, 0px)) calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .lean :is(a, input, summary) { scroll-margin-block: 72px; }
+  .lean-nav { display: none; }
+  .lean { display: block; margin: 4px auto; max-width: 800px; }
+  .lean .pp-main [data-l] p a { display: inline; }
+}
+@media (max-width: 700px) {
+  .lean .pp-main .lean-results > a { grid-template-columns: minmax(0,1fr) auto; gap: 1px 6px; padding-inline: 2px; line-height: 1.4; }
+  .lean-results .lean-measure { grid-row: 2; }
+  .lean-results .lean-value { grid-column: 2; grid-row: 1 / 3; font-size: 16px; }
+  .lean-checks section { grid-template-columns: minmax(0,1fr); }
+  .lean .pp-main .katex-display { margin-block: 10px; }
+  .lean-checks .lean-files { gap: 0 22px; }
+  .lean .pp-main h3 { margin-top: 22px; }
+}
+@media (max-width: 420px) {
+  .lean .pp-main table { font-size: 12px; }
+  .lean .pp-main table :is(th, td) { padding-right: 5px; }
+  .lean .pp-main table :is(th, td):last-child { padding-right: 0; }
+}
+@media (max-width: 375px) {
+  .topbar .row, .topbar .tools { gap: 5px; }
+  .topbar .site { font-size: 12px; }
+  .topbar #lang { white-space: nowrap; padding-inline: 6px; }
+}
+@media print {
+  .lean-nav { display: none; }
+  .lean-results, .lean-checks section { break-inside: avoid; }
+  .lean .pp-main { font-size: 10pt; line-height: 1.5; }
+}

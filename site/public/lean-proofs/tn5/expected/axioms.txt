@@ -1,0 +1,2 @@
+'Exact111.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact111.free_least' depends on axioms: [propext, Classical.choice, Quot.sound]

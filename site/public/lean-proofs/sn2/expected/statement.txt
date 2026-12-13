@@ -1,0 +1,10 @@
+Independent132.two_cubes {n : ℕ} (hn : 1 ≤ n) (hk : n ≤ 7) (e : EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n))
+  (a : ℝ) :
+  (∃ f g,
+      Isometry f ∧
+        Isometry g ∧
+          Set.range f ⊆ ⇑e '' {x | ∀ (i : Fin n), x.ofLp i ∈ Set.Icc (-(a / 2)) (a / 2)} ∧
+            Set.range g ⊆ ⇑e '' {x | ∀ (i : Fin n), x.ofLp i ∈ Set.Icc (-(a / 2)) (a / 2)} ∧
+              Disjoint (interior (Set.range f)) (interior (Set.range g))) ↔
+    2 ≤ a
+Independent132.minimum {n : ℕ} (hn : 1 ≤ n) (hk : n ≤ 7) : IsLeast (Review119.possible n) 2

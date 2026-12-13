@@ -1,0 +1,2 @@
+'Sqt5.packable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sqt5.minimum_leg' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,6 +2,7 @@
 // A paper page: header block (kicker, title, lead, links, result), contents, then the text in both languages.
 // The English and Japanese texts are separate MDX files; their headings make the contents.
 import Base from './Base.astro';
+import SupplementLink from '../components/lean-proofs/SupplementLink.astro';
 import T from '../components/ui/T.astro';
 import '../styles/paper.css';
 import { tex } from '../lib/tex';
@@ -27,6 +28,8 @@ if (versions.length) toc.push({ en: { slug: 'versions', text: 'Versions' }, ja: 
       <div class="pp-meta dim">{meta.author ?? 'wand125'}{cur && <> · <a href="#versions" data-version={cur.v}><span data-l="en">Version {cur.v} · {cur.date}</span><span data-l="ja">第 {cur.v} 版 · {cur.date}</span></a></>}</div>
       <div class="pp-links">{meta.links.map((l) => <a class="btn" href={l[2]}><T en={l[0]} ja={l[1]} /></a>)}</div>
       <div class="pp-result" set:html={meta.resultHtml} />
+      {(slug === 'triangle' || slug === 'right-isosceles' || slug === 'cubes-n-dim') &&
+        <SupplementLink topic={slug} />}
     </header>
     <div data-l="en"><En /></div>
     <div data-l="ja"><Ja /></div>

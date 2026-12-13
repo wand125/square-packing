@@ -1,0 +1,29 @@
+---
+import T from '../ui/T.astro';
+import {url} from '../../lib/sitemap';
+
+const links = {
+  overview: ['', 'Lean proofs for five squares in each of two triangles and two unit hypercubes in dimensions 1–7',
+    'Lean による証明　2 種類の三角形に正方形 5 枚、1〜7 次元の箱に単位超立方体 2 個'],
+  verification: ['#verification', 'Lean supplement · Theorem statements, axioms and checks',
+    'Lean 補足　定理の型・公理・検証方法'],
+  triangle: ['#tn5', 'Later Lean proof for five squares · minimum side 2 + 4/√3',
+    'その後の Lean 証明　5 枚の最小辺長は 2 + 4/√3'],
+  'right-isosceles': ['#sqt5', 'Later Lean proof for five squares · minimum leg 4',
+    'その後の Lean 証明　5 枚の最小脚長は 4'],
+  'cubes-n-dim': ['#sn2', 'Later Lean proof for two unit hypercubes · minimum side 2 in dimensions 1–7',
+    'その後の Lean 証明　1〜7 次元で単位超立方体 2 個を入れる最小辺長は 2']
+} as const;
+interface Props { topic?: keyof typeof links }
+const {topic = 'overview'} = Astro.props;
+const [fragment, en, ja] = links[topic];
+---
+<aside class="lean-link">
+  {topic !== 'overview' && topic !== 'verification' && <span class="dim"><T en="The paper below describes the results at the time of writing." ja="以下の論文は執筆当時の結果を記録したものです。" /></span>}
+  <a href={url('lean-proofs.html') + fragment}><T en={en} ja={ja}/></a>
+</aside>
+<style>
+  .lean-link { border-left: 2px solid var(--acc); padding-left: 10px; margin: 10px 0 14px; line-height: 1.6; }
+  .lean-link a { display: block; font-weight: 600; }
+  .lean-link .dim { font-size: .94em; }
+</style>

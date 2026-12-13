@@ -1,0 +1,2 @@
+Sqt5.packable_iff (L : ℝ) : Sqt5.Packable L ↔ 4 ≤ L
+Sqt5.minimum_leg : IsLeast {L | Sqt5.Packable L} 4

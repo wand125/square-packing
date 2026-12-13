@@ -1,0 +1,2 @@
+'Independent132.two_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent132.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
