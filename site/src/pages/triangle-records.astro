@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TenSquares from '../components/TenSquares.astro';
 import T from '../components/ui/T.astro';
 import {readRepoText} from '../lib/data';
 import {fraction} from '../lib/results';
@@ -37,7 +38,8 @@ const links = [
   ['geometry','Geometric proof','幾何証明'],
   ['records','13 records','13 件の比較'],
   ['area','Area bound','面積下界'],
-  ['verify','Checks','検算する']
+  ['verify','Checks','検算する'],
+  ['ten','Bound for ten','10 枚の下界']
 ];
 const formula = (s:string)=>tex('\\('+s+'\\)');
 ---
@@ -155,6 +157,7 @@ python3 -IB verify.py</code></pre>
       <li><a href={url('results.html')+'?cont=triangle&best=0'}><T en="All indexed triangle claims" ja="正三角形の公開台帳"/></a></li>
       <li><a href={url('paper-triangle.html')}><T en="Original paper" ja="当時の論文"/></a>　<a href={url('lean-proofs.html')+'#tn5'}><T en="Lean proofs for 5, 6 and 9" ja="5・6・9 枚の Lean 証明"/></a></li>
     </ul>
+    <TenSquares/>
   </article>
 </div>
 </Base>

@@ -1,0 +1,26 @@
+{
+ "schema": "asset/v1",
+ "id": "triangle-geometry:n5",
+ "claim": "The smallest equilateral triangle containing 5 non-overlapping unit squares has side v = 2 + 4/√3 ≈ 4.309401.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB certificates/geometry/check.py",
+ "check_cwd": "problems/triangle",
+ "check_note": "The command checks explicit packings and selected algebraic identities. Read the linked geometric proof for the lower bound at every position and angle.",
+ "documents": [
+  "problems/triangle/certificates/geometry/FIVE.md",
+  "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
+  "problems/triangle/certificates/geometry/HEX.md"
+ ],
+ "files_sha256": {
+  "problems/triangle/certificates/geometry/FIVE.md": "a57df5b157cd4b20a00d80f362a76978111b999c2addcadaff0e8953a2ab9f9f",
+  "problems/triangle/certificates/geometry/FIVE-ANGLES.md": "5e7bb5644ea6842e3969f2d3a79bf37f2d8990650354cf80992d02969a361d6f",
+  "problems/triangle/certificates/geometry/HEX.md": "50ef68cfb5ba0f173a1ac3b27e15bfab44e1bacdc6bc4e19f234078a92ec9031",
+  "problems/triangle/certificates/geometry/check.py": "e4ba3fc2a0176326b2766cdfe710d5b99386be2618785d865ebb1979001b8bb6"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/triangle/certificates/geometry/FIVE.md"
+ }
+}

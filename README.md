@@ -14,8 +14,8 @@ tools and Lean projects. For files kept in git, follow the listed documents and 
 |---|---|
 | `problems/square-lower-bounds/` | Lower bounds for s(n), n unit squares in the smallest square: point, rectangle-density and mixed certificates (n = 18 to 101) |
 | `problems/n17/` | Sub-pattern branch-and-bound certificates for n = 17 (for jlevy/squares): receipts, SHA-256, node counts and provenance; the data are available on request |
-| [`problems/triangle/`](problems/triangle/) | Unit squares in an equilateral triangle, including [the minimum for 56 and lower bounds for 67 and beyond](problems/triangle/certificates/series11-23/) |
-| `problems/right-isosceles/` | Unit squares in a right isosceles triangle: optimality for n = 2, 3, 4, 6, 10, 15 |
+| [`problems/triangle/`](problems/triangle/) | [Proofs for 5, 6, 9 and a lower bound for 10](problems/triangle/certificates/geometry/) in an equilateral triangle, plus [the minimum for 56 and lower bounds for 67 and beyond](problems/triangle/certificates/series11-23/) |
+| [`problems/right-isosceles/`](problems/right-isosceles/) | Optimal packings in a right isosceles triangle for 2, 3, 4, [5](problems/right-isosceles/certificates/geometry/FIVE.md), 6, [9](problems/right-isosceles/certificates/geometry/NINE.md), 10, 15 and 21 squares |
 | `problems/domino/` | Unit squares in a 1:2 rectangle |
 | `problems/hexagon/` | Unit squares in a regular hexagon |
 | `problems/rectangles/` | Unit squares in a rectangle: certified constructions along the edges F_k (k = 2 to 15) |

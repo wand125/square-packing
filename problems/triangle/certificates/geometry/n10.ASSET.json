@@ -1,0 +1,37 @@
+{
+ "schema": "asset/v1",
+ "id": "triangle-geometry:n10",
+ "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.74/√3 ≈ 5.313991.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB certificates/geometry/check_ten.py",
+ "check_cwd": "problems/triangle",
+ "check_note": "The command checks rational estimates in TEN.md. The argument giving the lower bound is in that note.",
+ "documents": [
+  "problems/triangle/certificates/geometry/TEN.md",
+  "problems/triangle/certificates/geometry/FIVE.md",
+  "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
+  "problems/triangle/certificates/geometry/HEX.md",
+  "problems/triangle/certificates/geometry/NINE.md",
+  "problems/triangle/certificates/geometry/ANGLES.md",
+  "problems/triangle/certificates/series11-23/lean/README.md",
+  "problems/triangle/certificates/n7/PROOF.md"
+ ],
+ "files_sha256": {
+  "problems/triangle/certificates/geometry/TEN.md": "b89227339fdef15b05a1422eac2e272fb105e75ff7ab7b44178bbdabce201717",
+  "problems/triangle/certificates/geometry/FIVE.md": "a57df5b157cd4b20a00d80f362a76978111b999c2addcadaff0e8953a2ab9f9f",
+  "problems/triangle/certificates/geometry/FIVE-ANGLES.md": "5e7bb5644ea6842e3969f2d3a79bf37f2d8990650354cf80992d02969a361d6f",
+  "problems/triangle/certificates/geometry/HEX.md": "50ef68cfb5ba0f173a1ac3b27e15bfab44e1bacdc6bc4e19f234078a92ec9031",
+  "problems/triangle/certificates/geometry/NINE.md": "a1ec4578c14329bb244e898fee2cd5de612237d1c8e2a3adab115eb15a28fa86",
+  "problems/triangle/certificates/geometry/ANGLES.md": "5ecf6ce946e335f4266d0aac5d1350226886a634ba3df6a4bf69ee829647901e",
+  "problems/triangle/certificates/geometry/check_ten.py": "2f354f2076f86892bddbd69f876dfcad2c8e664f4d5f70eb7ed72cdedaefa58d",
+  "problems/triangle/certificates/series11-23/lean/README.md": "84f869163f3afe20339c502b92dcfd2850e2cdbb5490a58f69b987faed201b46",
+  "problems/triangle/certificates/n7/PROOF.md": "d752d7d75588f66154bd27763891f183854576636bb8445b67dbc2fb1de76fc2",
+  "problems/triangle/certificates/geometry/check.py": "e4ba3fc2a0176326b2766cdfe710d5b99386be2618785d865ebb1979001b8bb6"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/triangle/certificates/geometry/TEN.md"
+ }
+}

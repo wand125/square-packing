@@ -323,8 +323,8 @@
    "sources": [
     "problems/triangle/README.md#L1-L56",
     "problems/triangle/README.md#L77-L91",
-    "problems/right-isosceles/README.md#L1-L22",
-    "problems/right-isosceles/README.md#L31-L80",
+    "problems/right-isosceles/README.md#L1-L27",
+    "problems/right-isosceles/README.md#L36-L85",
     "problems/domino/README.md#L1-L67"
    ]
   },
@@ -410,7 +410,7 @@
    ],
    "sources": [
     "problems/triangle/README.md#L73-L76",
-    "problems/right-isosceles/README.md#L56-L61",
+    "problems/right-isosceles/README.md#L61-L66",
     "problems/domino/README.md#L42-L50",
     "problems/hexagon/README.md#L38-L45",
     "problems/triangle/README.md#L58-L71"
@@ -720,6 +720,58 @@
     "lean/triangle/README.md#L1-L26",
     "lean/triangle/README.md#L28-L33",
     "problems/triangle/README.md#L23-L23"
+   ]
+  },
+  {
+   "id": "triangle-geometry",
+   "name": {
+    "en": "Geometric proofs for two triangles",
+    "ja": "2 種類の三角形の幾何証明"
+   },
+   "what": {
+    "en": "In an equilateral triangle, distances to the sides and separating projections restrict the squares at each corner. In the right triangle, seven weighted points and a separating line handle five squares. Eight points suffice for nine.",
+    "ja": "正三角形では 3 辺までの距離と分離軸に沿う射影で各隅の配置を絞る。直角二等辺三角形の 5 枚は重みを付けた 7 点と分離直線で、9 枚は 8 点で示す。"
+   },
+   "used": {
+    "en": "The minima for five and nine squares in both triangles. The five-square argument also proves the equilateral six-square result.",
+    "ja": "両方の三角形に 5・9 枚を入れる最小値。正三角形の 5 枚からは 6 枚の最小値も従う。"
+   },
+   "origin": {
+    "en": "The notes credit Friedman's arrangements and related lemmas. The seven points are from the earlier six-square certificate. The scripts check the constructions and selected identities.",
+    "ja": "配置と関連補題の出典は各稿に記載。7 点は直角二等辺三角形 6 枚の旧証明書から取った。スクリプトで配置と主な恒等式を検算できる。"
+   },
+   "tools": [
+    "problems/triangle/certificates/geometry/check.py",
+    "problems/right-isosceles/certificates/geometry/check.py"
+   ],
+   "sources": [
+    "problems/triangle/certificates/geometry/README.md",
+    "problems/right-isosceles/certificates/geometry/README.md"
+   ]
+  },
+  {
+   "id": "three-cuts",
+   "name": {
+    "en": "Chords along three directions",
+    "ja": "3 方向の弦長"
+   },
+   "what": {
+    "en": "Cut parallel to each side. A square crossed by two lines has one orientation, so the two chord lengths have a joint lower bound.",
+    "ja": "各辺に平行に切る。2 本が同じ正方形を横切るとき、共通の向きを使って 2 つの弦長の和を下から評価する。"
+   },
+   "used": {
+    "en": "A lower bound for ten squares in an equilateral triangle. The exact optimum remains open here.",
+    "ja": "正三角形に 10 枚を入れるときの下界。ここでは最適値までは定めていない。"
+   },
+   "origin": {
+    "en": "Uses the lower bounds for five and seven squares. The accompanying script checks the rational estimates.",
+    "ja": "5・7 枚の下界を用いる。付属スクリプトで有理数の評価を検算できる。"
+   },
+   "tools": [
+    "problems/triangle/certificates/geometry/check_ten.py"
+   ],
+   "sources": [
+    "problems/triangle/certificates/geometry/TEN.md"
    ]
   }
  ]

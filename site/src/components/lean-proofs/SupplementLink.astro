@@ -21,6 +21,7 @@ const [fragment, en, ja] = links[topic];
 <aside class="lean-link">
   {topic !== 'overview' && topic !== 'verification' && <span class="dim"><T en="The paper below describes the results at the time of writing." ja="以下の論文は執筆当時の結果を記録したものです。" /></span>}
   {['overview','verification','triangle'].includes(topic) && <a href={url('triangle-records.html') + (topic === 'verification' ? '#verify' : '')}><T en="Equilateral triangle · minimum side for 56 squares and lower bounds for 67 and beyond" ja="正三角形に 56 枚の最小辺長と、67 枚以降の格子・面積下界"/></a>}
+  {['overview','triangle'].includes(topic) && <a href={url('triangle-records.html')+'#ten'}><T en="Ten squares · lower bound from chords in three directions" ja="正三角形 10 枚　3 方向の弦長で得る下界"/></a>}
   {topic === 'triangle' && <a href={url('lean-proofs.html') + '#tn9'}><T en="Nine squares · windmill packing and proof of the minimum side 3 + 4/√3" ja="9 枚の風車配置と最小辺長 3 + 4/√3 の証明"/></a>}
   {topic === 'right-isosceles' && <a href={url('lean-proofs.html') + '#sqt9'}><T en="Nine squares · eight points prove the minimum leg 7/√2" ja="9 枚の最小脚長 7/√2 を 8 点で証明"/></a>}
   <a href={url('lean-proofs.html') + fragment}><T en={en} ja={ja}/></a>

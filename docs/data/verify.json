@@ -30,6 +30,24 @@
  ],
  "requirements": [
   {
+   "tool": "problems/triangle/certificates/geometry/check.py",
+   "en": "Python 3.10+ standard library. Check the packings and selected identities. The geometric proofs cover all positions and angles.",
+   "ja": "Python 3.10 以上の標準ライブラリで配置と主な恒等式を検算する。あらゆる位置と向きを扱う論証は手証明にある。",
+   "source": "problems/triangle/certificates/geometry/README.md"
+  },
+  {
+   "tool": "problems/right-isosceles/certificates/geometry/check.py",
+   "en": "Python 3.10+ standard library. Check the packings and selected identities. The geometric proofs cover all positions and angles.",
+   "ja": "Python 3.10 以上の標準ライブラリで配置と主な恒等式を検算する。あらゆる位置と向きを扱う論証は手証明にある。",
+   "source": "problems/right-isosceles/certificates/geometry/README.md"
+  },
+  {
+   "tool": "problems/triangle/certificates/geometry/check_ten.py",
+   "en": "Python 3.10+ standard library. Check the rational estimates for the three cuts.",
+   "ja": "Python 3.10 以上の標準ライブラリで 3 方向の弦長の評価に使う有理数の計算を確かめる。",
+   "source": "problems/triangle/certificates/geometry/TEN.md"
+  },
+  {
    "tool": "problems/triangle/certificates/series11-23/lean",
    "en": "Lean 4.29.0-rc8 with the pinned Mathlib version and Python 3.10+. With the dependencies built, run `python3 -IB verify.py` for the lattice bound and the 56-square minimum. Add `--lower-only` for the bound alone.",
    "ja": "Lean 4.29.0-rc8、版を固定した Mathlib と Python 3.10 以上。依存関係の構築後に `python3 -IB verify.py` で格子下界と 56 枚の最小値を検算する。下界のみの場合は `--lower-only` を付ける。",
@@ -99,13 +117,13 @@
    "tool": "problems/domino, problems/triangle, problems/right-isosceles: checker/",
    "en": "Python 3.10+, standard library (pytest for the tests).",
    "ja": "Python 3.10+、標準ライブラリ (テストは pytest)。",
-   "source": "problems/right-isosceles/README.md#L82-L99"
+   "source": "problems/right-isosceles/README.md#L87-L104"
   },
   {
    "tool": "problems/domino, problems/triangle, problems/right-isosceles: checker2/",
    "en": "Python with gmpy2 and sympy (sudo apt install python3-gmpy2 python3-sympy python3-pytest).",
    "ja": "Python と gmpy2、sympy (`sudo apt install python3-gmpy2 python3-sympy python3-pytest`)。",
-   "source": "problems/right-isosceles/README.md#L82-L106"
+   "source": "problems/right-isosceles/README.md#L87-L111"
   },
   {
    "tool": "problems/hexagon: stage1_checker, stage1_checker2, stage2_checker, stage2_checker2",

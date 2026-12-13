@@ -1,0 +1,25 @@
+{
+ "schema": "asset/v1",
+ "id": "right-isosceles-geometry:n5",
+ "claim": "The smallest right isosceles triangle containing 5 non-overlapping unit squares has leg v = 4.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB certificates/geometry/check.py",
+ "check_cwd": "problems/right-isosceles",
+ "check_note": "The command checks explicit packings and selected algebraic identities. Read the linked geometric proof for the lower bound at every position and angle.",
+ "documents": [
+  "problems/right-isosceles/certificates/geometry/FIVE.md",
+  "problems/right-isosceles/certificates/geometry/README.md"
+ ],
+ "files_sha256": {
+  "problems/right-isosceles/certificates/geometry/FIVE.md": "6723693fcc11d8774c636ad4ad476ee687c390078cb0c4ec850ecb70451becf4",
+  "problems/right-isosceles/certificates/geometry/README.md": "1afe555b8cb228af365e359b8754e884c99e1b84b0ba6a201b95bdbf29ed9988",
+  "problems/right-isosceles/certificates/geometry/check.py": "96209bf7bb4d79adc06252d69610d2cba3b4dad6221507ef8934d54e83f2b525",
+  "problems/right-isosceles/certificates/n6/n6_cert.json": "5f054136b56bf0e387e6b5d88fb2543f2d9e0bb7cf6a89877d0d068dea108d23"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/right-isosceles/certificates/geometry/FIVE.md"
+ }
+}

@@ -18,7 +18,7 @@ import CubesJa from '../content/lean-proofs/sn2/ja.mdx';
 import ChecksEn from '../content/lean-proofs/verification/en.mdx';
 import ChecksJa from '../content/lean-proofs/verification/ja.mdx';
 import {tex} from '../lib/tex';
-import {url} from '../lib/sitemap';
+import {GH,url} from '../lib/sitemap';
 import '../styles/paper.css';
 import '../styles/lean-proofs.css';
 
@@ -29,6 +29,13 @@ type Source = {
 // Populate only after all source bundles and instructions have been verified.
 const sources: Record<string, Source> = {};
 
+const geometric = (container:string) => GH+'/blob/main/problems/'+container+'/certificates/geometry/';
+const equilateral = geometric('triangle');
+const right = geometric('right-isosceles');
+const proof: Record<string,string> = {
+  tn5: equilateral+'FIVE.md', tn6: equilateral+'FIVE.md', tn9: equilateral+'NINE.md',
+  sqt5: right+'FIVE.md', sqt9: right+'NINE.md'
+};
 const cases = [
   {id:'tn9', en:'Nine squares in an equilateral triangle', ja:'正三角形に正方形 9 枚', measure:['Minimum side','最小辺長'],
     result:String.raw`\(3 + 4/\sqrt{3}\)`, En:WindmillEn, Ja:WindmillJa,
@@ -86,10 +93,17 @@ const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected
       {id === 'tn9' || id === 'sqt9' || id === 'tn6' ? <RowPacking kind={id}/> : <Packing kind={id}/>}
       <div lang="en" data-l="en"><En/></div>
       <div lang="ja" data-l="ja"><Ja/></div>
+      {proof[id] && <p class="lean-jump">
+        <a href={proof[id]}><T en="Full geometric proof" ja="幾何証明の全文（英語）"/></a>
+        <a href={(id.startsWith('sqt') ? right : equilateral)+'README.md'}><T en="Check the arithmetic" ja="配置と計算の検算方法"/></a>
+      </p>}
+      {id === 'tn9' && <p><a href={url('triangle-records.html')+'#ten'}><T en="Ten squares · a stronger lower bound using three cuts" ja="10 枚の下界を 3 方向の弦長で改善"/></a></p>}
+      {id === 'sqt9' && <p><a href={right+'RIGHT-TRIANGLE-TRANSFERS.md'}><T en="Related bounds for 7, 8, 12 and 16 from existing square and triangle results" ja="参考　正方形・三角形の既存の下界から得る 7・8・12・16 枚の下界（英語）"/></a></p>}
       <p class="lean-jump"><a href={'#check-'+id}><T en="Lean statements and axioms" ja="定理の型と公理"/></a><a href="#overview"><T en="All six minima" ja="6 件の最小値に戻る"/></a></p>
     </section>)}
     <section aria-labelledby="verification">
       <h2 id="verification"><T en={check.en} ja={check.ja}/></h2>
+      <p><T en="The linked geometric proofs are self-contained. Their short Python checks verify the arrangements and selected identities. They do not run Lean. The text files below are reference outputs for the separate Lean proofs." ja="各項からリンクした幾何証明は、文章と式で追えます。付属の Python スクリプトは配置と主な恒等式の検算用です。Lean の再生は別の工程で、以下のテキストはその出力を照合する資料です。"/></p>
       <div lang="en" data-l="en"><ChecksEn/></div>
       <div lang="ja" data-l="ja"><ChecksJa/></div>
       <h3><T en="Expected outputs for 12 current and 2 earlier theorems" ja="現行の 12 定理と旧版 2 定理の照合資料"/></h3>

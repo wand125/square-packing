@@ -176,10 +176,34 @@ The first command checks the six-point premise, the construction and the identit
 of the 13 inputs. The second checks the area comparisons. Read the accompanying
 proofs for the geometric arguments. No release download is required.
 
-Separate Lean proofs give
+The [geometric proofs](certificates/geometry/README.md) give
 [s△(5)](https://wand125.github.io/square-packing/lean-proofs.html#tn5) =
 [s△(6)](https://wand125.github.io/square-packing/lean-proofs.html#tn6) = 2 + 4/√3
 and [s△(9)](https://wand125.github.io/square-packing/lean-proofs.html#tn9) = 3 + 4/√3.
+
+[Five and six](certificates/geometry/FIVE.md) use the same lower bound.
+[Nine](certificates/geometry/NINE.md) uses the five-square theorem.
+The direct proofs cover the angle ranges by inequalities and do not use
+the earlier five-square table of 22,528 cases. The illustrated pages above
+also give the corresponding Lean theorem statements and axiom lists.
+
+For [ten squares](certificates/geometry/TEN.md) the bounds are
+
+$$
+2+5.74/\sqrt3\le s_\triangle(10)\le 2+2\sqrt3 .
+$$
+
+The lower bound uses five and seven squares. It improves the bound by
+deletion of one square by about 0.00458947. The upper bound is Friedman's
+four-plus-six construction. There is no claim of optimality at ten.
+
+From this directory, the following commands check the constructions and
+selected identities in the proofs, including the arithmetic for ten.
+
+~~~sh
+python3 -IB certificates/geometry/check.py
+python3 -IB certificates/geometry/check_ten.py
+~~~
 
 ## Licence
 

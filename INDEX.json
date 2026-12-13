@@ -6658,11 +6658,88 @@
      "problems/triangle/CORNER-AREA.md",
      "problems/triangle/tools/check_corner_area.py"
     ]
+   },
+   {
+    "id": "triangle-geometry:n5",
+    "claim": "The smallest equilateral triangle containing 5 non-overlapping unit squares has side v = 2 + 4/√3 ≈ 4.309401.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/geometry/n5.ASSET.json",
+    "check": "python3 -IB certificates/geometry/check.py",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/geometry/FIVE.md",
+     "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
+     "problems/triangle/certificates/geometry/HEX.md"
+    ]
+   },
+   {
+    "id": "triangle-geometry:n9",
+    "claim": "The smallest equilateral triangle containing 9 non-overlapping unit squares has side v = 3 + 4/√3 ≈ 5.309401.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/geometry/n9.ASSET.json",
+    "check": "python3 -IB certificates/geometry/check.py",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/geometry/NINE.md",
+     "problems/triangle/certificates/geometry/ANGLES.md",
+     "problems/triangle/certificates/geometry/FIVE.md",
+     "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
+     "problems/triangle/certificates/geometry/HEX.md"
+    ]
+   },
+   {
+    "id": "triangle-geometry:n10",
+    "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.74/√3 ≈ 5.313991.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/triangle/certificates/geometry/n10.ASSET.json",
+    "check": "python3 -IB certificates/geometry/check_ten.py",
+    "check_cwd": "problems/triangle",
+    "documents": [
+     "problems/triangle/certificates/geometry/TEN.md",
+     "problems/triangle/certificates/geometry/FIVE.md",
+     "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
+     "problems/triangle/certificates/geometry/HEX.md",
+     "problems/triangle/certificates/geometry/NINE.md",
+     "problems/triangle/certificates/geometry/ANGLES.md",
+     "problems/triangle/certificates/series11-23/lean/README.md",
+     "problems/triangle/certificates/n7/PROOF.md"
+    ]
    }
   ],
   "n17": [
    {
     "manifest": "problems/n17/manifest.json"
+   }
+  ],
+  "right-isosceles": [
+   {
+    "id": "right-isosceles-geometry:n5",
+    "claim": "The smallest right isosceles triangle containing 5 non-overlapping unit squares has leg v = 4.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/right-isosceles/certificates/geometry/n5.ASSET.json",
+    "check": "python3 -IB certificates/geometry/check.py",
+    "check_cwd": "problems/right-isosceles",
+    "documents": [
+     "problems/right-isosceles/certificates/geometry/FIVE.md",
+     "problems/right-isosceles/certificates/geometry/README.md"
+    ]
+   },
+   {
+    "id": "right-isosceles-geometry:n9",
+    "claim": "The smallest right isosceles triangle containing 9 non-overlapping unit squares has leg v = 7/√2 ≈ 4.949747.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/right-isosceles/certificates/geometry/n9.ASSET.json",
+    "check": "python3 -IB certificates/geometry/check.py",
+    "check_cwd": "problems/right-isosceles",
+    "documents": [
+     "problems/right-isosceles/certificates/geometry/NINE.md",
+     "problems/right-isosceles/certificates/geometry/README.md"
+    ]
    }
   ]
  },

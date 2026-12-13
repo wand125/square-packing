@@ -1,7 +1,12 @@
-# Unit squares in a right isosceles triangle: optimal packings for n = 2, 3, 4, 6, 10, 15, 21
+# Unit squares in a right isosceles triangle
 
 Let s(n) be the leg length of the smallest right isosceles triangle that contains n non-overlapping
 unit squares (any positions, any angles).
+
+The [later geometric proofs](#geometric-proofs-for-five-and-nine) establish
+s(5) = 4 and s(9) = 7/√2. The following table describes the earlier certificates.
+
+## Original certificate results
 
 | n | s(n) | ≈ | optimal packing (upper bound) | lower-bound certificate |
 |---|---|---|---|---|
@@ -21,7 +26,7 @@ and the packing for n = 4 was found by Erich Friedman in March 2005; we claim no
 The lower-bound certificates show that these packings are optimal. The results are computer-assisted and checked by two independent checkers.
 They have not been peer reviewed.
 
-## Novelty
+## Literature check at the time of the original certificates
 
 - Friedman's table (as of 2026-10-09) gives the packings but no proofs or lower bounds. "Trivial" there
   means that the packing is obvious, not that its optimality is proved.
@@ -128,14 +133,35 @@ integer and half-integer lines on box faces, and `--slices` turns on the end-of-
 (`lp_repair.py` adds the box rows at the degenerate poses for n = 15; `tools/n21/` has its later version and the
 screens and additive repairs used for n = 21) and the script that adds the unit-distance pairs. They are not part of the proofs.
 
-## Not done
+## Geometric proofs for five and nine
 
-- n = 5, 14, 20, … : s(5) ≤ s(6) = 4, s(14) ≤ s(15) = 6, and so on. A point certificate cannot prove these
-  (a packing of n squares then has room to move).
+The [proof for five](certificates/geometry/FIVE.md) reuses the seven points
+from six and proves the covering property directly. To exclude five
+squares in a smaller triangle, it also shows that two squares would have
+to contain the same extra point. For [nine](certificates/geometry/NINE.md),
+a different set of eight points suffices. These arguments prove the
+minimum leg lengths 4 and 7/√2, respectively. See the
+[illustrated account](https://wand125.github.io/square-packing/lean-proofs.html#sqt9)
+and [checking instructions](certificates/geometry/README.md).
+
+The following command checks the two packings and selected identities.
+The proofs themselves handle arbitrary positions and angles.
+
+~~~sh
+python3 -IB certificates/geometry/check.py
+~~~
+
+The [reference note](certificates/geometry/RIGHT-TRIANGLE-TRANSFERS.md)
+transfers existing bounds to 7, 8, 12 and 16 squares. It lists the
+assumptions and replay status separately for each input.
+
+## Cases left by the original approach
+
+- At n = 14 and 20 the constructions for 15 and 21 give upper bounds.
 - n = 7, 8, 11, 13: in the best known packings a row of tilted squares along the hypotenuse has room to
   slide, which a single point certificate cannot handle.
-- n = 28 and the larger triangular numbers (staircase with legs k + 1): work in progress.
-- n = 9, 12 (7/√2, 4√2): the packings are rigid staircases (rows 5 + 3 + 1 and 6 + 4 + 2 on the hypotenuse), but a single point certificate is not enough; work in progress.
+- The staircase construction for n = 28 and larger triangular numbers was under investigation.
+- For n = 12 the rows 6 + 4 + 2 along the hypotenuse give the upper bound 4√2.
 
 ## Licence
 
