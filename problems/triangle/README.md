@@ -187,15 +187,18 @@ The direct proofs cover the angle ranges by inequalities and do not use
 the earlier five-square table of 22,528 cases. The illustrated pages above
 also give the corresponding Lean theorem statements and axiom lists.
 
-For [ten squares](certificates/geometry/TEN.md) the bounds are
+For [ten squares](certificates/geometry/TEN-CORNERS.md) the bounds are
 
 $$
-2+5.74/\sqrt3\le s_\triangle(10)\le 2+2\sqrt3 .
+2+5.744/\sqrt3\le s_\triangle(10)\le 2+2\sqrt3 .
 $$
 
-The lower bound uses five and seven squares. It improves the bound by
-deletion of one square by about 0.00458947. The upper bound is Friedman's
-four-plus-six construction. There is no claim of optimality at ten.
+The [three-cut proof](certificates/geometry/TEN.md) uses the lower bounds
+for five and seven squares. Requiring separation from the square at each
+corner adds $.004/\sqrt3$ to the earlier bound of $2+5.74/\sqrt3$.
+The improved bound exceeds the one obtained by deleting one square
+by about 0.00689887. Friedman's four-plus-six construction gives the
+upper bound. The two bounds leave a gap of $.256/\sqrt3$.
 
 From this directory, the following commands check the constructions and
 selected identities in the proofs, including the arithmetic for ten.
@@ -203,6 +206,7 @@ selected identities in the proofs, including the arithmetic for ten.
 ~~~sh
 python3 -IB certificates/geometry/check.py
 python3 -IB certificates/geometry/check_ten.py
+python3 -IB certificates/geometry/check_corners.py
 ~~~
 
 ## Licence

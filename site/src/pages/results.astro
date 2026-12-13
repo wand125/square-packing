@@ -15,11 +15,11 @@ for (const m of readEditorial('methods.json').rows) for (const [id,note] of Obje
 const rows = all.map(r => {
  const relurl = r.rel_url || (r.rel ? `${GH}/releases/tag/${r.rel}` : '');
  const rel = relurl ? a(relurl,esc(r.rel || 'release')) : bi('in git','git 内');
- const docs = r.docs.slice(0,2).map(d => a(BLOB+d,esc(d.split('/').length < 4 ? d.split('/').at(-1) : d.split('/').slice(-2).join('/')))).join('');
+ const docs = r.docs.slice(0,r.meth === 'three-cuts' ? 3 : 2).map(d => a(BLOB+d,esc(d.split('/').length < 4 ? d.split('/').at(-1) : d.split('/').slice(-2).join('/')))).join('');
  const note = notes[r.id];
  const geometry = r.meth === 'triangle-geometry' || r.meth === 'three-cuts';
  const scope = geometry ? term(bi('Scope','検算の範囲'), r.meth === 'three-cuts'
-    ? bi('The script checks the arithmetic. The proof of the lower bound is in TEN.md.','スクリプトで有理数の計算を確かめる。下界の論証は TEN.md にある。')
+    ? bi('The scripts check the arithmetic. TEN.md proves the earlier bound. TEN-CORNERS.md strengthens it using the squares at the corners.','スクリプトで有理数の計算を確かめる。TEN.md の下界を、TEN-CORNERS.md で隅の正方形に注目して強める。')
     : bi('The script checks packings and selected identities. The linked proof covers every position and angle.','スクリプトで配置と主な恒等式を検算する。あらゆる位置と向きを扱う論証はリンク先の手証明にある。')) : '';
  const summary = `<span class="result-desktop">${bi(...CONT[r.cont])}</span><span class="result-phone"><span class="result-line"><span class="result-bound">${esc(r.short)}</span> · <span class="result-container">${bi(...CONT[r.cont])}</span> · <span class="st">${bi(...KIND[r.kind])}</span></span><span class="result-line secondary">${bi(...METH[r.meth])} · ${esc(r.rel || (r.rel_url ? 'release' : 'git'))}</span></span>`;
  const consequence = note ? term(bi('Consequence in the source','原典での帰結'),bd(note.consequence)+' '+bd(note.review_status)+' '+a(BLOB+note.source,'README · '+bi('statement and status','主張と検証状況'))) : '';

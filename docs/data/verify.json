@@ -48,6 +48,12 @@
    "source": "problems/triangle/certificates/geometry/TEN.md"
   },
   {
+   "tool": "problems/triangle/certificates/geometry/check_corners.py",
+   "en": "Python 3.10+ standard library. Check the additional inequalities for the corner argument for ten squares.",
+   "ja": "Python 3.10 以上の標準ライブラリで、10 枚の下界を隅の条件で強める際に使う不等式の定数を検算する。",
+   "source": "problems/triangle/certificates/geometry/TEN-CORNERS.md"
+  },
+  {
    "tool": "problems/triangle/certificates/series11-23/lean",
    "en": "Lean 4.29.0-rc8 with the pinned Mathlib version and Python 3.10+. With the dependencies built, run `python3 -IB verify.py` for the lattice bound and the 56-square minimum. Add `--lower-only` for the bound alone.",
    "ja": "Lean 4.29.0-rc8、版を固定した Mathlib と Python 3.10 以上。依存関係の構築後に `python3 -IB verify.py` で格子下界と 56 枚の最小値を検算する。下界のみの場合は `--lower-only` を付ける。",

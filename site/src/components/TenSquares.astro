@@ -12,8 +12,8 @@ const turns = [0, 120, 240];
 <section class="ten" aria-labelledby="ten">
   <h2 id="ten"><T en="Ten squares · a lower bound from three cuts" ja="正三角形に 10 枚　3 方向の弦長で得る下界"/></h2>
   <p><T en="The optimum for ten squares is still undetermined here. For independently rotated unit squares with disjoint interiors, the following interval bounds the minimum side." ja="10 枚の最小辺長は、ここではまだ確定していません。各単位正方形の向きは自由で、境界での接触を許し、内部どうしは交わらないとします。"/></p>
-  <div class="interval" set:html={tex('\\(2+5.74/\\sqrt3\\le s_{\\triangle}(10)\\le 2+2\\sqrt3\\)')}/>
-  <p><T en="The lower bound is about 5.313991. The upper bound is about 5.464102. Removing one square and using the nine-square minimum gives only 3 + 4/√3. The new lower bound is higher by 1.74/√3 − 1, about 0.00458947." ja="下界は約 5.313991、上界は約 5.464102 です。1 枚を除いた 9 枚の最小辺長 3 + 4/√3 から得る下界を、1.74/√3 − 1（約 0.00458947）だけ上回ります。"/></p>
+  <div class="interval" set:html={tex('\\(2+5.744/\\sqrt3\\le s_{\\triangle}(10)\\le 2+2\\sqrt3\\)')}/>
+  <p><T en="The lower bound is about 5.316300. The original three-cut argument gave 2 + 5.74/√3. Accounting for the squares at the corners raises this by 0.004/√3, about 0.00230940. The upper bound is about 5.464102." ja="下界は約 5.316300 です。3 本の切り口から得た従来の下界 2 + 5.74/√3 を、隅の正方形に注目して 0.004/√3（約 0.00230940）だけ引き上げました。上界は約 5.464102 です。"/></p>
   <figure>
     <input id="show-cuts" type="checkbox" aria-controls="three-cuts"/>
     <label for="show-cuts"><T en="Show the three cuts" ja="3 本の切り口を表示"/></label>
@@ -33,17 +33,21 @@ const turns = [0, 120, 240];
     <figcaption id="ten-caption"><a href="https://erich-friedman.github.io/packing/squintri/"><T en="Erich Friedman’s 1997 arrangement" ja="Erich Friedman の 1997 年の配置"/></a><T en=" has four squares on the base and the six-square windmill above. The optional lines illustrate the direction and spacing of the cuts on this upper-bound example." ja="。下段の 4 枚の上に 6 枚の風車を載せます。破線を重ねると、下界の証明で使う直線の向きと各辺からの距離を、この上界の例で確認できます。"/></figcaption>
   </figure>
   <p><strong><T en="Why a smaller side fails." ja="下界の理由。"/></strong>
-    <T en="Suppose the side is below the left endpoint. On each side, at least four squares come within 0.14 of the side, and at least six come within 0.87. Otherwise moving the side inward by that distance would leave seven or five squares in too small a triangle." ja="辺長が左端の値未満だと仮定します。各辺からの最短距離が 0.14 未満の正方形は 4 枚以上、0.87 未満なら 6 枚以上です。これより少ないと、その辺をそれぞれの距離だけ内側へ動かしても 7 枚または 5 枚が入り、既に示した下界に反します。"/></p>
-  <p><T en="Cut parallel to each side at distance 0.939. When two cuts cross the same square, the angle of that square constrains both lengths. Summing the resulting inequalities requires at least 12.6902 units of total length. The triangle offers less than 12.690. Each counted segment, apart from its endpoints, lies inside a square’s interior. These open segments cannot overlap on a given line, a contradiction." ja="各辺から距離 0.939 の平行線で切ります。2 本が同じ正方形を横切る場合、その向きで両方の弦長が制約されます。この不等式を足すと必要な長さは合計 12.6902 以上です。一方、三角形を切った長さの合計は 12.690 未満です。数えた線分の両端を除くと、どの点も正方形の内点です。同じ直線上でこれらを重ねることはできず、矛盾します。"/></p>
-  <p><T en="Only the lower bounds for five and seven squares are used. Nine is a comparison. All finite decimals in the proof are rational numbers. We make no priority claim." ja="証明に使うのは 5 枚と 7 枚の下界です。9 枚の値は比較のために示しました。証明中の有限小数はすべて有理数として扱います。先取性は主張しません。"/></p>
+    <T en="Suppose the side is below the lower bound. At each side, at least four squares have clearance less than 0.14, and at least six have clearance less than 0.872. Otherwise moving the side inward by the corresponding distance would leave seven or five squares in too small a triangle." ja="辺長が下界より短いと仮定します。各辺からの最短距離が 0.14 未満の正方形は 4 枚以上、0.872 未満なら 6 枚以上です。これより少ないと、その辺をそれぞれの距離だけ内側へ動かしても 7 枚または 5 枚が入り、既に示した下界に反します。"/></p>
+  <p><T en="In that hypothetical triangle, the first group has exactly four squares per side. For each pair of sides one square belongs to both groups. That is the corner square. This counting argument applies under the assumption of a shorter side. The figure shows the upper-bound construction." ja="この仮定の下で、距離 0.14 未満の正方形を数えると各辺にちょうど 4 枚です。どの 2 辺を選んでも、両辺で数えられる正方形が 1 枚だけあります。これが隅の正方形です。図に示した上界の配置とは、仮定している三角形の大きさが異なります。"/></p>
+  <p><T en="Cut parallel to each side at distance 0.939. Consider a square less than 0.14 from one side and at least 0.14 but less than 0.872 from a second side. Making those two sections too short would force it to overlap the square at the adjacent corner. This raises the required total length to at least 12.69632. The triangle offers less than 12.696112." ja="各辺から距離 0.939 の平行線で切ります。ある辺からの距離が 0.14 未満、別の辺からの距離が 0.14 以上 0.872 未満の正方形に注目します。2 本の弦長の和を短くしすぎると、隅の正方形との重なりが避けられません。この制約を加えると必要な長さの合計は 12.69632 以上ですが、三角形を切った長さの合計は 12.696112 未満です。"/></p>
+  <p><T en="The interior of each counted segment lies in the interior of its square. On a given line these open segments must be disjoint, giving a contradiction." ja="数えた線分の両端を除くと、どの点も正方形の内点です。同じ直線上でこれらを重ねることはできず、矛盾します。"/></p>
+  <p><T en="The proof uses the lower bounds for five and seven squares. For comparison, the minimum for nine squares gives a lower bound of 3 + 4/√3 by deleting one square. The improvement over that bound is about 0.00689887. All finite decimals in the proof are rational numbers. We make no priority claim." ja="証明には 5 枚と 7 枚の下界を使います。今回の下界は、1 枚を除いた 9 枚の最小辺長 3 + 4/√3 から得る下界を約 0.00689887 上回ります。証明中の有限小数はすべて有理数として扱います。先取性は主張しません。"/></p>
   <ul>
-    <li><a href={root+'TEN.md'}><T en="Proof for ten" ja="10 枚の下界の証明（英語）"/></a> · <a href={root+'check_ten.py'}><T en="Rational checks" ja="有理数の検算"/></a></li>
+    <li><a href={root+'TEN.md'}><T en="The original three cuts" ja="3 本の切り口を使う従来の証明（英語）"/></a> · <a href={root+'check_ten.py'}><T en="Rational checks" ja="有理数の検算"/></a></li>
+    <li><a href={root+'TEN-CORNERS.md'}><T en="The stronger bound using corners" ja="隅の条件による下界の改善（英語）"/></a> · <a href={root+'check_corners.py'}><T en="Additional checks" ja="追加分の検算"/></a></li>
     <li><a href={url('lean-proofs.html')+'#tn5'}><T en="Five squares" ja="5 枚の下界"/></a> · <a href="#geometry"><T en="Seven squares at m = 4" ja="7 枚の下界（m = 4）"/></a> · <a href={url('lean-proofs.html')+'#tn9'}><T en="Nine squares" ja="9 枚の最小値"/></a></li>
   </ul>
   <p><T en="From problems/triangle with Python 3.10 or later, check the constructions and the arithmetic." ja="problems/triangle で Python 3.10 以上を使い、配置と有理数の計算を検算できます。"/></p>
   <pre><code>cd certificates/geometry
 python3 -IB check.py
-python3 -IB check_ten.py</code></pre>
+python3 -IB check_ten.py
+python3 -IB check_corners.py</code></pre>
 </section>
 <style>
   .ten { margin-top: 30px; padding-top: 4px; border-top: 1px solid var(--line); }

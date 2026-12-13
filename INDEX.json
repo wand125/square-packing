@@ -6691,13 +6691,14 @@
    },
    {
     "id": "triangle-geometry:n10",
-    "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.74/√3 ≈ 5.313991.",
+    "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.744/√3 ≈ 5.316300.",
     "release_tag": null,
     "assets": [],
     "path": "problems/triangle/certificates/geometry/n10.ASSET.json",
-    "check": "python3 -IB certificates/geometry/check_ten.py",
+    "check": "python3 -IB certificates/geometry/check_ten.py\npython3 -IB certificates/geometry/check_corners.py",
     "check_cwd": "problems/triangle",
     "documents": [
+     "problems/triangle/certificates/geometry/TEN-CORNERS.md",
      "problems/triangle/certificates/geometry/TEN.md",
      "problems/triangle/certificates/geometry/FIVE.md",
      "problems/triangle/certificates/geometry/FIVE-ANGLES.md",

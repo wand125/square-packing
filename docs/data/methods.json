@@ -756,22 +756,24 @@
     "ja": "3 方向の弦長"
    },
    "what": {
-    "en": "Cut parallel to each side. A square crossed by two lines has one orientation, so the two chord lengths have a joint lower bound.",
-    "ja": "各辺に平行に切る。2 本が同じ正方形を横切るとき、共通の向きを使って 2 つの弦長の和を下から評価する。"
+    "en": "Cut parallel to each side. The orientation of a square constrains both of its chord lengths. Its separation from a corner square imposes a further restriction.",
+    "ja": "各辺に平行に切る。2 本が同じ正方形を横切るとき、その向きで 2 つの弦長の和に制約がつく。さらに隅の正方形との重なりを避ける条件を使う。"
    },
    "used": {
     "en": "A lower bound for ten squares in an equilateral triangle. The exact optimum remains open here.",
     "ja": "正三角形に 10 枚を入れるときの下界。ここでは最適値までは定めていない。"
    },
    "origin": {
-    "en": "Uses the lower bounds for five and seven squares. The accompanying script checks the rational estimates.",
-    "ja": "5・7 枚の下界を用いる。付属スクリプトで有理数の評価を検算できる。"
+    "en": "Uses the lower bounds for five and seven squares. The two scripts check rational estimates for the cuts and the corners.",
+    "ja": "5・7 枚の下界を用いる。弦長と隅の条件に使う有理数の評価は 2 本のスクリプトで検算できる。"
    },
    "tools": [
-    "problems/triangle/certificates/geometry/check_ten.py"
+    "problems/triangle/certificates/geometry/check_ten.py",
+    "problems/triangle/certificates/geometry/check_corners.py"
    ],
    "sources": [
-    "problems/triangle/certificates/geometry/TEN.md"
+    "problems/triangle/certificates/geometry/TEN.md",
+    "problems/triangle/certificates/geometry/TEN-CORNERS.md"
    ]
   }
  ]

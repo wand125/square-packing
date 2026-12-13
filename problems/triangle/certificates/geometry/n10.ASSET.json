@@ -1,13 +1,14 @@
 {
  "schema": "asset/v1",
  "id": "triangle-geometry:n10",
- "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.74/√3 ≈ 5.313991.",
+ "claim": "No 10 non-overlapping unit squares fit in an equilateral triangle of side less than v = 2 + 5.744/√3 ≈ 5.316300.",
  "release_tag": null,
  "assets": [],
- "check": "python3 -IB certificates/geometry/check_ten.py",
+ "check": "python3 -IB certificates/geometry/check_ten.py\npython3 -IB certificates/geometry/check_corners.py",
  "check_cwd": "problems/triangle",
- "check_note": "The command checks rational estimates in TEN.md. The argument giving the lower bound is in that note.",
+ "check_note": "The two commands check the rational estimates in TEN.md and TEN-CORNERS.md. Read both proofs for the lower bound over all positions and angles.",
  "documents": [
+  "problems/triangle/certificates/geometry/TEN-CORNERS.md",
   "problems/triangle/certificates/geometry/TEN.md",
   "problems/triangle/certificates/geometry/FIVE.md",
   "problems/triangle/certificates/geometry/FIVE-ANGLES.md",
@@ -18,6 +19,8 @@
   "problems/triangle/certificates/n7/PROOF.md"
  ],
  "files_sha256": {
+  "problems/triangle/certificates/geometry/TEN-CORNERS.md": "ef6caca992daf162961eb6ee0a3d118e09811b404482d0ef17351427c6639a7f",
+  "problems/triangle/certificates/geometry/check_corners.py": "ecafee406fb834870f24ac2a8c07f5e64429605f145f201925905714509e78b0",
   "problems/triangle/certificates/geometry/TEN.md": "b89227339fdef15b05a1422eac2e272fb105e75ff7ab7b44178bbdabce201717",
   "problems/triangle/certificates/geometry/FIVE.md": "a57df5b157cd4b20a00d80f362a76978111b999c2addcadaff0e8953a2ab9f9f",
   "problems/triangle/certificates/geometry/FIVE-ANGLES.md": "5e7bb5644ea6842e3969f2d3a79bf37f2d8990650354cf80992d02969a361d6f",
@@ -32,6 +35,6 @@
  "source": {
   "repository": "wand125/square-packing",
   "commit": null,
-  "path": "problems/triangle/certificates/geometry/TEN.md"
+  "path": "problems/triangle/certificates/geometry/TEN-CORNERS.md"
  }
 }
