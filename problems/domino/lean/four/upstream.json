@@ -1,0 +1,28 @@
+{
+  "repo": "evand/square-packing",
+  "ref": "d9f827b14804c6d5a673d00d898c116389ceb789",
+  "license": "MIT",
+  "files": {
+    "lean/Sqpack/Basic.lean": {
+      "blob": "cbfe567fe20c6b81899bd1ed6eb8cbd8611c090b"
+    },
+    "lean/Sqpack/Rect.lean": {
+      "blob": "a2863115c23beed177fd825bf09cf50bcc429a00"
+    },
+    "lean/Sqpack/RectChain.lean": {
+      "blob": "77c8109d565b62e6ec718760b701fec99affde29"
+    },
+    "lean/Sqpack/Rect3.lean": {
+      "blob": "c0374249dfb6b8e43d3f8b52976c03a061733468"
+    },
+    "lean/Sqpack/Rect4Core.lean": {
+      "blob": "db1de9f15c9b7bc7df2e384993af2181e0947af9"
+    },
+    "lean/Sqpack/Rect4.lean": {
+      "blob": "3bfbdd0ea6c047191ab9b80aa02a900b90ccff5f"
+    },
+    "LICENSE": {
+      "blob": "52cf89d2125f517a425c9a57c998dd85d83d7741"
+    }
+  }
+}

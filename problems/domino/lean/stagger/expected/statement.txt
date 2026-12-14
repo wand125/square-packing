@@ -1,0 +1,11 @@
+Stagger.grid_bound {m k : ℕ} {a W H : ℝ} {ι : Type} [Fintype ι] (m2 : 2 ≤ m) (ha : 0 < a) (small : W < a * ↑m)
+  (z : H ≤ a * (2 * Stagger.d + ↑k * Stagger.q)) (S : ι → Stagger.Square) (pack : Stagger.Packing a W H S) :
+  Fintype.card ι ≤ Stagger.capacity m k
+Stagger.width_least {m k n : ℕ} {a H : ℝ} (m2 : 2 ≤ m) (ha : 0 < a) (z0 : a * (↑k + 1) ≤ H)
+  (z1 : H ≤ a * (2 * Stagger.d + ↑k * Stagger.q)) (many : Stagger.capacity m k < n) (few : n ≤ m * (k + 1)) :
+  IsLeast {W | ∃ S, Stagger.Packing a W H S} (a * ↑m)
+Stagger.domino_least {m k n : ℕ} {a : ℝ} (m2 : 2 ≤ m) (ha : 0 < a) (z0 : ↑k + 1 ≤ ↑m / 2)
+  (z1 : ↑m / 2 ≤ 2 * Stagger.d + ↑k * Stagger.q) (many : Stagger.capacity m k < n) (few : n ≤ m * (k + 1)) :
+  IsLeast (Stagger.DominoSides a n) (a * ↑m / 2)
+Stagger.all_cases {a : ℝ} {n m : ℕ} (ha : 0 < a) (t : Stagger.Cases n m) :
+  IsLeast {L | ∃ S, Stagger.Packing a (2 * L) L S} (a * ↑m / 2)

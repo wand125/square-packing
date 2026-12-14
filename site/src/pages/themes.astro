@@ -33,7 +33,7 @@ const rows = (state: string, later = false) => themes.filter(t =>
 {papers.length > 0 && <Section en="Papers" ja="論文"><div class="ref-items">{papers.map(p => <a class="ref-item" href={url(p.file)}><span class="ref-ico" set:html={paperIcon(p.file)}/><span>{paperTitle(p.file) ? <b><span data-l="en" set:html={paperTitle(p.file)![0]}/><span data-l="ja" set:html={paperTitle(p.file)![1]}/></b> : <b><T en={p.en} ja={p.ja}/></b>}</span></a>)}</div></Section>}
 <Section en="Completed" ja="完了"><DataTable headers={headers} rows={rows('closed')} class="wide themes-table"/></Section>
 <Section en="Nine squares · later proofs" ja="9 枚の問題とその後の証明">
-  <p class="note"><T en="The two nine-square results below now have Lean proofs. The issue state, dates and plans describe the earlier certificate work. The searches for those certificates are on hold." ja="次の 2 件は、別の方法で 9 枚の最適性を Lean で証明した。Issue の状態、日付、計画は当時の証明書作成の記録である。その探索は保留中。"/></p>
+  <p class="note"><T en="The three nine-square results below now have Lean proofs. The issue state, dates and plans describe the earlier certificate work. The searches for those certificates are on hold." ja="次の 3 件は、別の方法で 9 枚の最適性を Lean で証明した。Issue の状態、日付、計画は当時の証明書作成の記録である。その探索は保留中。"/></p>
   <DataTable headers={headers} rows={rows('open', true)} class="wide themes-table"/>
 </Section>
 <Section en="Working on" ja="取り組み中"><DataTable headers={headers} rows={rows('open')} class="wide themes-table"/></Section>

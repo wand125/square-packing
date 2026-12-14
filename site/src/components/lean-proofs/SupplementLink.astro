@@ -19,6 +19,8 @@ const {topic = 'overview'} = Astro.props;
 const [fragment, en, ja] = links[topic];
 ---
 <aside class="lean-link">
+  {topic === 'overview' && <a href={url('domino.html')+'#dn9'}><T en="Nine squares in a 2:1 rectangle · optimal packing and proof of the short side 2 + √2/3" ja="2 対 1 の長方形に 9 枚　最小短辺 2 + √2/3 の証明と動かせる図"/></a>}
+  {topic === 'verification' && <a href={url('domino.html')+'#verify'}><T en="Rectangles · four Lean proofs for minimum widths, optimal layouts and 27 short sides" ja="長方形　最小幅・等号分類・短辺 27 件の Lean 検証"/></a>}
   {topic !== 'overview' && topic !== 'verification' && <span class="dim"><T en="The paper below describes the results at the time of writing." ja="以下の論文は執筆当時の結果を記録したものです。" /></span>}
   {['overview','verification','triangle'].includes(topic) && <a href={url('triangle-records.html') + (topic === 'verification' ? '#verify' : '')}><T en="Equilateral triangle · minimum side for 56 squares and lower bounds for 67 and beyond" ja="正三角形に 56 枚の最小辺長と、67 枚以降の格子・面積下界"/></a>}
   {['overview','triangle'].includes(topic) && <a href={url('triangle-records.html')+'#ten'}><T en="Ten squares · lower bound from chords in three directions" ja="正三角形 10 枚　3 方向の弦長で得る下界"/></a>}

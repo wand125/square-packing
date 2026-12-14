@@ -1,7 +1,7 @@
-# Unit squares in a 1:2 rectangle (domino): the optimal packing of 4 squares
+# Unit squares in a domino
 
 Let s(n) be the smallest v such that n non-overlapping unit squares (any positions, any angles)
-fit in a v × 2v rectangle.
+fit in a v × 2v rectangle. See [27 short sides and the width theorem](certificates/geometry/) and the [interactive proof for nine](https://wand125.github.io/square-packing/domino.html#dn9). The original certificate for four follows.
 
 | n | s(n) | ≈ | optimal packing (upper bound) | lower-bound certificate |
 |---|---|---|---|---|
@@ -105,10 +105,26 @@ the certificate's sha256, the exact total weight and whether it is < n. The reco
 All three fail as expected. Checker 2 rejects the L = v4 + 10⁻⁶ control with an explicit pose of
 captured weight 1/2.
 
-## Not done yet
+## Later geometric proofs
 
-- Lean formalisation.
-- Other n. The next non-trivial entry is n = 9, s(9) = 2 + √2/3 (Stenlund 2010).
+The [proof guide](certificates/geometry/) uses $D(n)$ for the same short side
+as $s(n)$ above. It covers 27 counts including every $n$ from 1 to 10.
+
+- [Nine squares](certificates/geometry/PROOF.md) require $D(9)=2+\sqrt2/3$,
+  matching Evert Stenlund's 2010 construction. Section 5 classifies all
+  minimisers. The same argument gives the minimum width at every height
+  from $2$ to $4-\sqrt2$ for every positive count.
+- [Staggered rows](certificates/geometry/STAGGER.md) give a rectangle bound
+  and, together with the elementary cases, 25 short sides.
+- The [second proof for four](certificates/geometry/FOUR.md) uses Evan
+  Daniel's rectangle theorem. The seven-point certificate above remains
+  independently reproducible.
+
+The [Lean project](lean/) checks the full width range. Its classification
+of optimal packings for odd counts of at least five covers
+$1+\sqrt2<H\le5\sqrt2/2-1$, including the optimal domino for nine.
+The written classification extends to $4-\sqrt2$.
+See [sources and prior results](certificates/geometry/REFERENCES.md).
 
 ## Licence
 

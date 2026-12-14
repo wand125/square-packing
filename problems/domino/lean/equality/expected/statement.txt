@@ -1,0 +1,30 @@
+Domino.Equal.classification_iff {ι : Type} [Fintype ι] {m : ℕ} {Z s : ℝ} (n : Fintype.card ι = 2 * m + 1) (hs : 0 < s)
+  (hz : 1 + √2 < Z) (zH : Z ≤ 5 * √2 / 2 - 1) (f : ι → Independent101.Tile) :
+  Domino.Placed s (s * (↑m + Domino.Equal.gap Z)) (s * Z) f ↔
+    ∃ k a b e,
+      Domino.Free.Allowed Z k a b ∧
+        ∀ (i : Domino.Build.Wall m ⊕ Unit),
+          Wheel.square s (f (e i)) = Wheel.square s (Wheel.dilate s (Domino.Free.tiles Z k a b i))
+Domino.Equal.nine_iff {s : ℝ} (hs : 0 < s) (f : Fin 9 → Independent101.Tile) :
+  Domino.Placed s (2 * (s * Domino.H)) (s * Domino.H) f ↔
+    ∃ k a b e,
+      (k = 1 ∨ k = 2 ∨ k = 3) ∧
+        (∀ (r : Fin 4), 0 ≤ a r ∧ 0 ≤ b r ∧ a r + b r ≤ √2 / 3) ∧
+          (∀ (r : Fin 4), ↑r + 1 = k ∨ ↑r = k → a r = 0 ∧ b r = 0) ∧
+            ∀ (i : Domino.Build.Wall 4 ⊕ Unit),
+              Wheel.square s (f (e i)) = Wheel.square s (Wheel.dilate s (Domino.Free.tiles Domino.H k a b i))
+Domino.Equal.nine_coordinates {a : ℝ} (ha : 0 < a) (X Y θ : Fin 9 → ℝ)
+  (pack :
+    have S := fun i =>
+      {p |
+        ∃ u v,
+          u ∈ Set.Icc 0 a ∧
+            v ∈ Set.Icc 0 a ∧
+              p = (X i + u * Real.cos (θ i) - v * Real.sin (θ i), Y i + u * Real.sin (θ i) + v * Real.cos (θ i))};
+    (∀ (i : Fin 9), S i ⊆ {p | 0 ≤ p.1 ∧ p.1 ≤ 2 * (a * (2 + √2 / 3)) ∧ 0 ≤ p.2 ∧ p.2 ≤ a * (2 + √2 / 3)}) ∧
+      ∀ (i j : Fin 9), i ≠ j → Disjoint (interior (S i)) (interior (S j))) :
+  have cx := fun i => X i + a * (Real.cos (θ i) - Real.sin (θ i)) / 2;
+  have cy := fun i => Y i + a * (Real.sin (θ i) + Real.cos (θ i)) / 2;
+  ∃ j,
+    (∀ (i : Fin 9), cy i = a * (2 + √2 / 3) / 2 → i = j) ∧
+      cy j = a * (2 + √2 / 3) / 2 ∧ |Real.cos (θ j)| = |Real.sin (θ j)| ∧ ∃ k, 1 ≤ k ∧ k < 4 ∧ cx j = a * (↑k + √2 / 3)

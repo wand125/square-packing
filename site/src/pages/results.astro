@@ -7,7 +7,7 @@ import T from '../components/ui/T.astro';
 import {results, resultOrder, CONT, METH, KIND} from '../lib/results';
 import {readEditorial, type ResultNote} from '../lib/data';
 import {bi, bd, esc, a, BLOB, cell, term} from '../lib/reading';
-import {GH} from '../lib/sitemap';
+import {GH,url} from '../lib/sitemap';
 import ClosedFormTable from '../components/ClosedFormTable.astro';
 const all = results().sort(resultOrder), nbest = all.filter(r => r.best).length;
 const notes: Record<string, ResultNote> = {};
@@ -34,6 +34,7 @@ const options = [{key: 'cont', en: 'Container', ja: '容器', values: CONT},{key
 </div>
 <div data-pane="certs">
 <SupplementLink />
+<p class="note"><T en="For general rectangles see" ja="一般の長方形については"/> <a href={url('domino.html')+'#width'}><T en="the minimum width for all counts" ja="全枚数の最小幅"/></a> · <a href={url('domino.html')+'#equality'}><T en="all optimal layouts in the tilted range" ja="斜めの駒が必要な範囲の等号分類"/></a> · <a href={url('domino.html')+'#related'}><T en="staggered rows and the 27 values for 2:1" ja="千鳥格子と 2 対 1 の 27 件"/></a></p>
 <Lede en={`${all.length} certificates and proofs; ${nbest} selected by the best recorded bound for each container and n. Click a row for details.`} ja={`証明書と証明 ${all.length} 件。容器と n ごとの記録内の最良として ${nbest} 件を選択。行を押すと詳細が出る。`}><p class="note" set:html={bi(`${all.length} certificates and proofs from INDEX.json and the problem folders of wand125/square-packing; ${nbest} are selected by the best recorded bound for each container and n (including the published n = 17 sub-patterns). Click a row for the claim, the check command and the release assets.`,`wand125/square-packing の INDEX.json と問題のフォルダから、証明書と証明 ${all.length} 件。容器と n ごとの記録内の最良の下界（公開済み n = 17 の部分型を含む）として ${nbest} 件を選択。行を押すと主張・検算のコマンド・Release の資産が出る。`)}/></Lede>
 <div class="bar" data-filterbar="res">
 {options.map(o => <label><T en={o.en} ja={o.ja}/> <select data-key={o.key} id={'f-'+o.key}><option value="" data-en="all" data-ja="すべて">all</option>{Object.entries(o.values).map(([key,[en,ja]]) => <option value={key} data-en={en} data-ja={ja}>{en}</option>)}</select></label>)}

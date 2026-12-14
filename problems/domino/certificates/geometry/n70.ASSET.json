@@ -1,0 +1,31 @@
+{
+ "schema": "asset/v1",
+ "id": "domino-geometry:n70",
+ "claim": "The smallest 2:1 rectangle containing 70 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(70) = 6.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB verify.py stagger",
+ "check_cwd": "problems/domino/lean",
+ "check_note": "Use the pinned toolchain and prepare the dependencies as described in problems/domino/lean/README.md. The minimum follows from Stagger.all_cases with the listed instance of Stagger.Cases.",
+ "documents": [
+  "problems/domino/certificates/geometry/STAGGER.md",
+  "problems/domino/lean/README.md",
+  "problems/domino/certificates/geometry/README.md",
+  "problems/domino/certificates/geometry/REFERENCES.md"
+ ],
+ "files_sha256": {
+  "problems/domino/certificates/geometry/STAGGER.md": "15b384ad56f2921c3f1ce937b2637228ee6ea2e52ba87696a9b2b25b5ce4102d",
+  "problems/domino/lean/README.md": "d0678c44a8054a06c906eecb83e9627dd88611c33f726cdca9355e50c06d4dbe",
+  "problems/domino/certificates/geometry/README.md": "784d94cc12e8863e9d725d75ce784ce7c0210e5e576233d42ce02c44d828853b",
+  "problems/domino/certificates/geometry/REFERENCES.md": "157ed27d1577e9db5d4c563e73f7e2c2bad971bd683eabc1b86257d0c1874fd9",
+  "problems/domino/lean/verify.py": "7fb5da2fa69790f8d2951a85f72cd992de5dbe8c1d8e8a10db07df3d15072be3",
+  "problems/domino/lean/SHA256SUMS": "2b66942e5c7e0eabba8fd67840426a6c42a02ff3b3c3e39928c8d3190ef6c085",
+  "problems/domino/lean/stagger/expected/statement.txt": "5a821d4e051db4c97ec87758bce1d740c0713325d8f1e34a9fc23b2afabbfb65",
+  "problems/domino/lean/stagger/expected/axioms.txt": "858bbc0da3f802e0f21edbb168d9fa49523ce977f03e190e41602528f697eb30"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/domino/certificates/geometry/STAGGER.md"
+ }
+}

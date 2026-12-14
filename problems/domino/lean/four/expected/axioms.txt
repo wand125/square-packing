@@ -1,0 +1,4 @@
+'SquarePacking.rect4_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.rect4_friedman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoFour.Root.minimum_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominoFour.dn4' depends on axioms: [propext, Classical.choice, Quot.sound]

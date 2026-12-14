@@ -1,0 +1,4 @@
+'Stagger.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stagger.width_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stagger.domino_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stagger.all_cases' depends on axioms: [propext, Classical.choice, Quot.sound]

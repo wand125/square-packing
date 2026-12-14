@@ -16,6 +16,25 @@ more certified packings near it.
 This is version 2 (release `rectangles-v2`). Version 1 (release `rectangles-v1`) stays available
 unchanged.
 
+## Minimum widths at fixed heights
+
+The certificates in the original release establish constructions.
+A [separate proof](../domino/certificates/geometry/PROOF.md) gives the
+least width for **every** positive count at $2\le H\le4-\sqrt2$.
+Here $H$ is a designated height and may exceed the width.
+
+- [Width record](width.ASSET.json) and [Lean proof](../domino/lean/width/DomAll.lean).
+- [Equality record](equality.ASSET.json) for odd counts of at least five
+  at $1+\sqrt2<H\le4-\sqrt2$. Section 5 of the written proof covers this
+  whole interval. [Lean](../domino/lean/equality/EqClass.lean) covers
+  $1+\sqrt2<H\le5\sqrt2/2-1$.
+- [Staggered-grid record](stagger.ASSET.json) and [proof](../domino/certificates/geometry/STAGGER.md)
+  with an extended even-count range.
+
+[Move the squares](https://wand125.github.io/square-packing/domino.html#dn9) ·
+[Compare the edge data](../domino/certificates/geometry/REFERENCES.md) ·
+[Reproduce the formal checks](../domino/lean/README.md)
+
 ## What changed in version 2
 
 The edge for k = 7 is lower on part of its range. Every other k is as in version 1.
@@ -45,11 +64,12 @@ tables we know of; we do not claim that it is new.
 
 ## What is claimed
 
-Constructions only. For every listed certificate, the k unit squares in it fit in the stated
+The rectangles-v2 certificates establish constructions. For every listed certificate the k unit squares fit in the stated
 a × b box; this is checked exactly by two checkers. Each box listed in `data/edges` lies within 10⁻⁶
 of the edge (for steps, within 10⁻⁶ of the step's a); the boxes in `data/sweeps` are sample points
-below piece 6.5, not points of the formula. Nothing is claimed about optimality: we do not show that fewer than k squares fit
-below the edge, and better packings may exist.
+below piece 6.5, not points of the formula. These certificates alone do not prove optimality.
+The [separate width theorem](../domino/certificates/geometry/PROOF.md) supplies the matching
+lower bound in its stated height range.
 
 - k ≤ 10: the pieces are the boundary pieces of S_1, …, S_9 in Friedman's table, with the
   attributions given there, except piece 7.N1 (ours, see above). We add certified packings for them;
@@ -100,9 +120,9 @@ From the repository root:
 `check_all.py` runs both checkers on every certificate listed in `data/edges` and `data/sweeps`
 (a few seconds) and checks that each certificate's box and number of squares match its listing. Python 3, standard library only.
 
-## Not done yet
+## Beyond the original construction archive
 
-- Lower bounds (that k squares do not fit below the edge).
+- For lower bounds see [minimum widths](../domino/certificates/geometry/PROOF.md). The proof covers heights from 2 to 4 − √2.
   Upper bounds for rectangles just below integer size: see [../rectangle-upper-bounds/](../rectangle-upper-bounds/).
 - k ≥ 16.
 - Further pieces for k = 11 to 15 found by the same search (a later version).

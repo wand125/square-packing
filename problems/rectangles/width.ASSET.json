@@ -1,0 +1,31 @@
+{
+ "schema": "asset/v1",
+ "id": "rectangles-geometry:width",
+ "claim": "At every height 2 ≤ H ≤ 4 − √2, the least width for n freely rotated unit squares with pairwise disjoint interiors is 1 for n = 1, 2 for n = 3, m for n = 2m with m ≥ 1, and min(m + 1, m + 2 + √2 − H) for n = 2m + 1 with m ≥ 2.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB verify.py width",
+ "check_cwd": "problems/domino/lean",
+ "check_note": "Use the pinned toolchain and prepare the dependencies as described in problems/domino/lean/README.md. Domino.all_iff and Domino.all_minimum cover the full stated interval.",
+ "documents": [
+  "problems/domino/certificates/geometry/PROOF.md",
+  "problems/domino/lean/README.md",
+  "problems/domino/certificates/geometry/README.md",
+  "problems/domino/certificates/geometry/REFERENCES.md"
+ ],
+ "files_sha256": {
+  "problems/domino/certificates/geometry/PROOF.md": "0ac802e360c11b1ee94ef802c67f1611c9f62aca50202db972db4501b60bcdb0",
+  "problems/domino/lean/README.md": "d0678c44a8054a06c906eecb83e9627dd88611c33f726cdca9355e50c06d4dbe",
+  "problems/domino/certificates/geometry/README.md": "784d94cc12e8863e9d725d75ce784ce7c0210e5e576233d42ce02c44d828853b",
+  "problems/domino/certificates/geometry/REFERENCES.md": "157ed27d1577e9db5d4c563e73f7e2c2bad971bd683eabc1b86257d0c1874fd9",
+  "problems/domino/lean/verify.py": "7fb5da2fa69790f8d2951a85f72cd992de5dbe8c1d8e8a10db07df3d15072be3",
+  "problems/domino/lean/SHA256SUMS": "2b66942e5c7e0eabba8fd67840426a6c42a02ff3b3c3e39928c8d3190ef6c085",
+  "problems/domino/lean/width/expected/statement.txt": "ae2af33a8bed6c55ea0771e03e97c114ac8267b3461b421d927e0311aebda389",
+  "problems/domino/lean/width/expected/axioms.txt": "a290e4a83ccd09ec6294bbb45796fcaaf0b37eb9173b1e82259318ddc71baea2"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/domino/certificates/geometry/PROOF.md"
+ }
+}

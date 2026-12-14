@@ -84,6 +84,7 @@ const files = (id: string, name: string) => url('lean-proofs/' + id + '/expected
           <span class="lean-value" set:html={tex(c.result)}/>
         </a>)}
       </div>
+      <p><a href={url('domino.html')+'#verify'}><T en="More Lean proofs · nine in a 2:1 rectangle, minimum widths and equality cases" ja="長方形の Lean 証明　2 対 1 に 9 枚、全枚数の最小幅と等号分類"/></a></p>
       <p><a href="#tn5"><T en="The geometric proof for five squares" ja="正三角形 5 枚の幾何証明"/></a><T en=" also gives the six-square lower bound and supplies the five-square step in the nine-square proof. None of these arguments needs the earlier table of 22,528 cases." ja="は 6 枚の下界を与え、9 枚の証明で使う 5 枚の定理も導く。今回の三つの証明には、旧版の 22,528 行の判定表は要らない。"/></p>
       <p><T en="Each proof gives a lower bound and a packing that attains it. The hypercube proof does not determine the minimum in dimension 8 or higher." ja="下界と、その値を達成する配置の両方を証明した。超立方体の 8 次元以上の最小値は、この証明では決まらない。" /></p>
       <p class="lean-review"><T en="Checked in Lean 4. These proofs have not undergone external peer review." ja="Lean 4 で検証済み。これらの証明は外部査読を受けていない。" /> <a href="#verification"><T en="Theorems and checks" ja="定理と検証方法"/></a></p>

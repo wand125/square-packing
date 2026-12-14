@@ -1,0 +1,110 @@
+---
+import T from '../ui/T.astro';
+import {initial,packing,shortSide,upper} from './packing';
+const initialPlot=packing(initial());
+const modes = [['pack','Packing','配置'],['cuts','Two cuts','2 本の弦'],['gap','Contacts','接触点'],['sum','Widths','幅の内訳']];
+---
+<figure id="explorer">
+  <div class="modes" id="modes" hidden>
+    {modes.map(([mode,en,ja]) => <button type="button" data-mode={mode} aria-pressed={String(mode==='pack')}><T en={en} ja={ja}/></button>)}
+  </div>
+  <svg id="packing" viewBox={initialPlot.viewBox} role="img" aria-labelledby="packing-caption" set:html={initialPlot.svg}/>
+  <figcaption id="packing-caption">
+    <strong id="packing-title"><T en="A 45° square between two rows of four." ja="上下に 4 枚ずつ、中央に 45° の 1 枚。"/></strong>{' '}<span id="packing-text"><T en="The tilted square touches four corners. The gap between columns is narrower than one unit." ja="斜めの正方形は周囲の 4 頂点に接します。列の間隔は 1 より狭くできます。"/></span>
+  </figcaption>
+  <div id="explore-controls" hidden>
+    <div class="params">
+      <div>
+        <div class="label"><label for="height"><T en="Height H" ja="高さ H"/></label><output id="height-value" for="height"/></div>
+        <input id="height" type="range" min="2" max={upper} step="any" value={shortSide}/>
+        <div class="choices">
+          <button type="button" id="two">2</button>
+          <button type="button" id="bend">1 + √2</button>
+          <button type="button" id="upper">4 − √2</button>
+        </div>
+      </div>
+      <div>
+        <div class="label"><label for="columns"><T en="Squares" ja="枚数"/></label>
+          <select id="columns">{Array.from({length:7},(_,i)=>i+2).map(m=>
+            <option value={m} selected={m===4}>{2*m+1} (m = {m})</option>)}
+          </select>
+        </div>
+        <div class="label"><label for="position"><T en="Columns to the left, k" ja="左側の列数 k"/></label><output id="position-value" for="position"/></div>
+        <input id="position" type="range" min="1" max="3" step="1" value="2"/>
+      </div>
+    </div>
+    <p id="dimensions" role="status"></p>
+    <details id="movement">
+      <summary><T en="Move squares up and down" ja="正方形を上下に動かす"/></summary>
+      <div id="free-cols">
+        <div class="label">
+          <label for="which"><T en="Column from the left" ja="左から何列目"/></label>
+          <select id="which"></select>
+          <button id="clear" type="button"><T en="Clear offsets" ja="全列を壁に戻す"/></button>
+        </div>
+        <div class="params">
+          <div>
+            <div class="label"><label for="floor"><T en="Up from floor, a" ja="床から上へ a"/></label><output id="floor-value" for="floor"/></div>
+            <input id="floor" type="range" min="0" max="1" step="any" value="0"/>
+          </div>
+          <div>
+            <div class="label"><label for="ceiling"><T en="Down from ceiling, b" ja="天井から下へ b"/></label><output id="ceiling-value" for="ceiling"/></div>
+            <input id="ceiling" type="range" min="0" max="1" step="any" value="0"/>
+          </div>
+        </div>
+      </div>
+      <p id="free-note" role="status"></p>
+    </details>
+    <button type="button" id="restore"><T en="Restore the nine-square 2:1 rectangle" ja="9 枚の 2 対 1 に戻す"/></button>
+  </div>
+</figure>
+<script>import './controls';</script>
+<style>
+  figure { margin: 0 auto 1.4em; --edge:color-mix(in srgb,var(--fg2) 50%,var(--line)); }
+  #packing { text-size-adjust:none; -webkit-text-size-adjust:none; display:block; width:100%; max-width:600px; margin:.6rem auto; overflow:visible; }
+  svg :global(text) { text-anchor:middle; dominant-baseline:central; font-family:var(--mono); fill:var(--fg); }
+  svg :global(.label) { font-size:20px; font-weight:600; }
+  svg :global(.angle) { fill:var(--acc); }
+  svg :global(.size) { font-weight:500; }
+  svg :global(.bottom),svg :global(.top) { fill:var(--link); stroke:var(--link); }
+  svg :global(.bottom) { fill-opacity:.22; }
+  svg :global(.top) { fill-opacity:.11; }
+  svg :global(.selected) { stroke:var(--ok); fill:var(--ok); fill-opacity:.34; }
+  svg :global(.last) { stroke:var(--acc); fill:var(--acc); fill-opacity:.20; }
+  svg :global(.tile),svg :global(.part) { stroke-width:.014; }
+  svg :global(.outline) { fill:none; stroke:var(--fg); stroke-width:.016; }
+  svg :global(.ruler) { stroke:var(--fg2); stroke-width:.01; }
+  svg :global(.chord),svg :global(.guide) { stroke:var(--bad); stroke-width:.035; }
+  svg :global(.guide) { stroke-width:.018; stroke-dasharray:.04 .04; }
+  svg :global(.band) {fill:var(--acc);fill-opacity:.13}
+  svg :global(.contact) { stroke:var(--bg); stroke-width:.012; fill:var(--bad); }
+  svg :global(.tick) { stroke:var(--fg); stroke-width:.014; }
+  figcaption { font-size:.95em; margin:.55em 0 1em; color:var(--fg2); }
+  figcaption strong {color:var(--fg)}
+  .modes,.choices,.label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3em; }
+  .modes { justify-content:center; padding-top:.2em; gap:.35em; }
+  button { padding:.25rem .55rem; min-height:35px; }
+  .modes button[aria-pressed="true"],#restore { border-color:var(--acc); color:var(--acc); }
+  button:hover:not(:disabled),select:hover { border-color:var(--link); }
+  button:disabled {opacity:.55;cursor:default}
+  button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible {outline:2px solid var(--link);outline-offset:2px}
+  #explore-controls { padding: 12px 14px; background:var(--bg2); border-block:1px solid var(--line); font-size:13px; }
+  .params { display:grid; grid-template-columns:1fr 1fr; gap:1.65em; }
+  .params>div { min-width:0; }
+  output,#dimensions { font-family:var(--mono); font-size:12px; }
+  input[type="range"] { display:block; width:100%; margin:.25em auto; padding:0; min-height:26px; accent-color:var(--acc); }
+  #dimensions { margin:.95em 0 .5em; font-weight:bold; }
+  #columns,#which { padding:.24rem; font-size:13px; }
+  .label+.label { margin-top:.9em; }
+  summary { cursor:pointer; color:var(--link); padding:5px 0; width:fit-content; }
+  #free-cols>.label {margin:.4em 0 1em;}
+  #restore {display:block;margin:.65em auto 0;}
+  #free-note {margin:.3em 0;}
+  @media(max-width:510px){
+    .params {grid-template-columns:1fr;gap:1.15em}
+    .modes {font-size:12px;gap:.26em}
+    .modes button {padding:.24rem .37rem}
+    #explore-controls {padding:10px}
+    .choices {justify-content:flex-start;gap:.45em}
+  }
+</style>

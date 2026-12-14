@@ -16,9 +16,9 @@ tools and Lean projects. For files kept in git, follow the listed documents and 
 | `problems/n17/` | Sub-pattern branch-and-bound certificates for n = 17 (for jlevy/squares): receipts, SHA-256, node counts and provenance; the data are available on request |
 | [`problems/triangle/`](problems/triangle/) | [Proofs for 5, 6, 9 and a lower bound for 10](problems/triangle/certificates/geometry/) in an equilateral triangle, plus [the minimum for 56 and lower bounds for 67 and beyond](problems/triangle/certificates/series11-23/) |
 | [`problems/right-isosceles/`](problems/right-isosceles/) | Optimal packings in a right isosceles triangle for 2, 3, 4, [5](problems/right-isosceles/certificates/geometry/FIVE.md), 6, [9](problems/right-isosceles/certificates/geometry/NINE.md), 10, 15 and 21 squares |
-| `problems/domino/` | Unit squares in a 1:2 rectangle |
+| [problems/domino](problems/domino/) | [Nine squares and 26 other exact short sides](problems/domino/certificates/geometry/) for 2:1 rectangles, with [Lean proofs](problems/domino/lean/) and an [interactive figure](https://wand125.github.io/square-packing/domino.html#dn9) |
 | `problems/hexagon/` | Unit squares in a regular hexagon |
-| `problems/rectangles/` | Unit squares in a rectangle: certified constructions along the edges F_k (k = 2 to 15) |
+| [problems/rectangles](problems/rectangles/) | Certified constructions along the edges F_k for k = 2 to 15, [minimum widths at heights from 2 to 4 − √2](problems/domino/certificates/geometry/PROOF.md) and [staggered-grid bounds](problems/domino/certificates/geometry/STAGGER.md) |
 | `problems/rectangle-upper-bounds/` | Unit squares in a rectangle just below integer size: at most AB − 5 for integers A, B ≥ 8, computer-assisted with two independent checkers |
 | `problems/rectangle-closed-form/` | Unit squares in a rectangle with real sides: ν(a, b) ≤ ab − 2S(δ_a) − 2S(δ_b) + 4E for sides from about 7 on, extending the closed form; seams and lemmas R1, R2 checked by two independent checkers (release `rectangle-closed-form-v1`) |
 | `problems/closed-form/` | A closed-form lower bound a(N) on s(N) for every non-square N ≥ 49, certified on 34 intervals (release `closed-form-v1`) |

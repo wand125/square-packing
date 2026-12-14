@@ -1,0 +1,33 @@
+{
+ "schema": "asset/v1",
+ "id": "rectangles-geometry:equality",
+ "claim": "For 2m + 1 freely rotated unit squares with disjoint interiors, m ≥ 2 and 1 + √2 < H ≤ 4 − √2, every minimum-width packing consists of two upright rows with one square at 45° and exactly the choices of gap position and vertical offsets in PROOF.md, Section 5. The hand proof covers this entire interval. Lean checks the classification only through H = 5√2/2 − 1.",
+ "release_tag": null,
+ "assets": [],
+ "check": "python3 -IB verify.py equality",
+ "check_cwd": "problems/domino/lean",
+ "check_note": "Use the pinned toolchain and prepare the dependencies as described in problems/domino/lean/README.md. The written proof covers the full stated interval. Domino.Equal.classification_iff checks 1 + √2 < H ≤ 5√2/2 − 1. Domino.Equal.nine_iff includes the optimal 2:1 case for nine.",
+ "documents": [
+  "problems/domino/certificates/geometry/PROOF.md",
+  "problems/domino/lean/README.md",
+  "problems/domino/certificates/geometry/README.md",
+  "problems/domino/certificates/geometry/REFERENCES.md",
+  "problems/domino/lean/equality/EqClass.lean"
+ ],
+ "files_sha256": {
+  "problems/domino/certificates/geometry/PROOF.md": "0ac802e360c11b1ee94ef802c67f1611c9f62aca50202db972db4501b60bcdb0",
+  "problems/domino/lean/README.md": "d0678c44a8054a06c906eecb83e9627dd88611c33f726cdca9355e50c06d4dbe",
+  "problems/domino/certificates/geometry/README.md": "784d94cc12e8863e9d725d75ce784ce7c0210e5e576233d42ce02c44d828853b",
+  "problems/domino/certificates/geometry/REFERENCES.md": "157ed27d1577e9db5d4c563e73f7e2c2bad971bd683eabc1b86257d0c1874fd9",
+  "problems/domino/lean/equality/EqClass.lean": "66b3f46eb09fa57c46ec9a550a196d06f822963594d69a07a75fc37a2c17db2e",
+  "problems/domino/lean/verify.py": "7fb5da2fa69790f8d2951a85f72cd992de5dbe8c1d8e8a10db07df3d15072be3",
+  "problems/domino/lean/SHA256SUMS": "2b66942e5c7e0eabba8fd67840426a6c42a02ff3b3c3e39928c8d3190ef6c085",
+  "problems/domino/lean/equality/expected/statement.txt": "2168efabea4f874f0ce860871cc442debad0d5efaf7f300a9731f6153485ebe0",
+  "problems/domino/lean/equality/expected/axioms.txt": "2b9e650e159d47a1ac63c6af4a323defd860b0ecde2be6c243a5a62b6e39613f"
+ },
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/domino/certificates/geometry/PROOF.md"
+ }
+}

@@ -130,6 +130,397 @@
     "documents": [
      "problems/domino/certificates/n4/PROOF.md"
     ]
+   },
+   {
+    "id": "domino-geometry:n1",
+    "claim": "The smallest 2:1 rectangle containing 1 unit square with pairwise disjoint interiors and arbitrary rotations has short side D(1) = 1.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n1.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n2",
+    "claim": "The smallest 2:1 rectangle containing 2 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(2) = 1.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n2.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n3",
+    "claim": "The smallest 2:1 rectangle containing 3 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(3) = 3/2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n3.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n5",
+    "claim": "The smallest 2:1 rectangle containing 5 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(5) = 2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n5.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n6",
+    "claim": "The smallest 2:1 rectangle containing 6 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(6) = 2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n6.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n7",
+    "claim": "The smallest 2:1 rectangle containing 7 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(7) = 2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n7.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n8",
+    "claim": "The smallest 2:1 rectangle containing 8 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(8) = 2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n8.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n9",
+    "claim": "The smallest 2:1 rectangle containing 9 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(9) = 2 + √2/3.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n9.ASSET.json",
+    "check": "python3 -IB verify.py width",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/PROOF.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md",
+     "problems/domino/lean/width/DomFinal.lean"
+    ]
+   },
+   {
+    "id": "domino-geometry:n10",
+    "claim": "The smallest 2:1 rectangle containing 10 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(10) = 5/2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n10.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n16",
+    "claim": "The smallest 2:1 rectangle containing 16 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(16) = 3.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n16.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n17",
+    "claim": "The smallest 2:1 rectangle containing 17 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(17) = 3.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n17.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n18",
+    "claim": "The smallest 2:1 rectangle containing 18 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(18) = 3.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n18.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n20",
+    "claim": "The smallest 2:1 rectangle containing 20 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(20) = 7/2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n20.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n21",
+    "claim": "The smallest 2:1 rectangle containing 21 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(21) = 7/2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n21.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n31",
+    "claim": "The smallest 2:1 rectangle containing 31 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(31) = 4.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n31.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n32",
+    "claim": "The smallest 2:1 rectangle containing 32 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(32) = 4.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n32.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n48",
+    "claim": "The smallest 2:1 rectangle containing 48 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(48) = 5.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n48.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n49",
+    "claim": "The smallest 2:1 rectangle containing 49 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(49) = 5.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n49.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n50",
+    "claim": "The smallest 2:1 rectangle containing 50 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(50) = 5.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n50.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n70",
+    "claim": "The smallest 2:1 rectangle containing 70 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(70) = 6.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n70.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n71",
+    "claim": "The smallest 2:1 rectangle containing 71 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(71) = 6.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n71.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n72",
+    "claim": "The smallest 2:1 rectangle containing 72 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(72) = 6.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n72.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n95",
+    "claim": "The smallest 2:1 rectangle containing 95 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(95) = 7.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n95.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n96",
+    "claim": "The smallest 2:1 rectangle containing 96 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(96) = 7.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n96.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n97",
+    "claim": "The smallest 2:1 rectangle containing 97 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(97) = 7.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n97.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "domino-geometry:n98",
+    "claim": "The smallest 2:1 rectangle containing 98 unit squares with pairwise disjoint interiors and arbitrary rotations has short side D(98) = 7.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/domino/certificates/geometry/n98.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
    }
   ],
   "hexagon": [
@@ -166,6 +557,52 @@
     "documents": [
      "problems/rectangles/README.md",
      "problems/rectangles/FORMAT.md"
+    ]
+   },
+   {
+    "id": "rectangles-geometry:width",
+    "claim": "At every height 2 ≤ H ≤ 4 − √2, the least width for n freely rotated unit squares with pairwise disjoint interiors is 1 for n = 1, 2 for n = 3, m for n = 2m with m ≥ 1, and min(m + 1, m + 2 + √2 − H) for n = 2m + 1 with m ≥ 2.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/rectangles/width.ASSET.json",
+    "check": "python3 -IB verify.py width",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/PROOF.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
+    ]
+   },
+   {
+    "id": "rectangles-geometry:equality",
+    "claim": "For 2m + 1 freely rotated unit squares with disjoint interiors, m ≥ 2 and 1 + √2 < H ≤ 4 − √2, every minimum-width packing consists of two upright rows with one square at 45° and exactly the choices of gap position and vertical offsets in PROOF.md, Section 5. The hand proof covers this entire interval. Lean checks the classification only through H = 5√2/2 − 1.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/rectangles/equality.ASSET.json",
+    "check": "python3 -IB verify.py equality",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/PROOF.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md",
+     "problems/domino/lean/equality/EqClass.lean"
+    ]
+   },
+   {
+    "id": "rectangles-geometry:stagger",
+    "claim": "For integers m ≥ 2 and k ≥ 1, a rectangle of width W < m and height H ≤ 2√2 − 1 + (k − 1)√3/2 contains at most km − ⌈k/2⌉ freely rotated unit squares with pairwise disjoint interiors.",
+    "release_tag": null,
+    "assets": [],
+    "path": "problems/rectangles/stagger.ASSET.json",
+    "check": "python3 -IB verify.py stagger",
+    "check_cwd": "problems/domino/lean",
+    "documents": [
+     "problems/domino/certificates/geometry/STAGGER.md",
+     "problems/domino/lean/README.md",
+     "problems/domino/certificates/geometry/README.md",
+     "problems/domino/certificates/geometry/REFERENCES.md"
     ]
    }
   ],
@@ -6823,6 +7260,10 @@
   },
   {
    "path": "problems/triangle/certificates/series11-23/lean",
+   "readme": true
+  },
+  {
+   "path": "problems/domino/lean",
    "readme": true
   }
  ]

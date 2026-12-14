@@ -1,6 +1,6 @@
 import { readIndex, readRepoText, readManifest, type Index, type Certificate } from './data';
 export const CONT: Record<string, [string, string]> = {square: ['Square', '正方形'], triangle: ['Equilateral triangle', '正三角形'], 'right-isosceles': ['Right isosceles triangle', '直角二等辺三角形'], hexagon: ['Regular hexagon', '正六角形'], domino: ['1×2 rectangle', '1×2 の長方形'], n17: ['Square, n = 17 sub-patterns', '正方形 n = 17 の部分型'], cube: ['Cube (unit cubes)', '立方体（単位立方体）'], cube4: ['4-cube (unit 4-cubes)', '4 次元立方体（単位 4 次元立方体）'], cube5: ['5-cube (unit 5-cubes)', '5 次元立方体（単位 5 次元立方体）'], cube6: ['6-cube (unit 6-cubes)', '6 次元立方体（単位 6 次元立方体）']};
-export const METH: Record<string, [string, string]> = {'triangle-geometry': ['geometric proof', '幾何証明'], 'three-cuts': ['chords in three directions', '3 辺に平行な切り口'], 'triangle-lattice': ['six-point lattice argument', '6 点による格子の証明'], 'triangle-corners': ['three empty corners', '3 隅を除く面積'], point: ['weighted points', '点の重み'], rect: ['rectangle density', '矩形密度'], mixed: ['mixed', '混合'], lift: ['k² − c lift (points + segments)', 'k² − c の持ち上げ（点＋線分）'], 'points-lemma': ['points + local lemma', '点＋局所補題'], 'two-stage': ['two stages + local lemma', '2 段＋局所補題'], bb: ['sub-pattern branch and bound', '部分型の分枝限定'], continuous: ['continuous poses (two checkers)', '連続姿勢（2 系統の検査器）'], 'cube-points': ['8 points + interval branch and bound', '8 点＋区間の分枝限定'], 'cube-centre': ['centre lemma + interval branch and bound', '中心の補題＋区間の分枝限定'], 'cube-spectral': ['centre lemma + spectral bound (rational certificates)', '中心の補題＋スペクトルの下界（有理数の証明書）'], 'cube-d6': ['centre lemma + cap, strip and near-axis certificates', '中心の補題＋キャップ・帯・軸の近くの証明書'], 'cube-measure': ['closed counting measure + interval branch and bound', '閉じた数え方の測度＋区間の分枝限定']};
+export const METH: Record<string, [string, string]> = {'domino-chords': ['two cuts and separating lines', '2 本の弦と分離線'], 'domino-grid': ['staggered points or elementary bounds', '千鳥格子または初等的な評価'], 'triangle-geometry': ['geometric proof', '幾何証明'], 'three-cuts': ['chords in three directions', '3 辺に平行な切り口'], 'triangle-lattice': ['six-point lattice argument', '6 点による格子の証明'], 'triangle-corners': ['three empty corners', '3 隅を除く面積'], point: ['weighted points', '点の重み'], rect: ['rectangle density', '矩形密度'], mixed: ['mixed', '混合'], lift: ['k² − c lift (points + segments)', 'k² − c の持ち上げ（点＋線分）'], 'points-lemma': ['points + local lemma', '点＋局所補題'], 'two-stage': ['two stages + local lemma', '2 段＋局所補題'], bb: ['sub-pattern branch and bound', '部分型の分枝限定'], continuous: ['continuous poses (two checkers)', '連続姿勢（2 系統の検査器）'], 'cube-points': ['8 points + interval branch and bound', '8 点＋区間の分枝限定'], 'cube-centre': ['centre lemma + interval branch and bound', '中心の補題＋区間の分枝限定'], 'cube-spectral': ['centre lemma + spectral bound (rational certificates)', '中心の補題＋スペクトルの下界（有理数の証明書）'], 'cube-d6': ['centre lemma + cap, strip and near-axis certificates', '中心の補題＋キャップ・帯・軸の近くの証明書'], 'cube-measure': ['closed counting measure + interval branch and bound', '閉じた数え方の測度＋区間の分枝限定']};
 export const KIND: Record<string, [string, string]> = {exact: ['optimal value', '最適値'], lb: ['lower bound', '下界'], gt: ['lower bound (strict)', '下界（真に大きい）'], sub: ['sub-pattern excluded', '部分型の除外']};
 export interface Result {cont: string; n: number; v: number; kind: string; short: string; claim_en: string; claim_ja: string; meth: string; rel: string; rel_url?: string; assets: string[]; check: string; cwd: string; docs: string[]; id: string; best?: boolean}
 export const fraction = (s: string) => { const [n,d] = s.trim().split('/').map(Number); return d === undefined ? n : n / d; };
@@ -29,7 +29,21 @@ export function otherRows(idx: Index): Result[] {
   rows.push({cont: 'triangle', n, v, kind, short, claim_en: cl, claim_ja: ja, meth: c.id.startsWith('triangle-geometry:') ? (n === 10 ? 'three-cuts' : 'triangle-geometry') : c.id.startsWith('triangle-corners:') ? 'triangle-corners' : c.id.startsWith('triangle-lattice:') ? 'triangle-lattice' : [4,6].includes(n) ? 'points-lemma' : 'point', ...common(c)});
  }
  for (const c of idx.problems.hexagon) rows.push({cont: 'hexagon', n: 3, v: (1 + Math.sqrt(3)) / 2, kind: 'exact', short: 's(3) = (1 + √3)/2 ≈ 1.36603', claim_en: c.claim, claim_ja: '重ならない単位正方形 3 個が入る最小の正六角形の辺は s(3) = v = (1 + √3)/2 ≈ 1.36603。', meth: 'two-stage', ...common(c)});
- for (const c of idx.problems.domino) rows.push({cont: 'domino', n: 4, v: 1.93028330671426938847, kind: 'exact', short: 's(4) = v4 ≈ 1.930283', claim_en: c.claim, claim_ja: 's(4) = v4。v4 ≈ 1.93028330671426938847 は 5x³ + 8x² − 32x − 4 の最大の実根。', meth: 'points-lemma', ...common(c)});
+ for (const c of idx.problems.domino) {
+  if (c.id === 'domino-v1:certificates/n4') {
+   rows.push({cont: 'domino', n: 4, v: 1.93028330671426938847, kind: 'exact', short: 's(4) = v4 ≈ 1.930283', claim_en: c.claim, claim_ja: 's(4) = v4。v4 ≈ 1.93028330671426938847 は 5x³ + 8x² − 32x − 4 の最大の実根。', meth: 'points-lemma', ...common(c)});
+   continue;
+  }
+  const match = c.claim.match(/^The smallest 2:1 rectangle containing (\d+) unit squares? with pairwise disjoint interiors and arbitrary rotations has short side D\(\1\) = ([0-9/]+|2 \+ √2\/3)\.$/);
+  if (!match) throw new Error('Unrecognised domino record: ' + c.id);
+  const n = Number(match[1]), exact = match[2], v = n === 9 ? 2 + Math.SQRT2/3 : fraction(exact);
+  if (c.id !== 'domino-geometry:n' + n || (n===9)!==(exact==='2 + √2/3') || !Number.isFinite(v) ||
+      rows.some(r=>r.cont==='domino' && r.n===n)) throw new Error('Invalid or duplicate domino record: ' + c.id);
+  const result = 'D(' + n + ') = ' + exact;
+  rows.push({cont:'domino', n, v, kind:'exact', short:result + (n===9?' ≈ 2.471405':''),
+   claim_en:c.claim, claim_ja:'自由に回転できる単位正方形 ' + n + ' 枚を内部が交わらないように入れる最小の 2 対 1 長方形の短辺は ' + result + '。',
+   meth:n===9?'domino-chords':'domino-grid', ...common(c)});
+ }
  // The later hand proofs have explicit manifests. The seven earlier cases remain in the source table.
  const riProofs = new Set<number>();
  for (const c of idx.problems['right-isosceles'] || []) {

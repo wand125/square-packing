@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import Explorer from '../components/domino/Explorer.astro';
+import T from '../components/ui/T.astro';
+import {GH, url} from '../lib/sitemap';
+import {tex} from '../lib/tex';
+import '../styles/paper.css';
+
+const folder = GH+'/blob/main/problems/domino/';
+const proof = folder+'certificates/geometry/', lean = folder+'lean/';
+const f = (s:string)=>tex('\\('+s+'\\)');
+const links = [
+  ['dn9','Nine in a domino','2 対 1 に 9 枚'],
+  ['proof','Why it is optimal','下界の証明'],
+  ['width','Minimum width','全枚数の最小幅'],
+  ['equality','All optimal layouts','等号配置の分類'],
+  ['related','27 exact values','27 件の最適値'],
+  ['verify','Proofs and checks','手証明と検証'],
+];
+const groups = [
+  ['1, 2','1'],['3','3/2'],['4','v'],['5–8','2'],['9','2 + √2/3'],['10','5/2'],
+  ['16–18','3'],['20, 21','7/2'],['31, 32','4'],['48–50','5'],['70–72','6'],['95–98','7']
+];
+const modules = [
+  ['width','Width for every count, D(9), D(10)','全枚数の最小幅、D(9)、D(10)','DomAll.lean','58','269'],
+  ['equality','Equality cases including D(9)','9 枚を含む等号分類','EqClass.lean','67','299'],
+  ['four','Four squares','4 枚','D4Final.lean','10','120'],
+  ['stagger','Staggered rows and 25 values','千鳥格子と 25 件','MeshSummary.lean','14','77'],
+];
+---
+<Base file="domino.html" title="Nine Squares in a Domino and Minimum Widths in Rectangles" katex>
+<div class="paper pp-wide domino">
+  <nav class="contents">
+    <p class="pp-kicker dim"><T en="Contents" ja="目次"/></p>
+    {links.map(([id,en,ja])=><a href={'#'+id}><T en={en} ja={ja}/></a>)}
+  </nav>
+  <article class="pp-main">
+    <header class="pp-head" id="dn9">
+      <div class="pp-kicker dim"><T en="Rectangles · December 2026" ja="長方形　2026 年 12 月"/></div>
+      <h1><span data-l="en">Nine unit squares in the smallest 2:1 rectangle</span><span data-l="ja">正方形 9 枚が入る<wbr/>最小の 2 対 1 長方形</span></h1>
+      <p class="pp-lead">
+        <T en="Let D(n) be the shortest possible side L of a 2L × L rectangle holding n unit squares. Each can turn freely. Boundaries may touch, but interiors must be disjoint."
+           ja="一辺 1 の正方形 n 枚が幅 2L、高さ L の箱に入るとき、短辺 L の最小値を D(n) とします。各正方形は自由に回転でき、境界での接触を許し、内部の重なりは許しません。"/>
+      </p>
+      <div class="answer">
+        <strong set:html={f('D(9)=2+\\sqrt{2}/3')}/>
+        <span>≈ 2.47140452</span>
+      </div>
+    </header>
+    <Explorer/>
+    <p><a href="https://erich-friedman.github.io/packing/squindom/"><T en="Evert Stenlund’s June 2010 packing" ja="Evert Stenlund による 2010 年 6 月の配置"/></a>{' '}
+      <T en={"attains this value. The argument below proves that no smaller rectangle with the same aspect ratio works. Scaling the square side to a > 0 multiplies all lengths by a."}
+         ja={"がこの値を達成します。以下では、縦横比を保ってこれ以上小さくできない理由を示します。正方形の辺長が a > 0 なら、長さはすべて a 倍です。"}/>
+    </p>
+    <p class="sources">
+      <a href={proof+'PROOF.md'}><T en="Full proof" ja="手証明の全文（英語）"/></a>
+      <a href={lean+'width/DomFinal.lean'}><T en="Lean theorem for nine" ja="9 枚の Lean 定理"/></a>
+      <a href="#verify"><T en="Reproduce the checks" ja="検証手順"/></a>
+    </p>
+
+    <h2 id="proof"><T en="Why a smaller rectangle fails" ja="なぜこれ以上小さくできないか"/></h2>
+    <p><T en="Keep the height H = 2 + √2/3 and suppose the width W is at most 2H. Use the two cuts in the figure at the initial height. The estimates below apply to every packing, even when all nine squares are tilted."
+      ja="高さを H = 2 + √2/3 に固定し、幅 W は 2H 以下とします。最初の図の「2 本の弦」に注目してください。これから使う評価は、9 枚すべてを傾けた場合にも成り立ちます。"/></p>
+    <ol class="steps">
+      <li><strong><T en="At most four near each wall." ja="各壁の近くには最大 4 枚。"/></strong>{' '}
+        <T en={"Draw horizontal lines at distance d = √2 − 1/2 from the floor and ceiling. A square whose centre is within Y = 3√2/2 − 1 of a wall cuts at least one unit from the corresponding line. These open segments lie in disjoint interiors. Since W < 5, each row has at most four squares."}
+           ja="床と天井からそれぞれ d = √2 − 1/2 離れた位置に水平線を引きます。中心が床または天井から Y = 3√2/2 − 1 以内の正方形は、対応する水平線を長さ 1 以上横切ります。弦の端を除くと正方形の内点なので、これらを重ねることはできません。幅 W は 5 未満で、上下とも 4 枚が限度です。"/>
+      </li>
+      <li><strong><T en="Only one between the rows." ja="中間の駒は 1 枚だけ。"/></strong>{' '}
+        <T en={"For a square between the rows, each cut is at distance Y − d < b < 1/2 from its centre and has length at least √2 − 2b since Y − d = (√2 − 1)/2. The two distances sum to H − 2d, so the two lengths sum to at least J. Two or more middle squares would need more than the available length 2W."}
+           ja={"中間にある正方形では、中心と各水平線の距離 b は Y − d < b < 1/2 で、Y − d = (√2 − 1)/2 より弦長は √2 − 2b 以上です。2 本への距離の和が H − 2d なので、弦長の和は J 以上になります。中間が 2 枚以上だと、必要な長さは 2W を超えます。"}/>
+        <div class="eq">
+          <span set:html={f('J=6\\sqrt2-2-2H>1')}/>
+          <span set:html={f('7+2J>4H\\ge 2W')}/>
+        </div>
+        <T en="This forces four below, four above and one in the middle." ja="これで下 4 枚、上 4 枚、中間 1 枚に決まります。"/>
+      </li>
+      <li><strong><T en="Add widths from both ends." ja="両端から幅を足す。"/></strong>{' '}
+        <T en="Turn the box over if necessary so that the middle square’s centre is no higher than H/2. Order this square and the bottom four by their centres from left to right. Separate neighbours by straight lines. At height 1 subtract successive intercepts, working from each wall towards the middle square and taking the inward direction as positive."
+           ja="必要なら上下を反転し、中間の駒の中心高を H/2 以下にします。この駒と下の 4 枚を中心の横座標順に並べ、隣り合う駒を直線で分けます。左右の壁から中間の駒に向かい、高さ 1 の水平線との交点の横座標の差を、内向きを正として取ります。"/>
+        <p><T en="Each bottom square contributes at least one unit plus a difference of two slope corrections. Corrections on shared lines cancel. After allowing for the two remaining corrections the middle square needs at least g = 2 + √2 − H more. Section 4 and the appendix prove this estimate even for steep lines."
+          ja="下の駒で使う長さは、1 に左右の分離線の傾きによる補正の差を加えた値以上です。共通の線の補正は打ち消し合います。最後の 2 本の補正も含め、中間の駒にはさらに g = 2 + √2 − H 以上必要です。急な傾きも含めた証明は手証明の第 4 節と付録で読めます。"/></p>
+        <div class="eq"><span set:html={f('W\\ge4+g=6+\\sqrt2-H=2H')}/></div>
+      </li>
+    </ol>
+    <p><T en={"If L were smaller than H, raising just the ceiling to H would give width 2L < 2H, a contradiction. This proof needs no search over positions or angles."}
+           ja={"L が H より小さければ、天井だけを H まで上げると幅が 2L < 2H のままなので矛盾します。この証明に位置や角度の数値探索は要りません。"}/></p>
+
+    <h2 id="width"><T en="Minimum width for any number of squares" ja="高さを固定したときの全枚数の最小幅"/></h2>
+    <p><T en="Now choose height H independently of the width. Either side may be longer. For every H in the interval below, a packing exists exactly when the width is at least the tabulated minimum."
+      ja="ここからは高さ H と幅を独立に選びます。どちらが長くても構いません。次の高さの範囲では、幅が表の最小幅以上のとき、またそのときに限り配置できます。"/></p>
+    <div class="eq"><strong set:html={f('2\\le H\\le 4-\\sqrt2')}/><span>4 − √2 ≈ 2.585786</span></div>
+    <table class="values">
+      <thead><tr><th><T en="Squares n" ja="枚数 n"/></th><th><T en="Minimum width" ja="最小幅"/></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td></tr><tr><td>3</td><td>2</td></tr>
+        <tr><td>2m (m ≥ 1)</td><td>m</td></tr>
+        <tr><td>2m + 1 (m ≥ 2)</td><td>min(m + 1, m + 2 + √2 − H)</td></tr>
+      </tbody>
+    </table>
+    <p><T en="For an odd count of five or more, two straight rows give width m + 1 up to H = 1 + √2. Above that height a single 45° square between the blocks saves exactly H − (1 + √2) in width. To get the lower bound for shorter boxes, raise the ceiling to the transition height."
+      ja="5 枚以上の奇数枚では、H = 1 + √2 までは整列した 2 段で幅 m + 1 を達成します。それより高くなると、列の間に 45° の 1 枚を入れて幅をちょうど H − (1 + √2) だけ減らせます。低い箱の下界には、高さを切替点まで広げた場合の下界を使います。"/></p>
+    <p><T en="Near 4 − √2 the two cut lengths alone leave room for two middle squares. The proof also compares their chord endpoints on both cuts. That rules out the extra square at the upper endpoint as well."
+      ja="上端の 4 − √2 付近では弦長の和だけで中間の 2 枚を除けません。そこで上下の弦の端点も比べて、この場合を上端まで除きます。"/></p>
+    <p class="sources">
+      <a href={proof+'PROOF.md'}><T en="Proof, sections 1–6 and appendix" ja="手証明の第 1〜6 節と付録"/></a>
+      <a href={lean+'width/DomAll.lean'}><T en="Lean for all counts" ja="全枚数の Lean 定理"/></a>
+      <a href={url('rect-regions.html')}><T en="Earlier rectangle constructions" ja="既存の長方形の構成"/></a>
+    </p>
+
+    <h2 id="equality"><T en="All optimal layouts in the tilted range" ja="斜めの駒が必要な範囲での全配置"/></h2>
+    <p><T en={"For n = 2m + 1 with m ≥ 2 and 1 + √2 < H ≤ 4 − √2, equality forces the arrangement below, up to labelling. At H = 1 + √2 a fully upright packing is also optimal, so that endpoint is excluded."}
+      ja={"n = 2m + 1、m ≥ 2、1 + √2 < H ≤ 4 − √2 では、駒の番号を除く最適配置が次の形に限られます。H = 1 + √2 では全て軸平行な最適配置もあるので、この端点は含みません。"}/></p>
+    <ol class="steps">
+      <li><T en="Choose an integer k from 1 to m − 1. Put k columns against the left wall and m − k against the right, leaving a horizontal gap g = 2 + √2 − H. Each column has two upright squares."
+             ja="整数 k を 1 から m − 1 の間で選びます。左に k 列、右に m − k 列を壁に寄せ、間に幅 g = 2 + √2 − H のすき間を残します。各列は軸平行な 2 枚です。"/></li>
+      <li><T en="Centre the 45° square at (k + g/2, H/2), measuring from the bottom left. In both adjacent columns, the two squares touch the floor and ceiling respectively. The tilted square touches all four."
+             ja="左下隅を原点に取り、45° の駒の中心を (k + g/2, H/2) に置きます。すき間の両隣の列では下の駒は床に、上の駒は天井に接し、この 4 枚すべてに斜めの駒が接します。"/></li>
+      <li><T en="In each other column independently, raise the lower square by a and lower the upper one by b. Exactly the choices a, b ≥ 0 with a + b ≤ H − 2 are possible."
+             ja="他の各列では、下の駒を床から a だけ上げ、上の駒を天井から b だけ下げます。a, b ≥ 0、a + b ≤ H − 2 が必要十分な条件です。列ごとに独立に選べます。"/></li>
+    </ol>
+    <p><strong><T en="For nine in a domino" ja="2 対 1 に 9 枚なら、"/></strong>{' '}
+      <T en="the tilted square’s centre is (k + √2/3, D(9)/2). With k = 1, 2 or 3 the gap is off-centre or central up to reflection. In every case two columns have vertical freedom."
+         ja="斜めの駒の中心は (k + √2/3, D(9)/2) です。k は 1、2、3 のいずれか。鏡映を同じと見れば、すき間は端寄りと中央の 2 通りで、どちらも 2 列に上下の自由度があります。"/></p>
+    <p class="scope"><T en={"The hand proof classifies equality up to 4 − √2. The Lean classification covers 1 + √2 < H ≤ 5√2/2 − 1 ≈ 2.535534, including D(9). The minimum width itself is verified in Lean through 4 − √2."}
+      ja={"手証明による等号分類は 4 − √2 までです。Lean による分類は 1 + √2 < H ≤ 5√2/2 − 1 ≈ 2.535534 で、D(9) の高さも含みます。最小幅の式自体は 4 − √2 まで Lean で検証しました。"}/></p>
+    <p class="sources">
+      <a href="#dn9"><T en="Try the three gap positions" ja="図で 3 つの位置を試す"/></a>
+      <a href={lean+'equality/EqClass.lean'}><T en="Lean classification" ja="等号分類の Lean 定理"/></a>
+    </p>
+
+    <h2 id="related"><T en="27 exact short sides for the 2:1 rectangle" ja="2 対 1 の長方形で短辺が確定する 27 件"/></h2>
+    <p><T en="These include every count from one through ten. The larger ranges are selected cases, with no assertion about missing counts."
+      ja="1〜10 枚はすべて含みます。11 枚以上については、ここに挙げた枚数だけを扱っています。"/></p>
+    <table class="values counts">
+      <thead><tr>{[0,1].map(()=><><th>n</th><th>D(n)</th></>)}</tr></thead>
+      <tbody>{groups.slice(0,6).map(([n,v],i)=><tr><td>{n}</td><td>{v}</td><td>{groups[i+6][0]}</td><td>{groups[i+6][1]}</td></tr>)}</tbody>
+    </table>
+    <p><T en="Here v ≈ 1.930283306714 is the largest real root of 5v³ + 8v² − 32v − 4 = 0. The earlier seven-point certificate proves D(4). An alternative Lean proof uses Evan Daniel’s rectangle theorem and factorisation."
+      ja="v ≈ 1.930283306714 は 5v³ + 8v² − 32v − 4 = 0 の最大実根です。D(4) には既存の 7 点の証明書があります。別の Lean 証明では Evan Daniel の長方形の定理と因数分解を使います。"/></p>
+    <p class="sources">
+      <a href={url('paper-domino.html')}><T en="Four-square certificate" ja="4 枚の証明書"/></a>
+      <a href={proof+'FOUR.md'}><T en="Second proof" ja="別証明"/></a>
+      <a href={url('results.html')+'?cont=domino'}><T en="All 27 records" ja="27 件の記録"/></a>
+    </p>
+    <h3><T en="Staggered rows" ja="千鳥格子による下界"/></h3>
+    <p><T en={"The other 25 cases besides four and nine follow from a family of point arguments and elementary bounds. For integers m ≥ 2 and k ≥ 1, a box with W < m and H ≤ 2√2 − 1 + (k − 1)√3/2 holds at most km − ⌈k/2⌉ squares."}
+      ja={"4 枚と 9 枚を除く 25 件は、点を使う一連の議論と初等的な評価で証明できます。整数 m ≥ 2、k ≥ 1 に対し、W < m かつ H ≤ 2√2 − 1 + (k − 1)√3/2 なら、入る正方形は最大 km − ⌈k/2⌉ 枚です。"}/></p>
+    <p><T en="Mark k rows of points, alternating m − 1 and m points at pitch W/m, shifted by half a pitch between rows. Every square must contain a point strictly inside it. Taking k = 2 gives the even-count width formula for 2 ≤ H ≤ 2√2 − 1 + √3/2."
+      ja="横の間隔を W/m とし、m − 1 点と m 点の列を半間隔ずらして交互に k 段置きます。各正方形が少なくとも 1 点を内部に含みます。k = 2 とすると、偶数枚の幅の公式は 2 ≤ H ≤ 2√2 − 1 + √3/2 まで成り立ちます。"/></p>
+    <p class="sources">
+      <a href={proof+'STAGGER.md'}><T en="Staggered-row proof" ja="千鳥格子の手証明"/></a>
+      <a href={lean+'stagger/MeshExact.lean'}><T en="Lean theorem for even counts" ja="偶数枚の Lean 定理"/></a>
+    </p>
+    <h3><T en="Earlier work" ja="先行研究との関係"/></h3>
+    <p><T en="Known constructions and several earlier bounds overlap these results. The nine-square argument uses ideas from Stromquist’s chord estimates and Daniel’s work on walls and strips. It strengthens the two-cut estimate for the middle square and combines corrections from both ends of a row. No priority claim is intended."
+      ja="これらには既知の構成や、既報の下界と一致するものが含まれます。9 枚の議論は Stromquist の弦長評価や Daniel の壁と帯の研究を踏まえ、中間の駒の弦長和を強め、列の両端からの補正をつないでいます。初出は主張しません。"/></p>
+    <p class="sources">
+      <a href={proof+'REFERENCES.md'}><T en="Sources and overlap by count" ja="出典と各枚数の既報との照合"/></a>
+      <a href="https://erich-friedman.github.io/mathmagic/0610.html"><T en="Friedman’s rectangle tables" ja="Friedman の長方形の表"/></a>
+    </p>
+
+    <h2 id="verify"><T en="Read the proofs and rerun Lean" ja="手証明と Lean の検証手順"/></h2>
+    <p><T en="The geometric proofs, Lean sources and expected statements and axioms are in the repository. Use Lean 4.29.0-rc8 with the pinned mathlib. From the repository root, after installing the prerequisites, run"
+      ja="手証明、Lean のソース、照合用の定理の型と公理はリポジトリにあります。指定の mathlib と Lean 4.29.0-rc8 を使います。必要な環境を整え、リポジトリ直下から次の順に実行します。"/></p>
+    <pre><code>{'cd problems/domino/lean\nlake exe cache get\npython3 -IB verify.py'}</code></pre>
+    <p class="sources">
+      <a href={proof+'README.md'}><T en="Proof guide" ja="証明案内"/></a>
+      <a href={lean+'README.md'}><T en="Environment and commands" ja="環境と実行方法"/></a>
+      <a href={lean+'verify.py'}><T en="Verification script" ja="検証スクリプト"/></a>
+    </p>
+    <p><T en="Select a single package by appending its folder name to the last command. The counts include repeated modules and declarations across packages."
+      ja="最後のコマンドにフォルダ名を付けると個別に検査できます。本数と宣言数はパッケージ間の重複を含みます。"/></p>
+    <div class="packages">{modules.map(([key,en,ja,file,count,decl])=>
+      <div><h3><code>{key}</code> · <T en={en} ja={ja}/></h3>
+        <span><T en={count+' modules, '+decl+' declarations'} ja={count+' 本、'+decl+' 宣言'}/></span>
+        <span class="sources">
+          <a href={lean+key+'/'+file}>{file}</a>
+          <a href={lean+key+'/expected/statement.txt'}><T en="Statements" ja="定理の型"/></a>
+          <a href={lean+key+'/expected/axioms.txt'}><T en="Axioms" ja="公理"/></a>
+        </span>
+      </div>)}</div>
+    <p><T en="The checks rebuild the modules, compare theorem statements and axiom lists, and replay proofs with LeanChecker. The only axioms used are among" ja="モジュールを再構築し、定理の型と公理を照合して LeanChecker で再生します。使う公理は次の標準の 3 件の範囲内です。"/>{' '}
+      <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>
+    <p class="sources">
+      <a href={lean+'width/DomResult.lean'}><T en="D(10) in Lean" ja="D(10) の Lean 定理"/></a>
+      <a href={url('lean-proofs.html')}><T en="Other Lean proofs" ja="他の Lean 証明"/></a>
+      <a href="#dn9"><T en="Back to the figure" ja="最初の図へ"/></a>
+    </p>
+  </article>
+</div>
+</Base>
+<style>
+  .domino {max-width:1040px;margin:12px auto 40px;}
+  .contents {position:sticky;top:18px;display:grid;gap:.6rem;font-size:13px;margin-top:.2em;}
+  .pp-main {max-width:720px;}
+  h1 {font-size:22px}
+  h1 span[data-l="ja"] {word-break:keep-all;}
+  h2 {font-size:17px}
+  h3 {font-size:14px;margin:1.05em 0 .4em;}
+  .pp-head {border:0;padding:0}
+  .answer,.eq,.sources {display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em 1.25em;margin:.65em 0;}
+  .answer {color:var(--acc);font-size:17px;}
+  .answer span {font-family:var(--mono);font-size:15px;}
+  .eq {color:var(--fg);font-size:.96em;}
+  .steps {padding-left:1.45em;}
+  .steps li {margin-bottom:.85em;}
+  .steps p {margin-top:.45em;}
+  .scope {border-left:2px solid var(--acc);padding:.2em .85em;margin:1em 0;}
+  .sources {font-size:13px;gap:.2em 1.15em;}
+  .values {display:table;width:100%;max-width:610px;margin:.8em 0 1.2em;font-size:14px;font-variant-numeric:tabular-nums;}
+  .values th,.values td {padding:6px 8px;}
+  .counts td:nth-child(2),.counts td:nth-child(4) {color:var(--acc);font-weight:600;}
+  .counts td:nth-child(3),.counts th:nth-child(3) {border-left:1px solid var(--line);padding-left:14px;}
+  .packages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px 20px; margin:1em 0;}
+  .packages>div {padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;}
+  .packages h3 {margin:0 0 .2em;}
+  .packages .sources {margin:.25em 0 0;}
+  .packages .sources a {overflow-wrap:anywhere}
+  .pp-main pre {font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;background:var(--bg2);}
+  @media(max-width:900px) {
+    .contents {position:static;display:flex;gap:3px 14px;flex-wrap:wrap;font-size:12px;margin:0 0 14px;}
+    .contents p {display:none}
+    .domino {margin-top:0;}
+    .pp-main {max-width:none;}
+  }
+  @media(max-width:510px){
+    .contents {gap:0 12px;}
+    .contents a {min-height:34px;}
+    h1 {font-size:19px}
+    .values {font-size:12px}
+    .values th,.values td {padding:5px 3px;}
+    .eq {font-size:.85em;}
+    .answer {gap:.2em 1em;font-size:15px;}
+    .answer span {font-size:13px;}
+  }
+</style>
