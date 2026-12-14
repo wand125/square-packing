@@ -323,6 +323,7 @@
   }
  ],
  "releases": [
+  {"tag": "square-deficiency-v1", "name": "Packing unit squares just below an integer side length", "date": "2026-12-14"},
   {"tag": "valid7-lean-v2", "name": "Valid7 in the Lean kernel (v2)", "date": "2026-10-17"},
   {"tag": "cubes-n-dim-v2", "name": "Two unit cubes in a cube, n = 3, 4, 5, 6 (v2)", "date": "2026-10-17"},
   {"tag": "cubes-n-dim-v1", "name": "s₄(2) = 2: two unit 4-cubes need a 4-cube of side 2", "date": "2026-10-16"},
