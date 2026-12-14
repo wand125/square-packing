@@ -1,0 +1,50 @@
+{
+  "walls": {
+    "outside": {
+      "reciprocal": "0.73511731",
+      "step_lower_trillionths": 999472869151,
+      "peak": "4.52195097",
+      "ends": "1.25935309",
+      "integral": "2.12698291",
+      "terminal": "0.00347706",
+      "left_base": "0.51196466",
+      "right_base": "0.52648563"
+    },
+    "cap": {
+      "reciprocal": "0.25833580",
+      "step_lower_trillionths": 995521830606,
+      "peak": "6.83315323",
+      "ends": "0.02092072"
+    },
+    "left": {
+      "reciprocal": "1.03458356",
+      "step_lower_trillionths": 998032392233,
+      "peak": "7.28046533",
+      "ends": "1.23550511"
+    },
+    "right": {
+      "reciprocal": "1.06948538",
+      "step_lower_trillionths": 998031008900,
+      "peak": "3.95814080",
+      "ends": "1.35154339"
+    },
+    "channel": {
+      "reciprocal": "1.10828473",
+      "step_lower_trillionths": 998061652477,
+      "peak": "6.10454560",
+      "ends": "3.99404999"
+    }
+  },
+  "dimensions": {
+    "main": "0.00160654",
+    "trim": "0.00102427",
+    "contact_block": "1.15491219",
+    "contact_height": "2.00100171",
+    "break_height": "1.93960172",
+    "turn": "0.83885192"
+  },
+  "outer": "2.40602786",
+  "middle": "0.90641024",
+  "budget": "6.94000000",
+  "coefficient_upper": "24.96139146"
+}

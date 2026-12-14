@@ -12,6 +12,7 @@ tools and Lean projects. For files kept in git, follow the listed documents and 
 
 | Folder | Contents |
 |---|---|
+| [`problems/square-deficiency/`](problems/square-deficiency/) | [Packing just below an integer side length](problems/square-deficiency/PAPER.md). For every integer K ≥ 2 the deficit is below 25 K^(3/8). Working draft with interval and coordinate certificates (release `square-deficiency-v1`). |
 | `problems/square-lower-bounds/` | Lower bounds for s(n), n unit squares in the smallest square: point, rectangle-density and mixed certificates (n = 18 to 101) |
 | `problems/n17/` | Sub-pattern branch-and-bound certificates for n = 17 (for jlevy/squares): receipts, SHA-256, node counts and provenance; the data are available on request |
 | [`problems/triangle/`](problems/triangle/) | [Proofs for 5, 6, 9 and a lower bound for 10](problems/triangle/certificates/geometry/) in an equilateral triangle, plus [the minimum for 56 and lower bounds for 67 and beyond](problems/triangle/certificates/series11-23/) |

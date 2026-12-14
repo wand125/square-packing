@@ -18,6 +18,7 @@ export const PAGES: Page[] = [
   { file: 'about.html', en: 'Credits', ja: 'クレジット', title: 'Square Packing Credits', group: '' },
   { file: 'rect-player.html', en: 'Player', ja: '再生', title: 'Rectangles Player', group: '' },
   { file: 'lean-proofs.html', en: 'Lean proofs', ja: 'Lean による証明', title: 'Five, Six and Nine Squares in Triangles and Two Unit Hypercubes', group: '' },
+  { file: 'paper-square-deficiency.html', en: 'Square deficiency (draft)', ja: '正方形の欠損（作業稿）', title: 'Packing unit squares just below an integer side length', group: '' },
   { file: 'paper-minimum-widths.html', en: 'Minimum widths (draft)', ja: '最小幅（作業稿）', title: 'Minimum Widths for Unit Squares in Thin Rectangles', group: '' },
   { file: 'domino.html', en: 'Nine squares and minimum widths', ja: '2 対 1 の長方形に 9 枚と一般の最小幅', title: 'Nine Squares in a Domino and Minimum Widths in Rectangles', group: '' },
   { file: 'triangle-records.html', en: '56 squares and lattice bounds', ja: '正三角形に 56 枚と格子下界', title: '56 Unit Squares and Lattice Bounds in an Equilateral Triangle', group: '' },

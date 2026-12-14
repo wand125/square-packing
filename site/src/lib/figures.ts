@@ -50,6 +50,8 @@ function cubesIcon(S: number, cubes: [V3, boolean][], dot = false) {
 }
 const PAPER_ICON: Record<string, [string, number]> = {'paper-hexagon-n3.html': ['hexagon', 3], 'paper-domino.html': ['domino', 4], 'paper-triangle.html': ['triangle', 6], 'paper-right-isosceles.html': ['right-isosceles', 10]};
 export function paperIcon(file: string) {
+ // Two blocks facing the gap in the tilted band end (Figure 1).
+ if (file === 'paper-square-deficiency.html') return `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M3 20 61 13V51H3Z" class="th-c"/><path d="M9 19.28 24 17.47 32 51H18ZM33 16.38 46 14.81 55 51H42Z" class="th-sq"/><path d="M24 17.47 33 16.38 42 51H32Z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="1"/><path d="M26 26 35 25M30 42 40 42" stroke="currentColor" stroke-width="1" fill="none"/></svg>`;
  // the 4-cubes paper: the container (a 4-cube) in the page's starting view, the cell in front in colour
  if (file === 'paper-cubes-n4-upper.html') return fourCubeFigure(64, false);
  // the closed-form bound: a square container with its four walls and corners of segments

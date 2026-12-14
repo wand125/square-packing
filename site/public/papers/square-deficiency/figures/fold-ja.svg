@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 338" role="img" aria-labelledby="caption desc">
+  <title id="caption">最後のブロックと右端の二つの台形</title>
+  <desc id="desc">台形の底の点 e から左上へ進み、高さ J で左へ折れて高さ Y で上辺に達する。この折れ線の右側にできる二つの台形には同じ手順を再び使う。</desc>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <path d="M0 0V7" stroke="currentColor" opacity=".32" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <style>
+    svg{color:#394d5a;--strip:#00695c;--r1:#144f93;--r2:#973808;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+    text{font-size:17px;fill:currentColor}
+    .math{font:italic 21px Cambria,"Times New Roman",serif}
+    .small{font-size:15px}
+    .edge{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+    .guide{stroke:currentColor;stroke-width:1;fill:none;stroke-dasharray:5 4;opacity:.74}
+    @media(prefers-color-scheme:dark){svg{color:#ccd9e3;--strip:#96e1cf;--r1:#a5d4ff;--r2:#fbc887}}
+  </style>
+  <path d="M40 301V170L147.19 148.56 248 301Z" fill="currentColor" opacity=".05"/>
+  <path d="M248 301L147.19 148.56 421.57 93.69 489 196 510 301Z" fill="#2ca592" fill-opacity=".17"/>
+  <path d="M510 301L489 196H660V301Z" fill="#498fdb" fill-opacity=".24"/>
+  <path d="M489 196L421.57 93.69H660V196Z" fill="#e9994c" fill-opacity=".24"/>
+  <path d="M421.57 93.69L660 46V93.69Z" fill="url(#hatch)"/>
+  <path class="edge" d="M40 301V170L660 46V301Z M248 301L147.19 148.56"/>
+  <path class="guide" d="M421.57 93.69L558.3 301 M489 196H675 M421.57 93.69H675 M510 301L466.5 83.7"/>
+  <path d="M510 301L489 196 421.57 93.69" class="edge" style="stroke:var(--strip);stroke-width:3"/>
+  <g fill="currentColor"><circle cx="510" cy="301" r="3.6"/><circle cx="489" cy="196" r="4"/><circle cx="421.57" cy="93.69" r="4"/></g>
+  <g class="math">
+    <text x="34" y="326">0</text><text x="244" y="326">s</text>
+    <text x="505" y="326">e</text><text x="554" y="326">V</text><text x="654" y="326">L</text>
+    <text x="682" y="203">J</text><text x="681" y="101">Y</text>
+    <text x="265" y="111" transform="rotate(-11.31 265 111)">y = χ + zx</text>
+    <text x="133" y="187" transform="rotate(56.55 133 187)">x + Ty = s</text>
+  </g>
+  <text x="67" y="272" class="small">前の区間</text>
+  <g style="color:var(--strip)" text-anchor="middle">
+    <text x="327" y="198">最後のブロック</text>
+    <text x="327" y="229" class="math" style="font-size:26px">MP</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="594" y="240" style="color:var(--r1)">下の台形</text>
+    <text x="594" y="268" style="color:var(--r1)" class="math">T − κ</text>
+    <text x="569" y="137" style="color:var(--r2)">上の台形</text>
+    <text x="569" y="165" style="color:var(--r2)" class="math">T</text>
+    <text x="544" y="29" class="small">水平な行</text>
+  </g>
+  <path class="edge" d="M545 38L592 78" style="stroke-width:1.2"/>
+</svg>

@@ -1,0 +1,50 @@
+{
+ "schema": "asset/v1",
+ "id": "square-deficiency-v1:split-ends",
+ "claim": "For each integer K ≥ 2, the proposed construction packs K² − C unit squares in a square of side strictly below K with 0 < C < 25 K^(3/8). The supplement checks 2,778 intervals up to 2^92, rational estimates for larger K, and separate coordinates for 993 packings. Working draft. The geometric and asymptotic arguments are in the paper.",
+ "release_tag": "square-deficiency-v1",
+ "release_url": "https://github.com/wand125/square-packing/releases/tag/square-deficiency-v1",
+ "assets": [
+  {
+   "asset": "square-deficiency-v1.tar.gz",
+   "size": 66913486,
+   "sha256": "fd05a8cf8299d7e8a3b159b8740fdcdaf49864fefb1a55583188bfdbef059882"
+  },
+  {
+   "asset": "PAPER.pdf",
+   "size": 495290,
+   "sha256": "e6dd1bf0523a0815f25905a25ad6e6021a2c1774308438aebf6cd3d1c9b486f7"
+  },
+  {
+   "asset": "PAPER-source.zip",
+   "size": 164719,
+   "sha256": "5ba17f77f78d4ae5a6fd716da4fadc3a36e00b23804dc623fec5ec6ffd3e5ac6"
+  },
+  {
+   "asset": "SHA256SUMS",
+   "size": 253,
+   "sha256": "f1609b232a84a2b838ca0e832180b5e302eec1173b9c407cac351cf5d8dc16ef"
+  }
+ ],
+ "unpack": "tar -xzf square-deficiency-v1.tar.gz -C problems square-deficiency/finite/intervals.csv square-deficiency/small/packings.jsonl.gz square-deficiency/small/powers.jsonl.gz square-deficiency/finite/first.jsonl.gz square-deficiency/finite/tight.jsonl.gz square-deficiency/finite/point.jsonl.gz",
+ "unpack_note": "Run at the repository root to extract just the six certificate inputs. The full archive also works on its own.",
+ "check": "python3 -IS verify.py",
+ "check_cwd": "problems/square-deficiency",
+ "check_note": "Standard library, Python 3.10 or later. The argument is computer-assisted. The algebraic derivations have not been formally verified.",
+ "check_extended": null,
+ "documents": [
+  "problems/square-deficiency/PAPER.md",
+  "problems/square-deficiency/README.md",
+  "problems/square-deficiency/finite/README.md",
+  "problems/square-deficiency/finite/COORDINATES.md",
+  "problems/square-deficiency/tail/README.md",
+  "problems/square-deficiency/tail/RANGES.md",
+  "problems/square-deficiency/small/README.md"
+ ],
+ "source": {
+  "repository": "wand125/square-packing",
+  "commit": null,
+  "path": "problems/square-deficiency",
+  "published_after": "d5609d28af7ab611937875298a0884d3d4df9686"
+ }
+}

@@ -1,0 +1,59 @@
+{
+  "kicker": [
+    "Working draft · Constructive upper bound",
+    "作業稿・構成による上界"
+  ],
+  "title": [
+    "Packing unit squares just below an integer side length",
+    "整数よりわずかに短い辺の正方形への単位正方形の充填"
+  ],
+  "lead": [
+    "Shortening a \\(K\\times K\\) box forces some of its \\(K^2\\) unit squares out. Two groups of tilted columns at each band end keep the loss below \\(25K^{3/8}\\) for every integer \\(K\\ge 2\\).",
+    "一辺 \\(K\\) の箱を少し小さくしたとき、\\(K^2\\) 枚の単位正方形のうち何枚を残せるか。帯の各端に斜めの列を二組置くと、すべての整数 \\(K\\ge2\\) で失う枚数を \\(25K^{3/8}\\) 未満に抑えられます。"
+  ],
+  "result": [
+    "\\( c^*(K)\\le\\lceil 25 K^{3/8}\\rceil - 2\\quad (K\\ge2)\\)",
+    "\\( c^*(K)\\le\\lceil 25 K^{3/8}\\rceil - 2\\quad (K\\ge2)\\)"
+  ],
+  "links": [
+    [
+      "PDF (English)",
+      "PDF（英語）",
+      "papers/square-deficiency/PAPER.pdf"
+    ],
+    [
+      "LaTeX source",
+      "LaTeX ソース",
+      "papers/square-deficiency/PAPER-source.zip"
+    ],
+    [
+      "English Markdown",
+      "英語 Markdown",
+      "papers/square-deficiency/PAPER.md"
+    ],
+    [
+      "Japanese Markdown",
+      "日本語 Markdown",
+      "papers/square-deficiency/PAPER.ja.md"
+    ],
+    [
+      "Certificates and code (67 MB)",
+      "証明書・検算器（67 MB）",
+      "https://github.com/wand125/square-packing/releases/download/square-deficiency-v1/square-deficiency-v1.tar.gz"
+    ],
+    [
+      "Verification guide",
+      "検算手順",
+      "https://github.com/wand125/square-packing/tree/main/problems/square-deficiency"
+    ]
+  ],
+  "versions": [
+    {
+      "v": "1",
+      "date": "2026-12-14",
+      "en": "First working draft. Includes the interval proof, the large-side estimates and exact coordinate checks of 993 packings.",
+      "ja": "初稿。区間表による証明、大きな辺長での評価、993件の配置の座標検算を収録。"
+    }
+  ],
+  "wide": true
+}

@@ -1,0 +1,45 @@
+---
+import Paper from '../layouts/Paper.astro';
+import * as En from '../content/papers/square-deficiency/en.mdx';
+import * as Ja from '../content/papers/square-deficiency/ja.mdx';
+import meta from '../content/papers/square-deficiency/meta.json';
+import { tex } from '../lib/tex';
+const m = { ...meta, titleHtml: meta.title.map(tex), resultHtml: '<span data-l="en">' + tex(meta.result[0]) + '</span><span data-l="ja">' + tex(meta.result[1]) + '</span>' };
+---
+<Paper file="paper-square-deficiency.html" title="Packing unit squares just below an integer side length" meta={m}
+  En={En.default} Ja={Ja.default} headingsEn={En.getHeadings()} headingsJa={Ja.getHeadings()} />
+<style is:global>
+  /* MDX uses the class names from rehype-katex. The shared stylesheet also
+     serves the newer KaTeX that typesets the paper header. */
+  .pp-main .katex .base {
+    display: inline-block;
+    position: relative;
+    white-space: nowrap;
+    width: min-content;
+  }
+  .pp-main .katex .strut { display: inline-block; }
+  .pp-main .katex .sizing.reset-size6.size3 { font-size: .7em; }
+  .pp-main .katex .stretchy { display: block; position: relative; width: 100%; overflow: hidden; }
+  .pp-main .katex .stretchy:before, .pp-main .katex .stretchy:after { content: ""; }
+  .pp-main .katex .vlist > span > .stretchy { display: inline-block; }
+  .pp-main .katex .accent > .vlist-t { text-align: center; }
+  .pp-main .katex .accent .accent-body { position: relative; }
+  .pp-main .katex .accent .accent-body:not(.accent-full) { width: 0; }
+  .pp-main .katex-display > .katex { min-width: 100%; width: max-content; max-width: none; }
+  .pp-main .katex-display .katex-html:has(> .tag) { padding-inline: 2.3em; }
+  .pp-main .katex-display .katex-html > .tag { position: absolute; right: .1em; color: var(--fg2); }
+  .pp-main .katex-display, .pp-main table { overscroll-behavior-x: contain; }
+  .pp-main pre { max-width: 100%; overflow: auto; font-size: .88em; line-height: 1.65; padding: .9rem 1.1rem; }
+  .pp-main :not(pre) > code { font-size: .9em; overflow-wrap: anywhere; }
+  .pp-main table { margin: 1em 0; }
+  .pp-main tr td[align=right], .pp-main tr th[align=right] { font-variant-numeric: tabular-nums; text-align: right; }
+  .pp-main h3 { color: var(--fg); margin: 1.4em 0 .55em; font-size: 1.02em; }
+  .pp-main .deficiency-diagram { display:block; width:100%; max-width:660px; height:auto; margin:1.5em auto .5em; }
+  .pp-main p:has(> em:only-child) { color:var(--fg2); font-size:.95em; }
+  @media (max-width: 600px) {
+    .pp-main .katex-display > .katex { text-align:left; }
+    .pp-main .katex-display .katex-html:has(> .tag) { padding-inline: .1em 2.4em; }
+    .pp-main .katex-display { padding-block:.45em; }
+    .pp-main table th, .pp-main table td { padding: 5px; }
+  }
+</style>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+finite/.rebuild/
+finite/check-cover
+finite/intervals.csv
+finite/first.jsonl.gz
+finite/tight.jsonl.gz
+finite/point.jsonl.gz
+small/packings.jsonl.gz
+small/powers.jsonl.gz

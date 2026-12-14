@@ -7179,6 +7179,31 @@
      "problems/right-isosceles/certificates/geometry/README.md"
     ]
    }
+  ],
+  "square-deficiency": [
+   {
+    "id": "square-deficiency-v1:split-ends",
+    "claim": "For each integer K ≥ 2, the proposed construction packs K² − C unit squares in a square of side strictly below K with 0 < C < 25 K^(3/8). The supplement checks 2,778 intervals up to 2^92, rational estimates for larger K, and separate coordinates for 993 packings. Working draft. The geometric and asymptotic arguments are in the paper.",
+    "release_tag": "square-deficiency-v1",
+    "assets": [
+     "square-deficiency-v1.tar.gz",
+     "PAPER.pdf",
+     "PAPER-source.zip",
+     "SHA256SUMS"
+    ],
+    "path": "problems/square-deficiency/ASSET.json",
+    "check": "python3 -IS verify.py",
+    "check_cwd": "problems/square-deficiency",
+    "documents": [
+     "problems/square-deficiency/PAPER.md",
+     "problems/square-deficiency/README.md",
+     "problems/square-deficiency/finite/README.md",
+     "problems/square-deficiency/finite/COORDINATES.md",
+     "problems/square-deficiency/tail/README.md",
+     "problems/square-deficiency/tail/RANGES.md",
+     "problems/square-deficiency/small/README.md"
+    ]
+   }
   ]
  },
  "checks": [
