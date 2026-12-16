@@ -1,0 +1,22 @@
+{
+  "audit": "3bf1c8eaf9f289555ecc491ff66c188438157fa7f7108eb85cf9b168008c6e39",
+  "lean_checked": true,
+  "sizes": {
+    "generated": {
+      "bytes": 1479000,
+      "lines": 534,
+      "modules": 50
+    },
+    "hand": {
+      "bytes": 246253,
+      "lines": 6285,
+      "modules": 64
+    },
+    "total": {
+      "bytes": 1725253,
+      "lines": 6819,
+      "modules": 114
+    }
+  },
+  "variant": "Clip"
+}

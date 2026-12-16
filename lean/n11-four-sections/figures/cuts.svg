@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="565" height="615" viewBox="0 0 565 615" role="img" aria-labelledby="title">
+<title id="title">Four cuts through G, I, J, K and P in the reference axes</title>
+<rect width="565" height="615" rx="8" fill="#ffffff"/>
+<polygon points="254.735,212.446 405.735,212.446 405.735,61.446 254.735,61.446" fill="#ccebe4" stroke="#15364d" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="272.672,363.446 423.672,363.446 423.672,212.446 272.672,212.446" fill="#ccebe4" stroke="#15364d" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="103.735,216.202 254.735,216.202 254.735,65.202 103.735,65.202" fill="#ccebe4" stroke="#15364d" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="121.672,367.202 272.672,367.202 272.672,216.202 121.672,216.202" fill="#ccebe4" stroke="#15364d" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="172.072,518.202 323.072,518.202 323.072,367.202 172.072,367.202" fill="#ccebe4" stroke="#15364d" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="207.105" y1="548.1" x2="207.105" y2="42.25" stroke="#b43e20" stroke-width="2.6" stroke-linecap="round"/>
+<text x="183.105" y="32.69" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16" fill="#b43e20">λ = 1.975</text>
+<line x1="284.87" y1="548.1" x2="284.87" y2="42.25" stroke="#29559d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="308.87" y="32.69" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16" fill="#29559d">μ = 2.49</text>
+<line x1="85.55" y1="277.994" x2="440.4" y2="277.994" stroke="#29559d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="452.4" y="283.434" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#29559d">n</text>
+<line x1="85.55" y1="158.52" x2="440.4" y2="158.52" stroke="#29559d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="452.4" y="163.96" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#29559d">α = .91</text>
+<text x="330.235" y="127.426" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#15364d">G</text>
+<text x="348.172" y="314.426" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#15364d">I</text>
+<text x="159.235" y="132.182" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#15364d">P</text>
+<text x="177.172" y="318.182" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#15364d">J</text>
+<text x="257.572" y="450.182" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#15364d">K</text>
+<line x1="43" y1="562" x2="104" y2="562" stroke="#15364d" stroke-width="2" stroke-linecap="round"/>
+<line x1="43" y1="562" x2="43" y2="501" stroke="#15364d" stroke-width="2" stroke-linecap="round"/>
+<polygon points="104,557 104,567 112,562" fill="#15364d" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="38,501 48,501 43,493" fill="#15364d" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="132" y="568.12" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#15364d">U</text>
+<text x="43" y="480.12" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#15364d">V</text>
+</svg>

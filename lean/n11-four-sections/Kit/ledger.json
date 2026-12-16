@@ -1,0 +1,423 @@
+{
+  "method": "Clip",
+  "pieces": [
+    {
+      "after_block": 25,
+      "after_command": 4780,
+      "chunk": "180a6ba28c8663b8173bdfc19e94338560c19d4ed68dfaa015770838936bf690",
+      "comparisons": {
+        "active": 329073,
+        "fallback": 0,
+        "gap": 691609,
+        "groups": 67271,
+        "invalid": 0,
+        "upper": 55654
+      },
+      "first_block": 0,
+      "first_command": 0,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 25,
+        "clip": 3670,
+        "covered": 412281,
+        "empty": 0,
+        "final": 103,
+        "groups": 67271,
+        "mark": 169952,
+        "position": 21,
+        "refined": 43353,
+        "slope": 1359,
+        "steps": 4780
+      }
+    },
+    {
+      "after_block": 50,
+      "after_command": 9470,
+      "chunk": "c882506a28243b44dd1b7b38b2670438cb109fefc72ee3d62c54a2fed44a523e",
+      "comparisons": {
+        "active": 287903,
+        "fallback": 0,
+        "gap": 734953,
+        "groups": 65902,
+        "invalid": 0,
+        "upper": 31576
+      },
+      "first_block": 25,
+      "first_command": 4780,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 25,
+        "clip": 2495,
+        "covered": 406239,
+        "empty": 0,
+        "final": 103,
+        "groups": 65902,
+        "mark": 145374,
+        "position": 21,
+        "refined": 25625,
+        "slope": 1359,
+        "steps": 4690
+      }
+    },
+    {
+      "after_block": 75,
+      "after_command": 13513,
+      "chunk": "4923ade341eb257904219357a574758def8bee61e346c5a2329eb8ca8216ba15",
+      "comparisons": {
+        "active": 297508,
+        "fallback": 0,
+        "gap": 837238,
+        "groups": 72841,
+        "invalid": 0,
+        "upper": 30710
+      },
+      "first_block": 50,
+      "first_command": 9470,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 25,
+        "clip": 1897,
+        "covered": 627935,
+        "empty": 0,
+        "final": 103,
+        "groups": 72841,
+        "mark": 116200,
+        "position": 21,
+        "refined": 15893,
+        "slope": 1359,
+        "steps": 4043
+      }
+    },
+    {
+      "after_block": 100,
+      "after_command": 17680,
+      "chunk": "a51b9ec5fafe8185918c2c58eb9316d1a771196ae8667712f347abd5c4434bc9",
+      "comparisons": {
+        "active": 262265,
+        "fallback": 0,
+        "gap": 852693,
+        "groups": 71477,
+        "invalid": 0,
+        "upper": 28674
+      },
+      "first_block": 75,
+      "first_command": 13513,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 25,
+        "clip": 1584,
+        "covered": 673744,
+        "empty": 0,
+        "final": 103,
+        "groups": 71477,
+        "mark": 101108,
+        "position": 21,
+        "refined": 11457,
+        "slope": 1359,
+        "steps": 4167
+      }
+    },
+    {
+      "after_block": 125,
+      "after_command": 22277,
+      "chunk": "569e119cbfbb11f22ae4e98a31ad795c6df1cc4f668153f63a5791c99accbaca",
+      "comparisons": {
+        "active": 178562,
+        "fallback": 0,
+        "gap": 778250,
+        "groups": 61292,
+        "invalid": 0,
+        "upper": 23860
+      },
+      "first_block": 100,
+      "first_command": 17680,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 25,
+        "clip": 1009,
+        "covered": 518287,
+        "empty": 0,
+        "final": 103,
+        "groups": 61292,
+        "mark": 113870,
+        "position": 21,
+        "refined": 7191,
+        "slope": 1359,
+        "steps": 4597
+      }
+    },
+    {
+      "after_block": 157,
+      "after_command": 28242,
+      "chunk": "0154114ada9b4c1488efc466e35c4f106ef3a0de8392c64b7067d022b8086d02",
+      "comparisons": {
+        "active": 123695,
+        "fallback": 0,
+        "gap": 653150,
+        "groups": 49576,
+        "invalid": 282,
+        "upper": 16371
+      },
+      "first_block": 125,
+      "first_command": 22277,
+      "labels": {
+        "forbidden": 1602,
+        "oriented": 42,
+        "partners": 4620,
+        "pieces": 462,
+        "swap": 1
+      },
+      "method": "Clip",
+      "scan": {
+        "0": [
+          1022,
+          3
+        ],
+        "116": [
+          990,
+          11
+        ],
+        "232": [
+          1650,
+          6
+        ],
+        "58": [
+          870,
+          28
+        ]
+      },
+      "statistics": {
+        "blocks": 32,
+        "clip": 633,
+        "covered": 325731,
+        "empty": 0,
+        "final": 103,
+        "groups": 49576,
+        "mark": 156392,
+        "position": 21,
+        "refined": 5061,
+        "slope": 1359,
+        "steps": 5965
+      }
+    }
+  ],
+  "total": {
+    "commands": 28242,
+    "comparison": {
+      "active": 1479006,
+      "fallback": 0,
+      "gap": 4547893,
+      "groups": 388359,
+      "invalid": 282,
+      "upper": 186845
+    },
+    "directions": 6213744,
+    "hashes": {
+      "boards": "9eb3d6daff2284c9c7bdc5f9037080fd0a2fc8ee45b9d9c4b239d7e3018f8b05",
+      "groups": "7d969f14e620b17c334168304b2f877b501169e3e8eddd73aab8ed2f5f43b74c",
+      "seeds": "1dc8212174c1460df5b594cbc1952275168a297a78aac7fc5ac93844ff06924d",
+      "updates": "3288cc154ad8b209ed03c1a404b34f7c8fd37641536fb092a23ef6ae1926f36a"
+    },
+    "method": "Clip",
+    "stats": {
+      "blocks": 157,
+      "clip": 11288,
+      "covered": 2964217,
+      "empty": 0,
+      "final": 103,
+      "groups": 388359,
+      "guards": 2794,
+      "initial": 19682,
+      "loops": 5978,
+      "mark": 1029738,
+      "position": 21,
+      "refined": 192447,
+      "slices": 3774,
+      "slope": 1359,
+      "steps": 28242
+    }
+  },
+  "trace": {
+    "after_block": 157,
+    "after_command": 28242,
+    "chunks": [
+      "180a6ba28c8663b8173bdfc19e94338560c19d4ed68dfaa015770838936bf690",
+      "c882506a28243b44dd1b7b38b2670438cb109fefc72ee3d62c54a2fed44a523e",
+      "4923ade341eb257904219357a574758def8bee61e346c5a2329eb8ca8216ba15",
+      "a51b9ec5fafe8185918c2c58eb9316d1a771196ae8667712f347abd5c4434bc9",
+      "569e119cbfbb11f22ae4e98a31ad795c6df1cc4f668153f63a5791c99accbaca",
+      "0154114ada9b4c1488efc466e35c4f106ef3a0de8392c64b7067d022b8086d02"
+    ],
+    "comparisons": {},
+    "first_block": 0,
+    "first_command": 0,
+    "labels": {
+      "forbidden": 1602,
+      "oriented": 42,
+      "partners": 4620,
+      "pieces": 462,
+      "swap": 1
+    },
+    "method": "Clip",
+    "scan": {
+      "0": [
+        1022,
+        3
+      ],
+      "116": [
+        990,
+        11
+      ],
+      "232": [
+        1650,
+        6
+      ],
+      "58": [
+        870,
+        28
+      ]
+    },
+    "statistics": {
+      "blocks": 157,
+      "clip": 11288,
+      "covered": 2964217,
+      "empty": 0,
+      "final": 103,
+      "groups": 388359,
+      "guards": 2794,
+      "initial": 19682,
+      "loops": 5978,
+      "mark": 1029738,
+      "position": 21,
+      "refined": 192447,
+      "slices": 3774,
+      "slope": 1359,
+      "steps": 28242
+    }
+  }
+}

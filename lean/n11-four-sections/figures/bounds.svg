@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title">
+<title id="title">Initial and surviving candidates by denominator</title>
+<rect width="720" height="220" rx="8" fill="#ffffff"/>
+<text x="40" y="25.78" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17" fill="#15364d">N</text>
+<text x="103" y="25.1" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="15" fill="#698090">0</text>
+<text x="354" y="25.1" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="15" fill="#698090">825</text>
+<text x="605" y="25.1" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="15" fill="#698090">1,650</text>
+<line x1="103" y1="37" x2="103" y2="207" stroke="#e6eef5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="354" y1="37" x2="354" y2="207" stroke="#e6eef5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="605" y1="37" x2="605" y2="207" stroke="#e6eef5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="40" y="68.12" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#15364d">58</text>
+<polygon points="103,46 404.2,46 404.2,78 103,78" fill="#e6eef5" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="103,46 354,46 354,78 103,78" fill="#00786f" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="615" y="67.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#15364d">990</text>
+<text x="363" y="67.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#00786f">825</text>
+<text x="40" y="125.12" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#15364d">116</text>
+<polygon points="103,103 605,103 605,135 103,135" fill="#e6eef5" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="103,103 258.468,103 258.468,135 103,135" fill="#00786f" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="615" y="124.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#15364d">1,650</text>
+<text x="267.468" y="124.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#00786f">511</text>
+<text x="40" y="182.12" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#15364d">232</text>
+<polygon points="103,160 413.936,160 413.936,192 103,192" fill="#e6eef5" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="103,160 134.337,160 134.337,192 103,192" fill="#00786f" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="615" y="181.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#15364d">1,022</text>
+<text x="143.337" y="181.78" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="17" fill="#00786f">103</text>
+</svg>

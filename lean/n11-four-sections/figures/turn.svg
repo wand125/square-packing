@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="802" height="406" viewBox="0 0 802 406" role="img" aria-labelledby="title">
+<title id="title">Slot indices before a half-turn and tile names after it</title>
+<rect width="802" height="406" rx="8" fill="#ffffff"/>
+<polygon points="372,291.147 279.147,291.147 279.147,384 372,384" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="372,24 279.147,24 279.147,116.853 372,116.853" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="104.853,102.417 12,102.417 12,195.27 104.853,195.27" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="197.707,291.147 104.853,291.147 104.853,384 197.707,384" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="104.853,291.147 12,291.147 12,384 104.853,384" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="104.853,198.293 12,198.293 12,291.147 104.853,291.147" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="242.64,200.442 171.7,260.352 231.611,331.292 302.55,271.382" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="174.303,136.618 103.363,196.529 163.274,267.469 234.213,207.558" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="312.089,138.767 241.15,198.677 301.06,269.617 372,209.707" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="243.753,74.943 172.813,134.854 232.723,205.794 303.663,145.883" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="160.164,24 89.224,83.911 149.135,154.85 220.075,94.94" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="12,384 372,384 372,24 12,24" fill="none" stroke="#15364d" stroke-width="2" stroke-linejoin="round"/>
+<text x="325.573" y="344.373" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">1</text>
+<text x="325.573" y="77.227" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">2</text>
+<text x="58.427" y="155.644" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">3</text>
+<text x="151.28" y="344.373" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">4</text>
+<text x="58.427" y="344.373" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">0</text>
+<text x="58.427" y="251.52" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">7</text>
+<text x="237.125" y="272.667" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">9</text>
+<text x="168.788" y="208.843" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">11</text>
+<text x="306.575" y="210.992" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">5</text>
+<text x="238.238" y="147.168" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">10</text>
+<text x="154.649" y="96.225" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">6</text>
+<polygon points="442,116.853 534.853,116.853 534.853,24 442,24" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="442,384 534.853,384 534.853,291.147 442,291.147" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="709.147,305.583 802,305.583 802,212.73 709.147,212.73" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="616.293,116.853 709.147,116.853 709.147,24 616.293,24" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="709.147,116.853 802,116.853 802,24 709.147,24" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="709.147,209.707 802,209.707 802,116.853 709.147,116.853" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="571.36,207.558 642.3,147.648 582.389,76.708 511.45,136.618" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="639.697,271.382 710.637,211.471 650.726,140.531 579.787,200.442" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="501.911,269.233 572.85,209.323 512.94,138.383 442,198.293" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="570.247,333.057 641.187,273.146 581.277,202.206 510.337,262.117" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="653.836,384 724.776,324.089 664.865,253.15 593.925,313.06" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="442,384 802,384 802,24 442,24" fill="none" stroke="#15364d" stroke-width="2" stroke-linejoin="round"/>
+<text x="488.427" y="77.227" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">A</text>
+<text x="488.427" y="344.373" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">B</text>
+<text x="755.573" y="265.956" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">C</text>
+<text x="662.72" y="77.227" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">D</text>
+<text x="755.573" y="77.227" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">E</text>
+<text x="755.573" y="170.08" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">F</text>
+<text x="576.875" y="148.933" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">G</text>
+<text x="645.212" y="212.757" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">I</text>
+<text x="507.425" y="210.608" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">P</text>
+<text x="575.762" y="274.432" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">J</text>
+<text x="659.351" y="325.375" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20" fill="#15364d">K</text>
+<text x="401" y="190.46" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="19" fill="#15364d">180°</text>
+<line x1="381" y1="207" x2="421" y2="207" stroke="#00786f" stroke-width="3" stroke-linecap="round"/>
+<line x1="414" y1="200" x2="421" y2="207" stroke="#00786f" stroke-width="3" stroke-linecap="round"/>
+<line x1="414" y1="214" x2="421" y2="207" stroke="#00786f" stroke-width="3" stroke-linecap="round"/>
+</svg>

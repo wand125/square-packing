@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="532" viewBox="0 0 532 532" role="img" aria-labelledby="title">
+<title id="title">Reference packing and six comparison corners</title>
+<rect width="532" height="532" rx="8" fill="#ffffff"/>
+<polygon points="16,144.963 144.963,144.963 144.963,16 16,16" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="16,516 144.963,516 144.963,387.037 16,387.037" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="387.037,407.088 516,407.088 516,278.125 387.037,278.125" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="258.074,144.963 387.037,144.963 387.037,16 258.074,16" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="387.037,144.963 516,144.963 516,16 387.037,16" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="387.037,273.926 516,273.926 516,144.963 387.037,144.963" fill="#e6eef5" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="195.667,270.942 294.194,187.733 210.985,89.205 112.458,172.414" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="290.579,359.586 389.107,276.377 305.898,177.849 207.37,261.058" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="99.209,356.602 197.737,273.393 114.528,174.865 16,258.074" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="194.121,445.246 292.649,362.037 209.44,263.509 110.912,346.718" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="310.217,516 408.744,432.791 325.535,334.263 227.008,417.472" fill="#ccebe4" stroke="#15364d" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="16,516 516,516 516,16 16,16" fill="none" stroke="#15364d" stroke-width="2" stroke-linejoin="round"/>
+<text x="80.481" y="89.321" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">A</text>
+<text x="80.481" y="460.359" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">B</text>
+<text x="451.519" y="351.446" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">C</text>
+<text x="322.556" y="89.321" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">D</text>
+<text x="451.519" y="89.321" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">E</text>
+<text x="451.519" y="218.284" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">F</text>
+<text x="203.326" y="188.914" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">G</text>
+<text x="298.239" y="277.557" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">I</text>
+<text x="106.868" y="274.573" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">P</text>
+<text x="201.781" y="363.217" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">J</text>
+<text x="317.876" y="433.972" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="26" fill="#15364d">K</text>
+<circle cx="144.963" cy="144.963" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="126.963" y="134.083" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">O</text>
+<circle cx="258.074" cy="144.963" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="276.074" y="134.083" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Q</text>
+<circle cx="144.963" cy="387.037" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="126.963" y="411.157" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">N</text>
+<circle cx="387.037" cy="407.088" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="405.037" y="396.208" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Z</text>
+<circle cx="387.037" cy="278.125" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="405.037" y="302.245" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">T</text>
+<circle cx="387.037" cy="273.926" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="406.037" y="263.046" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18" fill="#b43e20" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">M</text>
+</svg>

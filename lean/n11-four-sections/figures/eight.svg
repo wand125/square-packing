@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="530" viewBox="0 0 530 530" role="img" aria-labelledby="title">
+<title id="title">Eight images of the center of I near the center of the box</title>
+<rect width="530" height="530" rx="8" fill="#ffffff"/>
+<line x1="265" y1="489.298" x2="265" y2="40.702" stroke="#698090" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="40.702" y1="265" x2="489.298" y2="265" stroke="#698090" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="40.702" y1="489.298" x2="489.298" y2="40.702" stroke="#698090" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="489.298" y1="489.298" x2="40.702" y2="40.702" stroke="#698090" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<circle cx="265" cy="265" r="4" fill="#15364d" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="448.238" cy="280.445" r="6" fill="#b43e20" stroke="#ffffff" stroke-width="1.5"/>
+<text x="464.238" y="301.885" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">I</text>
+<circle cx="280.445" cy="81.762" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="296.445" y="71.202" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">R</text>
+<circle cx="81.762" cy="249.555" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="65.762" y="238.995" text-anchor="end" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">R²</text>
+<circle cx="249.555" cy="448.238" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="233.555" y="469.678" text-anchor="end" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">R³</text>
+<circle cx="448.238" cy="249.555" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="464.238" y="238.995" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">H</text>
+<circle cx="280.445" cy="448.238" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="296.445" y="469.678" text-anchor="start" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">HR</text>
+<circle cx="81.762" cy="280.445" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="65.762" y="301.885" text-anchor="end" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">HR²</text>
+<circle cx="249.555" cy="81.762" r="6" fill="#00786f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="233.555" y="71.202" text-anchor="end" font-family="sans-serif" font-weight="600" font-size="16" fill="#15364d" stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">HR³</text>
+</svg>
